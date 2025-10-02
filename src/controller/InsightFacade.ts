@@ -8,6 +8,14 @@ import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightResult } fro
 export default class InsightFacade implements IInsightFacade {
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		// TODO: Remove this once you implement the methods!
+		let splitBySpace = id.split(" ");
+		let numSpaces = splitBySpace.length;
+
+		if (id.includes("_") || (numSpaces === id.length)) {
+			throw new Error(
+				`InsightFacade:: id=${id} is invalid!`
+			);
+		}
 		throw new Error(
 			`InsightFacadeImpl::addDataset() is unimplemented! - id=${id}; content=${content?.length}; kind=${kind}`
 		);
