@@ -1,5 +1,6 @@
-import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightResult } from "./IInsightFacade";
-
+import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightError, InsightResult } from "./IInsightFacade";
+import { clearDisk, getContentFromArchives, loadTestQuery } from "../../test/TestUtil";
+import JSZip from "jszip";
 /**
  * This is the main programmatic entry point for the project.
  * Method documentation is in IInsightFacade
@@ -7,18 +8,27 @@ import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightResult } fro
  */
 export default class InsightFacade implements IInsightFacade {
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
-		// TODO: Remove this once you implement the methods!
 		let splitBySpace = id.split(" ");
 		let numSpaces = splitBySpace.length;
+		let mixedContentOne = await getContentFromArchives("mixedContentOne.zip");
 
-		if (id.includes("_") || (numSpaces === id.length)) {
-			throw new Error(
-				`InsightFacade:: id=${id} is invalid!`
-			);
+		if (id.includes("_") || numSpaces === id.length) {
+			throw new InsightError(`InsightFacade:: id=${id} is invalid!`);
 		}
-		throw new Error(
-			`InsightFacadeImpl::addDataset() is unimplemented! - id=${id}; content=${content?.length}; kind=${kind}`
-		);
+		// attempt to convert content to zip file
+		var JSZip = require("jszip");
+		var zip = new JSZip();
+
+		zip.loadAsync(content, { base64: true }).then((data: any) => {
+				data.forEach((relativePath: any, file: any) => {
+					console.log("File name:", relativePath);
+				});
+			}).catch((err: any) => {
+				throw new InsightError("");
+			});
+
+		return [];
+		//
 	}
 
 	public async removeDataset(id: string): Promise<string> {
