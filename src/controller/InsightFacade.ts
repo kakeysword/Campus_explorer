@@ -15,18 +15,25 @@ export default class InsightFacade implements IInsightFacade {
 		if (id.includes("_") || numSpaces === id.length) {
 			throw new InsightError(`InsightFacade:: id=${id} is invalid!`);
 		}
-		// attempt to convert content to zip file
+		// convert content to JSzip object
 		var JSZip = require("jszip");
 		var zip = new JSZip();
 
-		zip.loadAsync(content, { base64: true }).then((data: any) => {
+		await zip
+			.loadAsync(content, { base64: true })
+			.then((data: any) => {
 				data.forEach((relativePath: any, file: any) => {
-					console.log("File name:", relativePath);
+					// console.log(file.name);
+					let filePath = file.name; // path of each file
+					let rootFolder = filePath.split("/", 1)[0];
+					if (rootFolder != "courses") {
+						throw new InsightError("Root folder is not courses!");
+					}
 				});
-			}).catch((err: any) => {
-				throw new InsightError("");
+			})
+			.catch((err: any) => {
+				throw new InsightError("Unzip was unsuccessful!");
 			});
-
 		return [];
 		//
 	}
