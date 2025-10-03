@@ -1,0 +1,18 @@
+{
+	"title": "invalid query (invalid key type is)",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_dept": 2
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept"
+			],
+			"ORDER": "sections_dept"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

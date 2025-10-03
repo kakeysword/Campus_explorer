@@ -1,0 +1,22 @@
+{
+	"title": "invalid query (and not object)",
+	"input": {
+		"WHERE": {
+			"AND": [
+				123,
+				{
+					"LT": {
+						"sections_avg": 60
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_avg"
+			]
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

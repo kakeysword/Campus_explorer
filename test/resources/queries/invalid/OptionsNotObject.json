@@ -1,0 +1,13 @@
+{
+	"title": "invalid query (options not object)",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_dept": "cpsc"
+			}
+		},
+		"OPTIONS": "not object"
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}
