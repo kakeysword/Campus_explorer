@@ -1,11 +1,9 @@
-import { fileURLToPath } from "url";
 import descriptive from "@ubccpsc310/eslint-plugin-descriptive";
 import path from "path";
 import prettier from "eslint-plugin-prettier";
 import prettierRecommended from "eslint-plugin-prettier/recommended";
 import tseslint from "@typescript-eslint/parser";
 import { fileURLToPath } from "url";
-
 
 /**
  * ESLint 9.x.x Flat Config
