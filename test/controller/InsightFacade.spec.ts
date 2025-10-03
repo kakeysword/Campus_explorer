@@ -263,16 +263,6 @@ describe("InsightFacade", function () {
 			await clearDisk();
 		});
 
-		// Valid query tests
-		it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
-		it("[valid/validWildcard.json] Valid wildcard", checkQuery);
-		it("[valid/ebnfLogic(And).json] ebnf and", checkQuery);
-		it("[valid/ebnfLogic(Equal).json] ebnf equal", checkQuery);
-		it("[valid/ebnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
-		it("[valid/ebnfLogic(LessThan).json] ebnf less than", checkQuery);
-		it("[valid/ebnfLogic(OrAnd).json] ebnf or and", checkQuery);
-		it("[valid/complicatedQuery.json] complicated query", checkQuery);
-
 		// Invalid query tests
 		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
 		it("[invalid/tooManyEntries.json] Too many entries", checkQuery);
@@ -293,5 +283,15 @@ describe("InsightFacade", function () {
 		it("[invalid/ColumnsWrongType.json] columns wrong type", checkQuery);
 		it("[invalid/OrEmptyArray.json] or empty array", checkQuery);
 		it("[invalid/AndNotObject.json] and not object", checkQuery);
+
+		// Valid query tests
+		it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
+		it("[valid/validWildcard.json] Valid wildcard", checkQuery);
+		it("[valid/ebnfLogic(And).json] ebnf and", checkQuery);
+		it("[valid/ebnfLogic(Equal).json] ebnf equal", checkQuery);
+		it("[valid/ebnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
+		it("[valid/ebnfLogic(LessThan).json] ebnf less than", checkQuery);
+		it("[valid/ebnfLogic(OrAnd).json] ebnf or and", checkQuery);
+		it("[valid/complicatedQuery.json] complicated query", checkQuery);
 	});
 });
