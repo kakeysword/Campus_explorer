@@ -7,10 +7,12 @@ import JSZip from "jszip";
  *
  */
 export default class InsightFacade implements IInsightFacade {
+	private listOfDatasets: Map<string, any> = new Map(); // keep track of ALL datasets that get added
+
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		let splitBySpace = id.split(" ");
 		let numSpaces = splitBySpace.length;
-		let mixedContentOne = await getContentFromArchives("mixedContentOne.zip");
+		let dataset: Array<JSON> = new Array();
 
 		if (id.includes("_") || numSpaces === id.length) {
 			throw new InsightError(`InsightFacade:: id=${id} is invalid!`);
@@ -23,12 +25,19 @@ export default class InsightFacade implements IInsightFacade {
 			.loadAsync(content, { base64: true })
 			.then((data: any) => {
 				data.forEach((relativePath: any, file: any) => {
-					// console.log(file.name);
 					let filePath = file.name; // path of each file
 					let rootFolder = filePath.split("/", 1)[0];
 					if (rootFolder != "courses") {
+						// check the root folder of the zip file
 						throw new InsightError("Root folder is not courses!");
 					}
+
+					file.async("text").then((text: string) => {
+						// get course section info from each file
+						console.log("file content", text, "\n");
+						const json = JSON.parse(text);
+						dataset.push(json);
+					});
 				});
 			})
 			.catch((err: any) => {
@@ -36,6 +45,12 @@ export default class InsightFacade implements IInsightFacade {
 			});
 		return [];
 		//
+	}
+
+	// helper to check whether
+	private isValidSection(course: JSON): boolean {
+
+		return false;
 	}
 
 	public async removeDataset(id: string): Promise<string> {
