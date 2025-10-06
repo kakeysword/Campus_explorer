@@ -62,18 +62,17 @@ export default class InsightFacade implements IInsightFacade {
 		console.log(datasetObject);
 		async function writeToDisk() {
 			try {
+				console.log("attempting to write...");
 				await fs.writeJson("./test.json", {
-					id: datasetObject.id,
-					data: datasetObject.content,
-					kind: datasetObject.kind,
+					name: "",
 				});
-				console.log("attempt to write");
 			} catch {
+				console.log("write failed");
 				throw new InsightError("Issue with writing to disk");
 			}
 		}
 
-		await writeToDisk();
+		writeToDisk();
 		console.log("reached the end");
 
 		return [];
