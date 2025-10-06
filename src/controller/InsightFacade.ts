@@ -1,26 +1,41 @@
 import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightError, InsightResult } from "./IInsightFacade";
 import Dataset from "./Dataset";
 import fs from "fs-extra";
+import { readdir } from "node:fs";
 /**
  * This is the main programmatic entry point for the project.
  * Method documentation is in IInsightFacade
  *
  */
 export default class InsightFacade implements IInsightFacade {
-	private listOfDatasets: Map<string, any> = new Map(); // keep track of ALL datasets that get added
+	private listOfDatasetIDs: Set<string> = new Set(); // keep track of ALL datasets that get added
 
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
-		let splitBySpace = id.split(" ");
-		let numSpaces = splitBySpace.length;
 		let dataset: Array<JSON> = [];
 		let datasetObject: Dataset;
+		// import fs library
+		const fs = require("fs-extra");
 
-		if (id.includes("_") || id.trim().length === 0 || this.listOfDatasets.has(id)) {
-			throw new InsightError(`InsightFacade:: id=${id} is invalid!`);
-		}
-
+		// import jszip library
 		const JSZip = require("jszip");
 		const zip = new JSZip();
+
+		// get ids of all current datasets in the data directory
+		const path = "./data";
+		try {
+			const files = await fs.readdir(path);
+			for (const file of files) this.listOfDatasetIDs.add(file.split(".")[0]);
+		} catch {
+			throw new InsightError("Error with retrieving dataset files");
+		}
+
+		// check for id containing underscore, all spaces, duplicates, and empty strings
+		if (id.includes("_") || id.trim().length === 0 || this.listOfDatasetIDs.has(id) || id === "") {
+			throw new InsightError(`InsightFacade:: id=${id} is invalid!`);
+		}
+		if (kind !== InsightDatasetKind.Sections && kind !== InsightDatasetKind.Rooms) {
+			throw new InsightError("kind is not one of type InsightDatasetKind!");
+		}
 
 		let data;
 		try {
@@ -33,7 +48,7 @@ export default class InsightFacade implements IInsightFacade {
 		for (const fileName in data.files) {
 			const file = data.files[fileName];
 
-			if (file.dir) continue; // skip directories
+			if (file.dir) continue;
 
 			const rootFolder = file.name.split("/", 1)[0];
 			if (rootFolder !== "courses") {
@@ -44,7 +59,7 @@ export default class InsightFacade implements IInsightFacade {
 				const text = await file.async("text");
 				const json = JSON.parse(text);
 				if (this.isValidSection(json)) {
-					dataset.push(json);
+					dataset.push(json.result);
 				}
 			} catch (err) {
 				throw new InsightError("Issue with parsing");
@@ -55,25 +70,20 @@ export default class InsightFacade implements IInsightFacade {
 			throw new InsightError("No valid sections!");
 		}
 
-		this.listOfDatasets.set(id, dataset); // only add on success
+		this.listOfDatasetIDs.add(id); // only add on success
 		datasetObject = new Dataset(id, dataset, kind);
 
-		const fs = require("fs-extra");
-		console.log(datasetObject);
+		// write information about dataset to JSON
 		async function writeToDisk() {
 			try {
-				console.log("attempting to write...");
-				console.log("CWD:", process.cwd());
-				await fs.writeJson("./test.json", datasetObject.dsGetter());
+				zip.folder("data"); // create a data folder in the main project directory if it does not exist yet
+				await fs.writeJson("./testDir/" + id + ".json", datasetObject.dsGetter());
 			} catch {
-				console.log("write failed");
 				throw new InsightError("Issue with writing to disk");
 			}
 		}
 
 		await writeToDisk();
-		console.log("reached the end");
-
 		return [];
 	}
 
@@ -85,14 +95,12 @@ export default class InsightFacade implements IInsightFacade {
 
 		const resultValue: any = course.result;
 		for (let i of resultValue) {
-			console.log("before removal:", i);
 			let courseSectionKeys: string[] = Object.keys(i);
 			for (let k of courseSectionKeys) {
 				if (!keys.includes(k)) {
-					delete i[k];
+					delete i[k]; // delete key:value in section data if not relevant
 				}
 			}
-			console.log("after removal", i);
 			valid = keys.every((k) => courseSectionKeys.includes(k));
 		}
 		return valid;
