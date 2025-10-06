@@ -84,7 +84,7 @@ export default class InsightFacade implements IInsightFacade {
 		}
 
 		await writeToDisk();
-		return [];
+		return [...this.listOfDatasetIDs];
 	}
 
 	// helper to check whether a course section contains the necessary keys
