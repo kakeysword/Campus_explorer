@@ -22,15 +22,15 @@ export default class InsightFacade implements IInsightFacade {
 		// TODO: Remove this once you implement the methods!
 
 		//Parse query into JSON object
-		let JSONquery;
+		let JSONQuery;
 		try {
-			JSONquery = this.readQuery(query);
+			JSONQuery = this.readQuery(query);
 		} catch {
 			throw new InsightError();
 		}
 
 		//Validate query
-		if (!this.validateQuery(JSONquery)) {
+		if (!this.validateQuery(JSONQuery)) {
 			throw new InsightError();
 		}
 
@@ -38,7 +38,7 @@ export default class InsightFacade implements IInsightFacade {
 		const dataset = JSON.parse("{}");
 
 		//Do the query
-		let results = this.doQuery(JSONquery, dataset);
+		let results = this.doQuery(JSONQuery, dataset);
 
 		//Sort results
 		results = this.sortResult("put order here", results);
@@ -48,6 +48,9 @@ export default class InsightFacade implements IInsightFacade {
 	// Helper that returns true if query is valid and false otherwise
 	private validateQuery(query: JSON): Boolean {
 		// TODO: Validate query (keys (name_key), input type, where and options (and columns))
+		if (query === JSON.parse("{}")) {
+			//Skeleton to get rid of linting errors
+		}
 		return false;
 	}
 
@@ -60,15 +63,24 @@ export default class InsightFacade implements IInsightFacade {
 		}
 	}
 
-	// Helper that filters dataset using query and returns a Insight result array
+	// Helper that filters dataset using query and returns an Insight result array
 	private doQuery(query: JSON, dataset: JSON): InsightResult[] {
 		//TODO: Do query (IS, NOT, AND, OR, GT, lT, EQ, Wildcard) (maybe make recursive?)
+		if (query === JSON.parse("{}")) {
+			//Skeleton to get rid of linting errors
+		}
+		if (dataset === JSON.parse("{}")) {
+			//Skeleton to get rid of linting errors
+		}
 		return [{ default: "default" }];
 	}
 
 	// Helper that returns InsightResult[] in the order specified by order
 	private sortResult(order: string, results: InsightResult[]): InsightResult[] {
 		//TODO: result sorted according to order
+		if (order === "etc") {
+			//Skeleton to get rid of linting errors
+		}
 		return results;
 	}
 
