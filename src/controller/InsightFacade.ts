@@ -21,50 +21,86 @@ export default class InsightFacade implements IInsightFacade {
 	public async performQuery(query: unknown): Promise<InsightResult[]> {
 		// TODO: Remove this once you implement the methods!
 
-		//Parse query into JSON object
-		let JSONQuery;
-		try {
-			JSONQuery = this.readQuery(query);
-		} catch {
-			throw new InsightError();
+		if (!(typeof query === "object")) {
+			throw new InsightError("Query not object");
+		}
+
+		if (query === null) {
+			throw new InsightError("Missing query");
 		}
 
 		//Validate query
-		if (!this.validateQuery(JSONQuery)) {
-			throw new InsightError();
-		}
+		this.validateQuery(query);
 
 		//Read dataset from file
 		const dataset = JSON.parse("{}");
 
 		//Do the query
-		let results = this.doQuery(JSONQuery, dataset);
+		let results = this.doQuery(query, dataset);
 
 		//Sort results
 		results = this.sortResult("put order here", results);
 		return results;
 	}
 
-	// Helper that returns true if query is valid and false otherwise
-	private validateQuery(query: JSON): Boolean {
+	// Helper that throws Insight Error if query is invalid
+	private validateQuery(query: object): void {
 		// TODO: Validate query (keys (name_key), input type, where and options (and columns))
-		if (query === JSON.parse("{}")) {
-			//Skeleton to get rid of linting errors
+
+		// WHERE validation
+		if (!("WHERE" in query)) {
+			throw new InsightError("Missing WHERE");
 		}
-		return false;
+		if (query.WHERE === null) {
+			throw new InsightError("Missing WHERE value");
+		}
+
+		// OPTIONS validation
+		if (!("OPTIONS" in query)) {
+			throw new InsightError("Missing OPTIONS");
+		}
+		if (typeof query.OPTIONS === "object") {
+			if (query.OPTIONS === null) {
+				throw new InsightError("Missing OPTIONS value");
+			}
+			if (!("COLUMNS" in query.OPTIONS)) {
+				throw new InsightError("Missing COLUMNS");
+			}
+			if (!Array.isArray(query.OPTIONS.COLUMNS)) {
+				throw new InsightError("Missing COLUMNS");
+			}
+		} else {
+			throw new InsightError("OPTIONS not object");
+		}
 	}
 
-	// Helper that returns query as a JSON Object, throws syntax error if not in json format or insight error if query is not a string
-	private readQuery(query: unknown): JSON {
-		if (typeof query === "string") {
-			return JSON.parse(query);
-		} else {
-			throw new InsightError();
+	//private helper to check key validity
+	private checkKey(key: string, id: string): Boolean {
+		const keys = ["avg", "pass", "fail", "audit", "year", "dept", "id", "instructor", "title", "uuid"];
+		if (id.length > key.length) {
+			return false;
 		}
+		let keySection = false;
+		for (let i = 0; i < key.length; i++) {
+			if (keySection) {
+				return keys.includes(key.slice(i, key.length));
+			} else {
+				if (i > id.length) {
+					return false;
+				}
+				if (!(id[i] === key[i])) {
+					return false;
+				}
+			}
+			if (key[i] === "_") {
+				keySection = true;
+			}
+		}
+		return true;
 	}
 
 	// Helper that filters dataset using query and returns an Insight result array
-	private doQuery(query: JSON, dataset: JSON): InsightResult[] {
+	private doQuery(query: object, dataset: object): InsightResult[] {
 		//TODO: Do query (IS, NOT, AND, OR, GT, lT, EQ, Wildcard) (maybe make recursive?)
 		if (query === JSON.parse("{}")) {
 			//Skeleton to get rid of linting errors
