@@ -63,66 +63,36 @@ export default class InsightFacade implements IInsightFacade {
 		async function writeToDisk() {
 			try {
 				console.log("attempting to write...");
-				await fs.writeJson("./test.json", {
-					name: "",
-				});
+				console.log("CWD:", process.cwd());
+				await fs.writeJson("./test.json", datasetObject.dsGetter());
 			} catch {
 				console.log("write failed");
 				throw new InsightError("Issue with writing to disk");
 			}
 		}
 
-		writeToDisk();
+		await writeToDisk();
 		console.log("reached the end");
 
 		return [];
 	}
 
-	// helper to check whether
+	// helper to check whether a course section contains the necessary keys
+	// and filters out superfluous keys
 	private isValidSection(course: any): boolean {
 		let valid = false;
-		const keys = [
-			"tier_eighty_five",
-			"tier_ninety",
-			"Title",
-			"Section",
-			"Detail",
-			"tier_seventy_two",
-			"Other",
-			"Low",
-			"tier_sixty_four",
-			"id",
-			"tier_sixty_eight",
-			"tier_zero",
-			"tier_seventy_six",
-			"tier_thirty",
-			"tier_fifty",
-			"Professor",
-			"Audit",
-			"tier_g_fifty",
-			"tier_forty",
-			"Withdrew",
-			"Year",
-			"tier_twenty",
-			"Stddev",
-			"Enrolled",
-			"tier_fifty_five",
-			"tier_eighty",
-			"tier_sixty",
-			"tier_ten",
-			"High",
-			"Course",
-			"Session",
-			"Pass",
-			"Fail",
-			"Avg",
-			"Campus",
-			"Subject",
-		];
+		const keys = ["Title", "id", "Professor", "Audit", "Withdrew", "Year", "Course", "Pass", "Fail", "Avg", "Subject"];
 
 		const resultValue: any = course.result;
 		for (let i of resultValue) {
+			console.log("before removal:", i);
 			let courseSectionKeys: string[] = Object.keys(i);
+			for (let k of courseSectionKeys) {
+				if (!keys.includes(k)) {
+					delete i[k];
+				}
+			}
+			console.log("after removal", i);
 			valid = keys.every((k) => courseSectionKeys.includes(k));
 		}
 		return valid;

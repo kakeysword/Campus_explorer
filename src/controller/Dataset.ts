@@ -1,19 +1,25 @@
+import { InsightDatasetKind } from "./IInsightFacade";
+
 /**
  * Represents a dataset object that has an id name, the content of the dataset, and the
  * kind which is either Sections or Rooms
  */
 export default class Dataset {
-	public id: string;
-	public content: string;
-	public kind: any;
+	private id: string;
+	private content: any;
+	private kind: InsightDatasetKind;
 
-	public constructor(id: string, content: any, kind: any) {
+	public constructor(id: string, content: any, kind: InsightDatasetKind) {
 		this.id = id;
 		this.content = content;
 		this.kind = kind;
 	}
 
-	public getter(): Dataset {
-		return this;
+	public dsGetter(): any {
+		return {
+			id: this.id,
+			content: this.content,
+			kind: this.kind,
+		};
 	}
 }
