@@ -1,0 +1,6 @@
+{
+	"title": "Query missing WHERE",
+	"input": "not an object",
+	"errorExpected": true,
+	"expected": "InsightError"
+}

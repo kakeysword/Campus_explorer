@@ -1,0 +1,12 @@
+{
+	"title": "invalid query (missing options)",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_invalid": "cpsc"
+			}
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

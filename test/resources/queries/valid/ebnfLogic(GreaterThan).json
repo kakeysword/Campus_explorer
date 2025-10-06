@@ -1,0 +1,712 @@
+{
+	"title": "ebnf logic (greater than)",
+	"input": {
+		"WHERE": {
+			"GT": {
+				"sections_avg": 95
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept"
+			],
+			"ORDER": "sections_dept"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "adhe"
+		},
+		{
+			"sections_dept": "apsc"
+		},
+		{
+			"sections_dept": "apsc"
+		},
+		{
+			"sections_dept": "apsc"
+		},
+		{
+			"sections_dept": "apsc"
+		},
+		{
+			"sections_dept": "arst"
+		},
+		{
+			"sections_dept": "arst"
+		},
+		{
+			"sections_dept": "audi"
+		},
+		{
+			"sections_dept": "audi"
+		},
+		{
+			"sections_dept": "bmeg"
+		},
+		{
+			"sections_dept": "bmeg"
+		},
+		{
+			"sections_dept": "chbe"
+		},
+		{
+			"sections_dept": "chbe"
+		},
+		{
+			"sections_dept": "chbe"
+		},
+		{
+			"sections_dept": "chbe"
+		},
+		{
+			"sections_dept": "civl"
+		},
+		{
+			"sections_dept": "civl"
+		},
+		{
+			"sections_dept": "cnps"
+		},
+		{
+			"sections_dept": "cnps"
+		},
+		{
+			"sections_dept": "cnps"
+		},
+		{
+			"sections_dept": "cnps"
+		},
+		{
+			"sections_dept": "cnps"
+		},
+		{
+			"sections_dept": "cnps"
+		},
+		{
+			"sections_dept": "cnps"
+		},
+		{
+			"sections_dept": "cnps"
+		},
+		{
+			"sections_dept": "cnps"
+		},
+		{
+			"sections_dept": "cnps"
+		},
+		{
+			"sections_dept": "cnps"
+		},
+		{
+			"sections_dept": "crwr"
+		},
+		{
+			"sections_dept": "crwr"
+		},
+		{
+			"sections_dept": "crwr"
+		},
+		{
+			"sections_dept": "crwr"
+		},
+		{
+			"sections_dept": "crwr"
+		},
+		{
+			"sections_dept": "crwr"
+		},
+		{
+			"sections_dept": "crwr"
+		},
+		{
+			"sections_dept": "crwr"
+		},
+		{
+			"sections_dept": "crwr"
+		},
+		{
+			"sections_dept": "crwr"
+		},
+		{
+			"sections_dept": "edcp"
+		},
+		{
+			"sections_dept": "edcp"
+		},
+		{
+			"sections_dept": "edst"
+		},
+		{
+			"sections_dept": "edst"
+		},
+		{
+			"sections_dept": "edst"
+		},
+		{
+			"sections_dept": "edst"
+		},
+		{
+			"sections_dept": "educ"
+		},
+		{
+			"sections_dept": "educ"
+		},
+		{
+			"sections_dept": "eece"
+		},
+		{
+			"sections_dept": "eece"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "epse"
+		},
+		{
+			"sections_dept": "etec"
+		},
+		{
+			"sections_dept": "etec"
+		},
+		{
+			"sections_dept": "etec"
+		},
+		{
+			"sections_dept": "etec"
+		},
+		{
+			"sections_dept": "etec"
+		},
+		{
+			"sections_dept": "etec"
+		},
+		{
+			"sections_dept": "etec"
+		},
+		{
+			"sections_dept": "etec"
+		},
+		{
+			"sections_dept": "etec"
+		},
+		{
+			"sections_dept": "etec"
+		},
+		{
+			"sections_dept": "etec"
+		},
+		{
+			"sections_dept": "etec"
+		},
+		{
+			"sections_dept": "fipr"
+		},
+		{
+			"sections_dept": "fipr"
+		},
+		{
+			"sections_dept": "frst"
+		},
+		{
+			"sections_dept": "frst"
+		},
+		{
+			"sections_dept": "hgse"
+		},
+		{
+			"sections_dept": "hgse"
+		},
+		{
+			"sections_dept": "hgse"
+		},
+		{
+			"sections_dept": "hgse"
+		},
+		{
+			"sections_dept": "kin"
+		},
+		{
+			"sections_dept": "kin"
+		},
+		{
+			"sections_dept": "kin"
+		},
+		{
+			"sections_dept": "kin"
+		},
+		{
+			"sections_dept": "kin"
+		},
+		{
+			"sections_dept": "libr"
+		},
+		{
+			"sections_dept": "libr"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "math"
+		},
+		{
+			"sections_dept": "midw"
+		},
+		{
+			"sections_dept": "midw"
+		},
+		{
+			"sections_dept": "mine"
+		},
+		{
+			"sections_dept": "mine"
+		},
+		{
+			"sections_dept": "mine"
+		},
+		{
+			"sections_dept": "mine"
+		},
+		{
+			"sections_dept": "mine"
+		},
+		{
+			"sections_dept": "mtrl"
+		},
+		{
+			"sections_dept": "mtrl"
+		},
+		{
+			"sections_dept": "musc"
+		},
+		{
+			"sections_dept": "musc"
+		},
+		{
+			"sections_dept": "musc"
+		},
+		{
+			"sections_dept": "musc"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "nurs"
+		},
+		{
+			"sections_dept": "pcth"
+		},
+		{
+			"sections_dept": "phar"
+		},
+		{
+			"sections_dept": "phil"
+		},
+		{
+			"sections_dept": "phth"
+		},
+		{
+			"sections_dept": "phth"
+		},
+		{
+			"sections_dept": "phys"
+		},
+		{
+			"sections_dept": "phys"
+		},
+		{
+			"sections_dept": "plan"
+		},
+		{
+			"sections_dept": "plan"
+		},
+		{
+			"sections_dept": "psyc"
+		},
+		{
+			"sections_dept": "psyc"
+		},
+		{
+			"sections_dept": "psyc"
+		},
+		{
+			"sections_dept": "psyc"
+		},
+		{
+			"sections_dept": "psyc"
+		},
+		{
+			"sections_dept": "psyc"
+		},
+		{
+			"sections_dept": "psyc"
+		},
+		{
+			"sections_dept": "psyc"
+		},
+		{
+			"sections_dept": "sowk"
+		},
+		{
+			"sections_dept": "sowk"
+		},
+		{
+			"sections_dept": "sowk"
+		},
+		{
+			"sections_dept": "sowk"
+		},
+		{
+			"sections_dept": "sowk"
+		},
+		{
+			"sections_dept": "spph"
+		},
+		{
+			"sections_dept": "spph"
+		},
+		{
+			"sections_dept": "spph"
+		},
+		{
+			"sections_dept": "spph"
+		},
+		{
+			"sections_dept": "spph"
+		},
+		{
+			"sections_dept": "spph"
+		},
+		{
+			"sections_dept": "spph"
+		},
+		{
+			"sections_dept": "spph"
+		},
+		{
+			"sections_dept": "spph"
+		},
+		{
+			"sections_dept": "spph"
+		},
+		{
+			"sections_dept": "spph"
+		},
+		{
+			"sections_dept": "thtr"
+		},
+		{
+			"sections_dept": "thtr"
+		}
+	]
+}
