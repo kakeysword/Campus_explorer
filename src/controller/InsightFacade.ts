@@ -12,9 +12,10 @@ export default class InsightFacade implements IInsightFacade {
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		let splitBySpace = id.split(" ");
 		let numSpaces = splitBySpace.length;
-		let dataset: Array<JSON> = new Array();
+		let dataset: Array<JSON> = [];
 
-		if (id.includes("_") || numSpaces === id.length) {
+		// reject if id contains an underscore, is all spaces, or if there is a duplicate dataset
+		if (id.includes("_") || numSpaces === id.length || this.listOfDatasets.has(id)) {
 			throw new InsightError(`InsightFacade:: id=${id} is invalid!`);
 		}
 		// convert content to JSzip object
@@ -34,10 +35,17 @@ export default class InsightFacade implements IInsightFacade {
 
 					file.async("text").then((text: string) => {
 						// get course section info from each file
-						console.log("file content", text, "\n");
 						const json = JSON.parse(text);
-						dataset.push(json);
+						//console.log("file content", json, "\n");
+						if (this.isValidSection(json)) {
+							dataset.push(json);
+						} else {
+						}
+						if (dataset.length == 0) {
+							throw new InsightError("No valid sections!");
+						}
 					});
+					this.listOfDatasets.set(id, dataset); // should only add dataset upon successful validation
 				});
 			})
 			.catch((err: any) => {
@@ -48,9 +56,53 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	// helper to check whether
-	private isValidSection(course: JSON): boolean {
+	private isValidSection(course: any): boolean {
+		let valid = false;
+		const keys = [
+			"tier_eighty_five",
+			"tier_ninety",
+			"Title",
+			"Section",
+			"Detail",
+			"tier_seventy_two",
+			"Other",
+			"Low",
+			"tier_sixty_four",
+			"id",
+			"tier_sixty_eight",
+			"tier_zero",
+			"tier_seventy_six",
+			"tier_thirty",
+			"tier_fifty",
+			"Professor",
+			"Audit",
+			"tier_g_fifty",
+			"tier_forty",
+			"Withdrew",
+			"Year",
+			"tier_twenty",
+			"Stddev",
+			"Enrolled",
+			"tier_fifty_five",
+			"tier_eighty",
+			"tier_sixty",
+			"tier_ten",
+			"High",
+			"Course",
+			"Session",
+			"Pass",
+			"Fail",
+			"Avg",
+			"Campus",
+			"Subject",
+		];
 
-		return false;
+		const resultValue: any = course.result;
+		for (let i of resultValue) {
+			let courseSectionKeys: string[] = Object.keys(i);
+			valid = keys === courseSectionKeys;
+		}
+		return valid;
 	}
 
 	public async removeDataset(id: string): Promise<string> {
