@@ -1,4 +1,4 @@
-import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightResult } from "./IInsightFacade";
+import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightError, InsightResult } from "./IInsightFacade";
 
 /**
  * This is the main programmatic entry point for the project.
@@ -20,7 +20,56 @@ export default class InsightFacade implements IInsightFacade {
 
 	public async performQuery(query: unknown): Promise<InsightResult[]> {
 		// TODO: Remove this once you implement the methods!
-		throw new Error(`InsightFacadeImpl::performQuery() is unimplemented! - query=${query};`);
+
+		//Parse query into JSON object
+		let JSONquery;
+		try {
+			JSONquery = this.readQuery(query);
+		} catch {
+			throw new InsightError();
+		}
+
+		//Validate query
+		if (!this.validateQuery(JSONquery)) {
+			throw new InsightError();
+		}
+
+		//Read dataset from file
+		const dataset = JSON.parse("{}");
+
+		//Do the query
+		let results = this.doQuery(JSONquery, dataset);
+
+		//Sort results
+		results = this.sortResult("put order here", results);
+		return results;
+	}
+
+	// Helper that returns true if query is valid and false otherwise
+	private validateQuery(query: JSON): Boolean {
+		// TODO: Validate query (keys (name_key), input type, where and options (and columns))
+		return false;
+	}
+
+	// Helper that returns query as a JSON Object, throws syntax error if not in json format or insight error if query is not a string
+	private readQuery(query: unknown): JSON {
+		if (typeof query === "string") {
+			return JSON.parse(query);
+		} else {
+			throw new InsightError();
+		}
+	}
+
+	// Helper that filters dataset using query and returns a Insight result array
+	private doQuery(query: JSON, dataset: JSON): InsightResult[] {
+		//TODO: Do query (IS, NOT, AND, OR, GT, lT, EQ, Wildcard) (maybe make recursive?)
+		return [{ default: "default" }];
+	}
+
+	// Helper that returns InsightResult[] in the order specified by order
+	private sortResult(order: string, results: InsightResult[]): InsightResult[] {
+		//TODO: result sorted according to order
+		return results;
 	}
 
 	public async listDatasets(): Promise<InsightDataset[]> {
