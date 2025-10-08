@@ -226,6 +226,7 @@ describe("InsightFacade", function () {
 			try {
 				result = await facade.performQuery(input);
 			} catch (err) {
+				console.log(err);
 				if (!errorExpected) {
 					expect.fail(`performQuery threw unexpected error: ${err}`);
 				}
@@ -284,6 +285,8 @@ describe("InsightFacade", function () {
 		it("[invalid/InvalidKeyTypeIs.json] invalid key type IS", checkQuery);
 		it("[invalid/OrEmptyArray.json] or empty array", checkQuery);
 		it("[invalid/AndNotObject.json] and not object", checkQuery);
+		it("[invalid/invalidKeyTypeInIS.json] invalid key type is", checkQuery);
+		it("[invalid/invalidKeyTypeInGT.json] invalid key type is", checkQuery);
 
 		//Invalid query tests (General)
 		it("[invalid/tooManyEntries.json] Too many entries", checkQuery);

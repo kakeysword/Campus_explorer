@@ -9,6 +9,8 @@ import { readdir } from "node:fs";
  */
 export default class InsightFacade implements IInsightFacade {
 	private listOfDatasetIDs: Set<string> = new Set(); // keep track of ALL datasets that get added
+	private mfields = ["year", "avg", "pass", "fail", "audit"];
+	private sfields = ["uuid", "id", "title", "instructor", "dept"];
 
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		let dataset: Array<JSON> = [];
@@ -138,8 +140,19 @@ export default class InsightFacade implements IInsightFacade {
 
 	// Helper that throws Insight Error if query is invalid
 	private async validateQuery(query: object): Promise<void> {
-		// TODO: Validate query (keys (name_key), input type, where and options (and columns))
 		let id;
+
+		if (Object.keys(query).length != 2) {
+			throw new InsightError("Incorrect number of keys");
+		}
+
+		if (!(Object.keys(query)[0] === "WHERE")) {
+			throw new InsightError("WHERE key missing or not first");
+		}
+
+		if (!(Object.keys(query)[1] === "OPTIONS")) {
+			throw new InsightError("OPTIONS key missing or not second");
+		}
 
 		// OPTIONS validation
 		if (!("OPTIONS" in query)) {
@@ -153,7 +166,7 @@ export default class InsightFacade implements IInsightFacade {
 				throw new InsightError("Missing COLUMNS key");
 			}
 			if (!(Array.isArray(query.OPTIONS.COLUMNS) && query.OPTIONS.COLUMNS.every((item) => typeof item === "string"))) {
-				throw new InsightError("OPTIONS missing COLUMNS");
+				throw new InsightError("COLUMNS missing string array");
 			}
 
 			if (query.OPTIONS.COLUMNS.length <= 0) {
@@ -164,21 +177,19 @@ export default class InsightFacade implements IInsightFacade {
 			id = query.OPTIONS.COLUMNS[0].split("_", 1)[0];
 
 			//check if supposed id is correct
-			const path = "./data";
-			try {
-				const files = await fs.readdir(path);
-				for (const file of files) this.listOfDatasetIDs.add(file.split(".")[0]);
-			} catch {
-				throw new InsightError("Error with retrieving dataset files");
-			}
-			if (this.listOfDatasetIDs.has(id)) {
-				throw new InsightError("id not in dataset list");
-			}
+			// const path = "./data";
+			// try {
+			// 	const files = await fs.readdir(path);
+			// 	for (const file of files) this.listOfDatasetIDs.add(file.split(".")[0]);
+			// } catch {
+			// 	throw new InsightError("Error with retrieving dataset files");
+			// }
+			// if (this.listOfDatasetIDs.has(id)) {
+			// 	throw new InsightError("id not in dataset list");
+			// }
 
 			for (let i = 0; i < query.OPTIONS.COLUMNS.length; i++) {
-				if (!this.checkKey(query.OPTIONS.COLUMNS[i], id)) {
-					throw new InsightError("COLUMNS must include valid keys");
-				}
+				this.checkKey(query.OPTIONS.COLUMNS[i], id);
 			}
 
 			if ("ORDER" in query.OPTIONS) {
@@ -186,8 +197,9 @@ export default class InsightFacade implements IInsightFacade {
 					if (!query.OPTIONS.COLUMNS.includes(query.OPTIONS.ORDER)) {
 						throw new InsightError("ORDER key must be in COLUMNS");
 					}
+				} else {
+					throw new InsightError("Missing ORDER key");
 				}
-				throw new InsightError("Missing ORDER key");
 			}
 		} else {
 			throw new InsightError("OPTIONS not object");
@@ -200,55 +212,148 @@ export default class InsightFacade implements IInsightFacade {
 		if (query.WHERE === null) {
 			throw new InsightError("Missing WHERE input");
 		}
-		if (this.checkWHEREInputs(query, id)) {
-			throw new InsightError("Invalid query");
+		if (!(typeof query.WHERE === "object")) {
+			throw new InsightError("WHERE not object");
+		}
+		this.checkWHEREInputs(query.WHERE, id);
+	}
+
+	// Private recursive helper to check all WHERE keys and inputs
+	// and throws InsightError at the first invalid aspect
+	private checkWHEREInputs(query: object, id: string) {
+		this.isSingleKey(query);
+		if ("IS" in query) {
+			if (!(typeof query.IS === "object") || query.IS === null) {
+				throw new InsightError("IS input not object");
+			}
+			this.isSingleKey(query.IS);
+			const key = Object.keys(query.IS)[0];
+			this.checkKey(key, id);
+			this.checkInput(key, (query.IS as any)[key]);
+			if (typeof (query.IS as any)[key] === "string" && (query.IS as any)[key].includes("*")) {
+				this.checkWildcard((query.IS as any)[key]);
+			}
+			if (!this.keyInList(key, this.sfields)) {
+				throw new InsightError("IS must take a string field");
+			}
+			//return
+		} else if ("EQ" in query) {
+			if (!(typeof query.EQ === "object") || query.EQ === null) {
+				throw new InsightError("EQ input not object");
+			}
+			this.isSingleKey(query.EQ);
+			const key = Object.keys(query.EQ)[0];
+			this.checkKey(key, id);
+			this.checkInput(key, (query.EQ as any)[key]);
+			if (!this.keyInList(key, this.mfields)) {
+				throw new InsightError("EQ must take a number field");
+			}
+			//return
+		} else if ("GT" in query) {
+			if (!(typeof query.GT === "object") || query.GT === null) {
+				throw new InsightError("GT input not object");
+			}
+			this.isSingleKey(query.GT);
+			const key = Object.keys(query.GT)[0];
+			this.checkKey(key, id);
+			this.checkInput(key, (query.GT as any)[key]);
+			if (!this.keyInList(key, this.mfields)) {
+				throw new InsightError("GT must take a number field");
+			}
+			//return
+		} else if ("LT" in query) {
+			if (!(typeof query.LT === "object") || query.LT === null) {
+				throw new InsightError("LT input not object");
+			}
+			this.isSingleKey(query.LT);
+			const key = Object.keys(query.LT)[0];
+			this.checkKey(key, id);
+			this.checkInput(key, (query.LT as any)[key]);
+			if (!this.keyInList(key, this.mfields)) {
+				throw new InsightError("LT must take a number field");
+			}
+			//return
+		} else if ("NOT" in query) {
+			if (!(typeof query.NOT === "object") || query.NOT === null) {
+				throw new InsightError("NOT input not object");
+			}
+			this.isSingleKey(query.NOT);
+			// Calls on rest of the fields
+			this.checkWHEREInputs(query.NOT, id);
+		} else if ("AND" in query) {
+			if (!(Array.isArray(query.AND) && query.AND.every((item) => typeof item === "object"))) {
+				throw new InsightError("AND missing object array");
+			}
+			if (query.AND.length <= 0) {
+				throw new InsightError("AND array must have at least one Object");
+			}
+			for (let i = 0; i < query.AND.length; i++) {
+				// Calls on rest of the fields
+				this.checkWHEREInputs(query.AND[i], id);
+			}
+		} else if ("OR" in query) {
+			if (!(Array.isArray(query.OR) && query.OR.every((item) => typeof item === "object"))) {
+				throw new InsightError("OR missing object array");
+			}
+			if (query.OR.length <= 0) {
+				throw new InsightError("OR array must have at least one Object");
+			}
+			for (let i = 0; i < query.OR.length; i++) {
+				// Calls on rest of the fields
+				this.checkWHEREInputs(query.OR[i], id);
+			}
+		} else {
+			throw new InsightError("Invalid Key");
 		}
 	}
 
-	//private recursive helper to check all WHERE keys and inputs
-	private checkWHEREInputs(query: object, id: string): Boolean {
-		const logic = ["IS", "NOT", "AND", "OR", "LT", "GT", "EQ"];
-		//AND and OR must have an array of at least one object
-		//GT, LT, EQ can only get used on number fields
-		//IS takes in one object with one string field
-		//NOT has one filter in it
-		//Always have one big wrapper and goes in
-		// AND, OR, NOT are wrappers
-		// GT, lT, EQ end the path
-		return false;
+	// Private helper that returns true if the non id part of the key is in a list and false if not
+	// @param key is in the format id_key
+	// Assumes checkKey is always ran before
+	private keyInList(key: string, list: string[]): Boolean {
+		const keyEnd = key.split("_", 2)[1];
+		return list.includes(keyEnd);
 	}
 
-	//private helper to check key validity, returns false if invalid and true if valid
-	private checkKey(key: string, id: string): Boolean {
+	// Private helper to check if an object has only one key and throws an InsightError if not
+	private isSingleKey(query: object) {
+		const key = Object.keys(query);
+		if (key.length != 1) {
+			throw new InsightError("Too many keys at once");
+		}
+	}
+	// Private helper to check key validity and throws an InsightError if invalid
+	private checkKey(key: string, id: string) {
 		const keys = ["uuid", "id", "title", "instructor", "dept", "year", "avg", "pass", "fail", "audit"];
-		if (id.length > key.length) {
-			return false;
-		}
 		const arr = key.split("_");
-		if (arr.length != 2) {
-			return false;
+		const invalid = id.length > key.length || arr.length != 2 || !(id === arr[0] && keys.includes(arr[1]));
+		if (invalid) {
+			throw new InsightError("Invalid key");
 		}
-		return id === arr[0] && key === arr[1];
 	}
 
-	//private helper to check for correct input type
-	private checkInput(key: string, input: any): Boolean {
-		const keys = ["uuid", "id", "title", "instructor", "dept", "year", "avg", "pass", "fail", "audit"];
-		for (let i = 0; i < keys.length; i++) {
-			if (key.includes(keys[i])) {
-				if (i < 5) {
-					return typeof input === "string";
-				} else {
-					return typeof input === "number";
-				}
+	// Private helper to check for valid input type and throws an InsightError if invalid
+	// Assumes is always ran after checkKey
+	private checkInput(key: string, input: any) {
+		if (this.keyInList(key, this.mfields)) {
+			if (!(typeof input === "number")) {
+				throw new InsightError("Invalid key type (expects number)");
 			}
 		}
-		return false;
+		if (this.keyInList(key, this.sfields)) {
+			if (!(typeof input === "string")) {
+				throw new InsightError("Invalid key type (expects string)");
+			}
+		}
 	}
 
+	// Private Helper that checks if the wildcard in input is a valid format
+	// and throws an InsightError if invalid
 	// @param input must include "*"
-	private checkWildcard(input: string): Boolean {
-		return input[0] === "*" || input[input.length - 1] === "*";
+	private checkWildcard(input: string) {
+		if (!(input[0] === "*" || input[input.length - 1] === "*")) {
+			throw new InsightError("Invalid wildcard");
+		}
 	}
 
 	// Helper that filters dataset using query and returns an Insight result array
