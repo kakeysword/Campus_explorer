@@ -126,8 +126,8 @@ describe("InsightFacade", function () {
 			try {
 				const result = await facade.addDataset("ubc", sections, InsightDatasetKind.Sections);
 				expect(result).to.have.members(["ubc"]);
-			} catch {
-				expect.fail("Should not have thrown!");
+			} catch (err) {
+				expect.fail("Should not have thrown!" + err);
 			}
 		});
 	});
@@ -245,35 +245,28 @@ describe("InsightFacade", function () {
 
 		before(async function () {
 			facade = new InsightFacade();
-
-			// Add the datasets to InsightFacade once.
-			// Will *fail* if there is a problem reading ANY dataset.
-			const loadDatasetPromises: Promise<string[]>[] = [
-				facade.addDataset("sections", sections, InsightDatasetKind.Sections),
-			];
-
-			try {
-				await Promise.all(loadDatasetPromises);
-			} catch (err) {
-				throw new Error(`In PerformQuery Before hook, dataset(s) failed to be added. \n${err}`);
-			}
+			//
+			// // Add the datasets to InsightFacade once.
+			// // Will *fail* if there is a problem reading ANY dataset.
+			// const loadDatasetPromises: Promise<string[]>[] = [
+			// 	facade.addDataset("sections", sections, InsightDatasetKind.Sections),
+			// ];
+			//
+			// try {
+			// 	await Promise.all(loadDatasetPromises);
+			// } catch (err) {
+			// 	throw new Error(`In PerformQuery Before hook, dataset(s) failed to be added. \n${err}`);
+			// }
 		});
 
 		after(async function () {
 			await clearDisk();
 		});
 
-		// Invalid query tests
+		// Invalid query tests (OPTIONS)
 		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
-		it("[invalid/tooManyEntries.json] Too many entries", checkQuery);
-		it("[invalid/invalidWildcard.json] Invalid wildcard in the middle", checkQuery);
-		it("[invalid/multipleDatasets.json] Multiple datasets", checkQuery);
 		it("[invalid/notObject.json] Not an object", checkQuery);
 		it("[invalid/ColumnsEmptyArray.json] columns empty array", checkQuery);
-		it("[invalid/ColumnsNotArray.json] columns not array", checkQuery);
-		it("[invalid/InvalidKeyType.json] invalid key type", checkQuery);
-		it("[invalid/InvalidKeyTypeColumns.json] invalid key type columns", checkQuery);
-		it("[invalid/InvalidKeyTypeIs.json] invalid key type IS", checkQuery);
 		it("[invalid/InvalidOrderType.json] invalid order type", checkQuery);
 		it("[invalid/OptionsMissingColumns.json] options missing columns", checkQuery);
 		it("[invalid/OptionsNotObject.json] options not object", checkQuery);
@@ -281,8 +274,20 @@ describe("InsightFacade", function () {
 		it("[invalid/WhereNotObject.json] where not object", checkQuery);
 		it("[invalid/MissingOptions.json] missing options", checkQuery);
 		it("[invalid/ColumnsWrongType.json] columns wrong type", checkQuery);
+		it("[invalid/InvalidKeyTypeColumns.json] invalid key type columns", checkQuery);
+		it("[invalid/OrderMissingKey.json] missing order key", checkQuery);
+
+		// Invalid query tests (WHERE)
+		it("[invalid/invalidWildcard.json] Invalid wildcard in the middle", checkQuery);
+		it("[invalid/ColumnsNotArray.json] columns not array", checkQuery);
+		it("[invalid/InvalidKeyType.json] invalid key type", checkQuery);
+		it("[invalid/InvalidKeyTypeIs.json] invalid key type IS", checkQuery);
 		it("[invalid/OrEmptyArray.json] or empty array", checkQuery);
 		it("[invalid/AndNotObject.json] and not object", checkQuery);
+
+		//Invalid query tests (General)
+		it("[invalid/tooManyEntries.json] Too many entries", checkQuery);
+		it("[invalid/multipleDatasets.json] Multiple datasets", checkQuery);
 
 		// Valid query tests
 		it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);

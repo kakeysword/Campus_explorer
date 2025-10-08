@@ -123,7 +123,7 @@ export default class InsightFacade implements IInsightFacade {
 		}
 
 		//Validate query
-		this.validateQuery(query);
+		await this.validateQuery(query);
 
 		//Read dataset from file
 		const dataset = JSON.parse("{}");
@@ -137,59 +137,118 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	// Helper that throws Insight Error if query is invalid
-	private validateQuery(query: object): void {
+	private async validateQuery(query: object): Promise<void> {
 		// TODO: Validate query (keys (name_key), input type, where and options (and columns))
-
-		// WHERE validation
-		if (!("WHERE" in query)) {
-			throw new InsightError("Missing WHERE");
-		}
-		if (query.WHERE === null) {
-			throw new InsightError("Missing WHERE value");
-		}
+		let id;
 
 		// OPTIONS validation
 		if (!("OPTIONS" in query)) {
-			throw new InsightError("Missing OPTIONS");
+			throw new InsightError("Query missing OPTIONS");
 		}
 		if (typeof query.OPTIONS === "object") {
 			if (query.OPTIONS === null) {
-				throw new InsightError("Missing OPTIONS value");
+				throw new InsightError("Missing OPTIONS input");
 			}
 			if (!("COLUMNS" in query.OPTIONS)) {
-				throw new InsightError("Missing COLUMNS");
+				throw new InsightError("Missing COLUMNS key");
 			}
-			if (!Array.isArray(query.OPTIONS.COLUMNS)) {
-				throw new InsightError("Missing COLUMNS");
+			if (!(Array.isArray(query.OPTIONS.COLUMNS) && query.OPTIONS.COLUMNS.every((item) => typeof item === "string"))) {
+				throw new InsightError("OPTIONS missing COLUMNS");
+			}
+
+			if (query.OPTIONS.COLUMNS.length <= 0) {
+				throw new InsightError("COLUMNS empty array");
+			}
+
+			//get supposed id from options columns
+			id = query.OPTIONS.COLUMNS[0].split("_", 1)[0];
+
+			//check if supposed id is correct
+			const path = "./data";
+			try {
+				const files = await fs.readdir(path);
+				for (const file of files) this.listOfDatasetIDs.add(file.split(".")[0]);
+			} catch {
+				throw new InsightError("Error with retrieving dataset files");
+			}
+			if (this.listOfDatasetIDs.has(id)) {
+				throw new InsightError("id not in dataset list");
+			}
+
+			for (let i = 0; i < query.OPTIONS.COLUMNS.length; i++) {
+				if (!this.checkKey(query.OPTIONS.COLUMNS[i], id)) {
+					throw new InsightError("COLUMNS must include valid keys");
+				}
+			}
+
+			if ("ORDER" in query.OPTIONS) {
+				if (typeof query.OPTIONS.ORDER === "string") {
+					if (!query.OPTIONS.COLUMNS.includes(query.OPTIONS.ORDER)) {
+						throw new InsightError("ORDER key must be in COLUMNS");
+					}
+				}
+				throw new InsightError("Missing ORDER key");
 			}
 		} else {
 			throw new InsightError("OPTIONS not object");
 		}
+
+		// WHERE INITIAL validation
+		if (!("WHERE" in query)) {
+			throw new InsightError("Query missing WHERE");
+		}
+		if (query.WHERE === null) {
+			throw new InsightError("Missing WHERE input");
+		}
+		if (this.checkWHEREInputs(query, id)) {
+			throw new InsightError("Invalid query");
+		}
 	}
 
-	//private helper to check key validity
+	//private recursive helper to check all WHERE keys and inputs
+	private checkWHEREInputs(query: object, id: string): Boolean {
+		const logic = ["IS", "NOT", "AND", "OR", "LT", "GT", "EQ"];
+		//AND and OR must have an array of at least one object
+		//GT, LT, EQ can only get used on number fields
+		//IS takes in one object with one string field
+		//NOT has one filter in it
+		//Always have one big wrapper and goes in
+		// AND, OR, NOT are wrappers
+		// GT, lT, EQ end the path
+		return false;
+	}
+
+	//private helper to check key validity, returns false if invalid and true if valid
 	private checkKey(key: string, id: string): Boolean {
-		const keys = ["avg", "pass", "fail", "audit", "year", "dept", "id", "instructor", "title", "uuid"];
+		const keys = ["uuid", "id", "title", "instructor", "dept", "year", "avg", "pass", "fail", "audit"];
 		if (id.length > key.length) {
 			return false;
 		}
-		let keySection = false;
-		for (let i = 0; i < key.length; i++) {
-			if (keySection) {
-				return keys.includes(key.slice(i, key.length));
-			} else {
-				if (i > id.length) {
-					return false;
+		const arr = key.split("_");
+		if (arr.length != 2) {
+			return false;
+		}
+		return id === arr[0] && key === arr[1];
+	}
+
+	//private helper to check for correct input type
+	private checkInput(key: string, input: any): Boolean {
+		const keys = ["uuid", "id", "title", "instructor", "dept", "year", "avg", "pass", "fail", "audit"];
+		for (let i = 0; i < keys.length; i++) {
+			if (key.includes(keys[i])) {
+				if (i < 5) {
+					return typeof input === "string";
+				} else {
+					return typeof input === "number";
 				}
-				if (!(id[i] === key[i])) {
-					return false;
-				}
-			}
-			if (key[i] === "_") {
-				keySection = true;
 			}
 		}
-		return true;
+		return false;
+	}
+
+	// @param input must include "*"
+	private checkWildcard(input: string): Boolean {
+		return input[0] === "*" || input[input.length - 1] === "*";
 	}
 
 	// Helper that filters dataset using query and returns an Insight result array
