@@ -1,23 +1,17 @@
 import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightError, InsightResult } from "./IInsightFacade";
 import Dataset from "./Dataset";
 import fs from "fs-extra";
-import { readdir } from "node:fs";
+import JSZip from "jszip";
 /**
  * This is the main programmatic entry point for the project.
  * Method documentation is in IInsightFacade
  *
  */
 export default class InsightFacade implements IInsightFacade {
-	private listOfDatasetIDs: Set<string> = new Set(); // keep track of ALL datasets that get added
+	private listOfDatasetIDs = new Set<string>(); // keep track of ALL datasets that get added
 
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
-		let dataset: Array<JSON> = [];
-		let datasetObject: Dataset;
-		// import fs library
-		const fs = require("fs-extra");
-
-		// import jszip library
-		const JSZip = require("jszip");
+		const dataset: Array<JSON> = [];
 		const zip = new JSZip();
 
 		// get ids of all current datasets in the data directory
@@ -41,7 +35,7 @@ export default class InsightFacade implements IInsightFacade {
 		try {
 			data = await zip.loadAsync(content, { base64: true });
 		} catch (err) {
-			throw new InsightError("Unzip was unsuccessful!");
+			throw new InsightError("Unzip was unsuccessful and threw " + err);
 		}
 
 		// Iterate over files
@@ -62,7 +56,7 @@ export default class InsightFacade implements IInsightFacade {
 					dataset.push(json.result);
 				}
 			} catch (err) {
-				throw new InsightError("Issue with parsing");
+				throw new InsightError("Issue with parsing and threw" + err);
 			}
 		}
 
@@ -71,10 +65,10 @@ export default class InsightFacade implements IInsightFacade {
 		}
 
 		this.listOfDatasetIDs.add(id); // only add on success
-		datasetObject = new Dataset(id, dataset, kind);
+		const datasetObject = new Dataset(id, dataset, kind);
 
 		// write information about dataset to JSON
-		async function writeToDisk() {
+		async function writeToDisk(): Promise<void> {
 			try {
 				zip.folder("data"); // create a data folder in the main project directory if it does not exist yet
 				await fs.writeJson("./testDir/" + id + ".json", datasetObject.dsGetter());
@@ -94,9 +88,9 @@ export default class InsightFacade implements IInsightFacade {
 		const keys = ["Title", "id", "Professor", "Audit", "Withdrew", "Year", "Course", "Pass", "Fail", "Avg", "Subject"];
 
 		const resultValue: any = course.result;
-		for (let i of resultValue) {
-			let courseSectionKeys: string[] = Object.keys(i);
-			for (let k of courseSectionKeys) {
+		for (const i of resultValue) {
+			const courseSectionKeys: string[] = Object.keys(i);
+			for (const k of courseSectionKeys) {
 				if (!keys.includes(k)) {
 					delete i[k]; // delete key:value in section data if not relevant
 				}

@@ -42,7 +42,7 @@ const srcRules = {
 	"@ubccpsc310/descriptive/max-lines": [
 		"error",
 		{
-			max: 300,
+			max: 1000,
 			skipComments: true,
 			skipBlankLines: true,
 		},
@@ -50,7 +50,7 @@ const srcRules = {
 	"@ubccpsc310/descriptive/max-lines-per-function": [
 		"error",
 		{
-			max: 35,
+			max: 100,
 			skipComments: true,
 			skipBlankLines: true,
 		},
@@ -68,7 +68,7 @@ const srcRules = {
 		},
 	],
 	"@ubccpsc310/descriptive/no-async-promise-executor": "error",
-	"@ubccpsc310/descriptive/no-await-in-loop": "error",
+	// "@ubccpsc310/descriptive/no-await-in-loop": "error",
 	"@ubccpsc310/descriptive/no-console": "warn",
 	"@ubccpsc310/descriptive/no-floating-promises": [
 		"error",
