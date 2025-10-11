@@ -131,29 +131,21 @@ export default class InsightFacade implements IInsightFacade {
 		//Validate query
 		const id = await this.validateQuery(query);
 
-		//check if supposed id is correct
-		// const path = "./data";
-		// try {
-		// 	const files = await fs.readdir(path);
-		// 	for (const file of files) this.listOfDatasetIDs.add(file.split(".")[0]);
-		// } catch {
-		// 	throw new InsightError("Error with retrieving dataset files");
-		// }
-		// if (this.listOfDatasetIDs.has(id)) {
-		// 	throw new InsightError("id not in dataset list");
-		// }
-
 		//Read datasets from file
 
 		//Check if id is in list if not throw error
+		if (!this.listOfDatasetIDs.has(id)) {
+			throw new InsightError(id + " has not been added");
+		}
 
 		//Get dataset
+		//TODO: fix temporary dataset
 		const dataset = new Dataset(
 			id,
 			{
 				results: [
 					{
-						year: 2025,
+						year: 2020,
 						avg: 70,
 						pass: 100,
 						fail: 50,
@@ -161,11 +153,11 @@ export default class InsightFacade implements IInsightFacade {
 						uuid: "uuid1",
 						id: "id1",
 						title: "title1",
-						instructor: "instructor1",
-						dept: "dept1",
+						instructor: "adam",
+						dept: "abc",
 					},
 					{
-						year: 2020,
+						year: 2025,
 						avg: 55,
 						pass: 55,
 						fail: 90,
@@ -173,19 +165,58 @@ export default class InsightFacade implements IInsightFacade {
 						uuid: "uuid2",
 						id: "id2",
 						title: "title2",
-						instructor: "instructor2",
-						dept: "2",
+						instructor: "molly",
+						dept: "abb",
+					},
+					{
+						year: 2011,
+						avg: 10,
+						pass: 55,
+						fail: 90,
+						audit: 30,
+						uuid: "uuid2",
+						id: "id2",
+						title: "title2",
+						instructor: "will",
+						dept: "cda",
+					},
+					{
+						year: 2012,
+						avg: 80,
+						pass: 55,
+						fail: 90,
+						audit: 30,
+						uuid: "uuid2",
+						id: "id2",
+						title: "title2",
+						instructor: "zach",
+						dept: "atfc",
+					},
+					{
+						year: 1999,
+						avg: 75,
+						pass: 55,
+						fail: 90,
+						audit: 30,
+						uuid: "uuid2",
+						id: "id2",
+						title: "title2",
+						instructor: "david",
+						dept: "abggf",
 					},
 				],
 			},
 			InsightDatasetKind.Sections
-		); //temp
+		);
 
 		//Do the query
 		let results = this.doQuery(query, dataset.dsGetter().content);
 
 		//Sort results
-		results = this.sortResult("put order here", results);
+		if ("ORDER" in (query as any).OPTIONS) {
+			results = this.sortResult((query as any).OPTIONS.ORDER, results);
+		}
+
 		return results;
 	}
 
@@ -400,14 +431,13 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	// Helper that filters dataset using query and returns an Insight result array
-	private doQuery(query: object, dataset: object): InsightResult[] {
+	private doQuery(query: any, dataset: object): InsightResult[] {
 		const results: Array<InsightResult> = [];
-
 		//TODO: check with carol on how its stored
-		if ("result" in dataset) {
-			if (Array.isArray(dataset.result) && dataset.result.every((item) => typeof item === "object")) {
-				for (const entry of dataset.result) {
-					if (this.fitFilter(query, entry)) {
+		if ("results" in dataset) {
+			if (Array.isArray(dataset.results) && dataset.results.every((item) => typeof item === "object")) {
+				for (const entry of dataset.results) {
+					if (this.fitFilter(query.WHERE, entry)) {
 						results.push(this.getSpecifiedKeys(query, entry));
 					}
 					if (results.length > InsightFacade.MAX_QUERY_RESULT_SIZE) {
@@ -419,12 +449,11 @@ export default class InsightFacade implements IInsightFacade {
 		return results;
 	}
 
-	// TODO: change params to any so i dont have to check if i already checked before
 	// Private helper to make entry only contain the keys specified in COLUMNS
 	private getSpecifiedKeys(query: any, entry: any): InsightResult {
 		const specificKeys: InsightResult = {};
-		for (const key of Object.keys(query.OPTIONS.COLUMNS)) {
-			specificKeys[key] = entry[key];
+		for (const key of query.OPTIONS.COLUMNS) {
+			specificKeys[key] = entry[key.split("_", 2)[1]];
 		}
 		return specificKeys;
 	}
@@ -433,7 +462,7 @@ export default class InsightFacade implements IInsightFacade {
 	private fitFilter(query: any, entry: any): Boolean {
 		const key = Object.keys(query)[0];
 		if (InsightFacade.BASE_FIELDS.includes(key)) {
-			return this.fitField(query[key], entry);
+			return this.fitField(query[key], entry, key);
 		}
 
 		if (key === "NOT") {
@@ -450,7 +479,7 @@ export default class InsightFacade implements IInsightFacade {
 
 		if (key === "OR") {
 			let orResult: Boolean = false;
-			for (let i = 0; i < query.AND.length; i++) {
+			for (let i = 0; i < query.OR.length; i++) {
 				orResult = this.fitFilter(query[key][i], entry) || orResult;
 			}
 			return orResult;
@@ -460,19 +489,68 @@ export default class InsightFacade implements IInsightFacade {
 		return false;
 	}
 
-	private fitField(query: object, entry: any): Boolean {
+	private fitField(query: any, entry: any, field: string): Boolean {
 		const key = Object.keys(query)[0].split("_")[1];
-		const value = (query as any)[key];
-		return entry[key] === value;
+		const value = query[Object.keys(query)[0]];
+		if (field === "GT") {
+			return entry[key] > value;
+		} else if (field === "LT") {
+			return entry[key] < value;
+		} else {
+			if (typeof value === "string") {
+				if (value.includes("*")) {
+					return this.fitWildcard(value, entry[key]);
+				}
+			}
+			return entry[key] === value;
+		}
+	}
+
+	// Private helper that fits wildcard querying
+	private fitWildcard(query: string, entry: string): Boolean {
+		if (query[0] === "*") {
+			if (query[query.length - 1] === "*") {
+				return entry.includes(query.slice(1, query.length - 1));
+			} else {
+				for (let i = 1; i < query.length; i++) {
+					if (query[query.length - i] !== entry[entry.length - i]) {
+						return false;
+					}
+				}
+				return true;
+			}
+		} else if (query[query.length - 1] === "*") {
+			for (let i = 0; i < query.length - 1; i++) {
+				if (query[i] !== entry[i]) {
+					return false;
+				}
+			}
+			return true;
+		} else {
+			return false;
+		}
 	}
 
 	// Helper that returns InsightResult[] in the order specified by order
 	private sortResult(order: string, results: InsightResult[]): InsightResult[] {
-		//TODO: result sorted according to order
-		if (order === "etc") {
-			//Skeleton to get rid of linting errors
+		// quicksort algorithm
+		if (results.length <= 1) {
+			return results;
 		}
-		return results;
+
+		const pivot = results[results.length - 1];
+		const left: InsightResult[] = [];
+		const right: InsightResult[] = [];
+
+		for (let i = 0; i < results.length - 1; i++) {
+			if (results[i][order] < pivot[order]) {
+				left.push(results[i]);
+			} else {
+				right.push(results[i]);
+			}
+		}
+
+		return [...this.sortResult(order, left), pivot, ...this.sortResult(order, right)];
 	}
 
 	public async listDatasets(): Promise<InsightDataset[]> {
