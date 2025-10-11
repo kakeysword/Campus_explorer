@@ -32,16 +32,12 @@
 		"chai": "4.3.4",
 		"chai-as-promised": "7.1.1",
 		"chai-http": "4.4.0",
-		"eslint": "^9.36.0",
-		"eslint-config-prettier": "^10.1.0",
-		"eslint-plugin-prettier": "^5.5.0",
 		"mocha": "11.7.1",
 		"nyc": "17.1.0",
 		"prettier": "3.6.2",
 		"supertest": "7.1.4",
 		"ts-node": "10.9.2",
-		"typescript": "^5.9.2",
-		"typescript-eslint": "^8.45.0"
+		"typescript": "^5.9.2"
 	},
 	"scripts": {
 		"postinstall": "git config core.hooksPath .githooks",
