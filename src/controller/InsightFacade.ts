@@ -1,7 +1,15 @@
-import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightError, InsightResult } from "./IInsightFacade";
+import {
+	IInsightFacade,
+	InsightDataset,
+	InsightDatasetKind,
+	InsightError,
+	InsightResult,
+	ResultTooLargeError,
+} from "./IInsightFacade";
 import Dataset from "./Dataset";
 import fs from "fs-extra";
 import JSZip from "jszip";
+
 /**
  * This is the main programmatic entry point for the project.
  * Method documentation is in IInsightFacade
@@ -9,8 +17,10 @@ import JSZip from "jszip";
  */
 export default class InsightFacade implements IInsightFacade {
 	private listOfDatasetIDs = new Set<string>(); // keep track of ALL datasets that get added
-	private mFields = ["year", "avg", "pass", "fail", "audit"];
-	private sFields = ["uuid", "id", "title", "instructor", "dept"];
+	private static MFIELDS = ["year", "avg", "pass", "fail", "audit"];
+	private static SFIELDS = ["uuid", "id", "title", "instructor", "dept"];
+	private static BASE_FIELDS = ["IS", "EQ", "GT", "LT"];
+	private static MAX_QUERY_RESULT_SIZE = 5000;
 
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		const dataset: Array<JSON> = [];
@@ -21,8 +31,8 @@ export default class InsightFacade implements IInsightFacade {
 		try {
 			const files = await fs.readdir(path);
 			for (const file of files) this.listOfDatasetIDs.add(file.split(".")[0]);
-		} catch {
-			throw new InsightError("Error with retrieving dataset files");
+		} catch (err) {
+			throw new InsightError("Error with retrieving dataset files thrown with:" + err);
 		}
 
 		// check for id containing underscore, all spaces, duplicates, and empty strings
@@ -133,11 +143,46 @@ export default class InsightFacade implements IInsightFacade {
 		// 	throw new InsightError("id not in dataset list");
 		// }
 
-		//Read dataset from file
-		const dataset = JSON.parse("{}");
+		//Read datasets from file
+
+		//Check if id is in list if not throw error
+
+		//Get dataset
+		const dataset = new Dataset(
+			id,
+			{
+				results: [
+					{
+						year: 2025,
+						avg: 70,
+						pass: 100,
+						fail: 50,
+						audit: 2,
+						uuid: "uuid1",
+						id: "id1",
+						title: "title1",
+						instructor: "instructor1",
+						dept: "dept1",
+					},
+					{
+						year: 2020,
+						avg: 55,
+						pass: 55,
+						fail: 90,
+						audit: 30,
+						uuid: "uuid2",
+						id: "id2",
+						title: "title2",
+						instructor: "instructor2",
+						dept: "2",
+					},
+				],
+			},
+			InsightDatasetKind.Sections
+		); //temp
 
 		//Do the query
-		let results = this.doQuery(query, dataset, id);
+		let results = this.doQuery(query, dataset.dsGetter().content);
 
 		//Sort results
 		results = this.sortResult("put order here", results);
@@ -229,7 +274,7 @@ export default class InsightFacade implements IInsightFacade {
 			if (typeof (query.IS as any)[key] === "string" && (query.IS as any)[key].includes("*")) {
 				this.checkWildcard((query.IS as any)[key]);
 			}
-			if (!this.keyInList(key, this.sFields)) {
+			if (!this.keyInList(key, InsightFacade.SFIELDS)) {
 				throw new InsightError("IS must take a string field");
 			}
 			//return
@@ -241,7 +286,7 @@ export default class InsightFacade implements IInsightFacade {
 			const key = Object.keys(query.EQ)[0];
 			this.checkKey(key, id);
 			this.checkInput(key, (query.EQ as any)[key]);
-			if (!this.keyInList(key, this.mFields)) {
+			if (!this.keyInList(key, InsightFacade.MFIELDS)) {
 				throw new InsightError("EQ must take a number field");
 			}
 			//return
@@ -253,7 +298,7 @@ export default class InsightFacade implements IInsightFacade {
 			const key = Object.keys(query.GT)[0];
 			this.checkKey(key, id);
 			this.checkInput(key, (query.GT as any)[key]);
-			if (!this.keyInList(key, this.mFields)) {
+			if (!this.keyInList(key, InsightFacade.MFIELDS)) {
 				throw new InsightError("GT must take a number field");
 			}
 			//return
@@ -265,7 +310,7 @@ export default class InsightFacade implements IInsightFacade {
 			const key = Object.keys(query.LT)[0];
 			this.checkKey(key, id);
 			this.checkInput(key, (query.LT as any)[key]);
-			if (!this.keyInList(key, this.mFields)) {
+			if (!this.keyInList(key, InsightFacade.MFIELDS)) {
 				throw new InsightError("LT must take a number field");
 			}
 			//return
@@ -320,9 +365,11 @@ export default class InsightFacade implements IInsightFacade {
 	}
 	// Private helper to check key validity and throws an InsightError if invalid
 	private checkKey(key: string, id: string): void {
-		const keys = ["uuid", "id", "title", "instructor", "dept", "year", "avg", "pass", "fail", "audit"];
 		const arr = key.split("_");
-		const invalid = id.length > key.length || arr.length !== 2 || !(id === arr[0] && keys.includes(arr[1]));
+		const invalid =
+			id.length > key.length ||
+			arr.length !== 2 ||
+			!(id === arr[0] && (InsightFacade.MFIELDS.includes(arr[1]) || InsightFacade.SFIELDS.includes(arr[1])));
 		if (invalid) {
 			throw new InsightError("Invalid key");
 		}
@@ -331,12 +378,12 @@ export default class InsightFacade implements IInsightFacade {
 	// Private helper to check for valid input type and throws an InsightError if invalid
 	// Assumes is always ran after checkKey
 	private checkInput(key: string, input: any): void {
-		if (this.keyInList(key, this.mFields)) {
+		if (this.keyInList(key, InsightFacade.MFIELDS)) {
 			if (!(typeof input === "number")) {
 				throw new InsightError("Invalid key type (expects number)");
 			}
 		}
-		if (this.keyInList(key, this.sFields)) {
+		if (this.keyInList(key, InsightFacade.SFIELDS)) {
 			if (!(typeof input === "string")) {
 				throw new InsightError("Invalid key type (expects string)");
 			}
@@ -353,61 +400,70 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	// Helper that filters dataset using query and returns an Insight result array
-	private doQuery(query: object, dataset: object, id: string): InsightResult[] {
-		//TODO: Do query (IS, NOT, AND, OR, GT, lT, EQ, Wildcard) (maybe make recursive?)
+	private doQuery(query: object, dataset: object): InsightResult[] {
+		const results: Array<InsightResult> = [];
 
-		if (query === JSON.parse("{}")) {
-			//Skeleton to get rid of linting errors
+		//TODO: check with carol on how its stored
+		if ("result" in dataset) {
+			if (Array.isArray(dataset.result) && dataset.result.every((item) => typeof item === "object")) {
+				for (const entry of dataset.result) {
+					if (this.fitFilter(query, entry)) {
+						results.push(this.getSpecifiedKeys(query, entry));
+					}
+					if (results.length > InsightFacade.MAX_QUERY_RESULT_SIZE) {
+						throw new ResultTooLargeError("Result is larger than 5000 entries");
+					}
+				}
+			}
 		}
-		if (dataset === JSON.parse("{}")) {
-			//Skeleton to get rid of linting errors
-		}
-		return [{ default: "default" }];
+		return results;
 	}
 
-	private fitFilter(query: object, entry: object, id: string): Boolean {
-		// IS, EQ, GT, LT are base case, return if filter fits
-		// AND returns && of all filters directly inside
-		// OR returns || of all filters directly inside
-		// NOT returns negation of whatevers inside
-		if ("IS" in query && typeof query.IS === "object" && query.IS !== null) {
-			const key = Object.keys(query.IS)[0];
+	// TODO: change params to any so i dont have to check if i already checked before
+	// Private helper to make entry only contain the keys specified in COLUMNS
+	private getSpecifiedKeys(query: any, entry: any): InsightResult {
+		const specificKeys: InsightResult = {};
+		for (const key of Object.keys(query.OPTIONS.COLUMNS)) {
+			specificKeys[key] = entry[key];
+		}
+		return specificKeys;
+	}
+
+	// Private recursive helper that checks if entry fits the filters in query's body
+	private fitFilter(query: any, entry: any): Boolean {
+		const key = Object.keys(query)[0];
+		if (InsightFacade.BASE_FIELDS.includes(key)) {
+			return this.fitField(query[key], entry);
 		}
 
-		if ("EQ" in query) {
-			return false;
+		if (key === "NOT") {
+			return !this.fitFilter(query[key], entry);
 		}
 
-		if ("GT" in query) {
-			return false;
+		if (key === "AND") {
+			let andResult: Boolean = true;
+			for (let i = 0; i < query.AND.length; i++) {
+				andResult = this.fitFilter(query[key][i], entry) && andResult;
+			}
+			return andResult;
 		}
 
-		if ("LT" in query) {
-			return false;
-		}
-
-		if ("NOT" in query) {
-			return false;
-		}
-
-		if ("AND" in query) {
-			return false;
-		}
-
-		if ("OR" in query) {
-			return false;
+		if (key === "OR") {
+			let orResult: Boolean = false;
+			for (let i = 0; i < query.AND.length; i++) {
+				orResult = this.fitFilter(query[key][i], entry) || orResult;
+			}
+			return orResult;
 		}
 
 		//should never reach this case
 		return false;
 	}
 
-	private fitMField(query: object, entry: object): Boolean {
-		return false;
-	}
-
-	private fitSField(query: object, entry: object): Boolean {
-		return false;
+	private fitField(query: object, entry: any): Boolean {
+		const key = Object.keys(query)[0].split("_")[1];
+		const value = (query as any)[key];
+		return entry[key] === value;
 	}
 
 	// Helper that returns InsightResult[] in the order specified by order
