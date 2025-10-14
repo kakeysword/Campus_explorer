@@ -134,9 +134,9 @@ export default class InsightFacade implements IInsightFacade {
 		//Read datasets from file
 
 		//Check if id is in list if not throw error
-		if (!this.listOfDatasetIDs.has(id)) {
-			throw new InsightError(id + " has not been added");
-		}
+		// if (!this.listOfDatasetIDs.has(id)) {
+		// 	throw new InsightError(id + " has not been added");
+		// }
 
 		//Get dataset
 		//TODO: fix temporary dataset
