@@ -34,6 +34,7 @@ export default class InsightFacade implements IInsightFacade {
 		} catch (err) {
 			throw new InsightError("Error with retrieving dataset files thrown with:" + err);
 		}
+		await this.readDatasets();
 
 		// check for id containing underscore, all spaces, duplicates, and empty strings
 		if (id.includes("_") || id.trim().length === 0 || this.listOfDatasetIDs.has(id) || id === "") {
@@ -64,7 +65,7 @@ export default class InsightFacade implements IInsightFacade {
 			try {
 				const text = await file.async("text");
 				const json = JSON.parse(text);
-				if (this.isValidSection(json)) {
+				if (this.isValidSection(id, json) && json.result.length > 0) {
 					dataset.push(json.result);
 				}
 			} catch (err) {
@@ -83,7 +84,7 @@ export default class InsightFacade implements IInsightFacade {
 		async function writeToDisk(): Promise<void> {
 			try {
 				zip.folder("data"); // create a data folder in the main project directory if it does not exist yet
-				await fs.writeJson("./testDir/" + id + ".json", datasetObject.dsGetter());
+				await fs.writeJson("./data/" + id + ".json", datasetObject.dsGetter());
 			} catch {
 				throw new InsightError("Issue with writing to disk");
 			}
@@ -94,22 +95,65 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	// helper to check whether a course section contains the necessary keys
-	// and filters out superfluous keys
-	private isValidSection(course: any): boolean {
-		let valid = false;
-		const keys = ["Title", "id", "Professor", "Audit", "Withdrew", "Year", "Course", "Pass", "Fail", "Avg", "Subject"];
+	// and filters out superfluous keys, while changing the key names
+	// @param course: course to validate
+	// @param id: name of the dataset course belongs to
+	private isValidSection(id: string, course: any): boolean {
+		const labels = new Map([
+			["Title", "title"],
+			["id", "uuid"],
+			["Professor", "instructor"],
+			["Audit", "audit"],
+			["Year", "year"],
+			["Course", "id"],
+			["Pass", "pass"],
+			["Fail", "fail"],
+			["Avg", "avg"],
+			["Subject", "dept"],
+		]);
 
 		const resultValue: any = course.result;
-		for (const i of resultValue) {
-			const courseSectionKeys: string[] = Object.keys(i);
-			for (const k of courseSectionKeys) {
-				if (!keys.includes(k)) {
-					delete i[k]; // delete key:value in section data if not relevant
-				}
+
+		const isValid = resultValue.every((section: any) => [...labels.keys()].every((k) => k in section));
+		// necessary keys are missing
+		if (!isValid) return false;
+
+		// Create course sections with updated keys
+		const newSections = resultValue.map((section: any) => {
+			const newSection: any = {};
+
+			for (const [oldKey, newKeySuffix] of labels) {
+				newSection[id + "_" + newKeySuffix] = section[oldKey];
 			}
-			valid = keys.every((k) => courseSectionKeys.includes(k));
+
+			return newSection;
+		});
+
+		// Replace the original result with transformed data
+		course.result = newSections;
+
+		return true;
+	}
+
+	// async helper to read JSON files from data directory
+	// returns an Array<Dataset> wrapped in a Promise
+	private async readDatasets(): Promise<Array<Dataset>> {
+		const path = "./data";
+		const allDatasets: Array<Dataset> = new Array<Dataset>();
+		try {
+			const files = await fs.readdir(path);
+			for (const file of files) {
+				// read all datasets in data directory
+				fs.readFile(path + "/" + file, function (err, data) {
+					const json = JSON.parse(data.toString());
+					const dataset = new Dataset(json.id, json.content, json.kind);
+					allDatasets.push(dataset);
+				});
+			}
+		} catch {
+			throw new InsightError("Error with retrieving dataset files");
 		}
-		return valid;
+		return allDatasets;
 	}
 
 	public async removeDataset(id: string): Promise<string> {
