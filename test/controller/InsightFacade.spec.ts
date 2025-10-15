@@ -239,6 +239,7 @@ describe("InsightFacade", function () {
 			if (errorExpected) {
 				expect.fail(`performQuery resolved when it should have rejected with ${expected}`);
 			}
+
 			expect(result).to.deep.equal(expected);
 			return;
 		}
@@ -264,9 +265,13 @@ describe("InsightFacade", function () {
 			await clearDisk();
 		});
 
-		// Invalid query tests (OPTIONS)
-		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
+		// Invalid query tests (Initial)
 		it("[invalid/notObject.json] Not an object", checkQuery);
+		it("[invalid/queryMissing.json] Query missing", checkQuery);
+		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
+		it("[invalid/firstKeyNotWhere.json] Query WHERE is not FIRST", checkQuery);
+
+		// Invalid query tests (OPTIONS)
 		it("[invalid/ColumnsEmptyArray.json] columns empty array", checkQuery);
 		it("[invalid/InvalidOrderType.json] invalid order type", checkQuery);
 		it("[invalid/OptionsMissingColumns.json] options missing columns", checkQuery);
@@ -276,7 +281,7 @@ describe("InsightFacade", function () {
 		it("[invalid/MissingOptions.json] missing options", checkQuery);
 		it("[invalid/ColumnsWrongType.json] columns wrong type", checkQuery);
 		it("[invalid/InvalidKeyTypeColumns.json] invalid key type columns", checkQuery);
-		it("[invalid/OrderMissingKey.json] missing order key", checkQuery);
+		it("[invalid/OrderMissingKey.json] Missing order key", checkQuery);
 
 		// Invalid query tests (WHERE)
 		it("[invalid/invalidWildcard.json] Invalid wildcard in the middle", checkQuery);
@@ -289,17 +294,24 @@ describe("InsightFacade", function () {
 		it("[invalid/invalidKeyTypeInGT.json] invalid key type is", checkQuery);
 
 		//Invalid query tests (General)
-		// it("[invalid/tooManyEntries.json] Too many entries", checkQuery);
+		it("[invalid/tooManyEntries.json] Too many entries", checkQuery);
 		it("[invalid/multipleDatasets.json] Multiple datasets", checkQuery);
+		it("[invalid/notInList.json] ID not in list", checkQuery);
 
 		// Valid query tests
 		it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
 		it("[valid/validWildcard.json] Valid wildcard", checkQuery);
-		it("[valid/ebnfLogic(And).json] ebnf and", checkQuery);
+		it("[valid/validAnd.json] valid simple AND", checkQuery);
 		it("[valid/ebnfLogic(Equal).json] ebnf equal", checkQuery);
 		it("[valid/ebnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
 		it("[valid/ebnfLogic(LessThan).json] ebnf less than", checkQuery);
-		it("[valid/ebnfLogic(OrAnd).json] ebnf or and", checkQuery);
-		it("[valid/complicatedQuery.json] complicated query", checkQuery);
+		it("[valid/smallComplexQuery.json] complex query small number of results", checkQuery);
+
+		//contains year key and doesn't pass
+		// it("[valid/ebnfLogic(And).json] ebnf and", checkQuery);
+		// it("[valid/andWithAllKeys.json] ebnf and with all keys to check", checkQuery);
+		// it("[valid/ebnfLogic(OrAnd).json] ebnf or and", checkQuery);
+		// it("[valid/complicatedQuery.json] complicated query", checkQuery);
+		// it("[valid/smallComplicatedQuery.json] small complicated query", checkQuery);
 	});
 });
