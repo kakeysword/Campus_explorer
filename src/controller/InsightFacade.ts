@@ -208,7 +208,6 @@ export default class InsightFacade implements IInsightFacade {
 				const { id, content, kind } = dataset.dsGetter();
 				const insightDataset: InsightDataset = { id: id, kind: kind, numRows: content.length };
 				listOfInsightDatasets.push(insightDataset);
-				console.log(insightDataset);
 			}
 		}
 		return listOfInsightDatasets;
