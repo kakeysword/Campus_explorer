@@ -8,6 +8,7 @@ import {
 } from "../../src/controller/IInsightFacade";
 import InsightFacade from "../../src/controller/InsightFacade";
 import { clearDisk, getContentFromArchives, loadTestQuery } from "../TestUtil";
+import JSZip from "jszip";
 
 import { expect, use } from "chai";
 import chaiAsPromised from "chai-as-promised";
@@ -29,7 +30,7 @@ describe("InsightFacade", function () {
 
 	before(async function () {
 		// This block runs once and loads the datasets.
-		sections = await getContentFromArchives("pair.zip");
+		sections = await getContentFromArchives("oneEntry.zip");
 
 		// Just in case there is anything hanging around from a previous run of the test suite
 		await clearDisk();
