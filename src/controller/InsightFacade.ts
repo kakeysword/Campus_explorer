@@ -1,4 +1,11 @@
-import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightError, InsightResult } from "./IInsightFacade";
+import {
+	IInsightFacade,
+	InsightDataset,
+	InsightDatasetKind,
+	InsightError,
+	InsightResult,
+	NotFoundError,
+} from "./IInsightFacade";
 import Dataset from "./Dataset";
 import fs from "fs-extra";
 import JSZip from "jszip";
@@ -9,7 +16,8 @@ import JSZip from "jszip";
  */
 export default class InsightFacade implements IInsightFacade {
 	private listOfDatasetIDs = new Set<string>(); // keep track of ALL datasets that get added
-	private static path: string = "./data";
+	private static path: string = "./testdata";
+
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		const dataset: Array<JSON> = [];
 		const zip = new JSZip();
@@ -167,8 +175,20 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async removeDataset(id: string): Promise<string> {
-		// TODO: Remove this once you implement the methods!
-		throw new Error(`InsightFacadeImpl::removeDataset() is unimplemented! - id=${id};`);
+		if (id.includes("_") || id.trim().length === 0 || id === "") {
+			throw new InsightError(`InsightFacade:: id=${id} is invalid!`);
+		}
+		// throw NotFoundError if dataset does not exist
+
+		if (!this.listOfDatasetIDs.has(id)) throw new NotFoundError(`Dataset ${id} not found!`);
+
+		try {
+			await fs.remove(InsightFacade.path + `/${id}.json`);
+			this.listOfDatasetIDs.delete(id);
+			return id;
+		} catch (err) {
+			throw new InsightError(`Unsuccessful remove: ${err}`);
+		}
 	}
 
 	public async performQuery(query: unknown): Promise<InsightResult[]> {
