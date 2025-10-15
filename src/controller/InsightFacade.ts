@@ -16,7 +16,7 @@ import JSZip from "jszip";
  */
 export default class InsightFacade implements IInsightFacade {
 	private listOfDatasetIDs = new Set<string>(); // keep track of ALL datasets that get added
-	private static path: string = "./testdata";
+	private static path: string = "./data";
 
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		const dataset: Array<JSON> = [];
@@ -197,7 +197,18 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async listDatasets(): Promise<InsightDataset[]> {
-		// TODO: Remove this once you implement the methods!
-		throw new Error(`InsightFacadeImpl::listDatasets is unimplemented!`);
+		const listOfInsightDatasets: InsightDataset[] = [];
+		if (this.listOfDatasetIDs.size !== 0) {
+			const datasetPromises = [...this.listOfDatasetIDs].map(async (id) => this.readDataset(id));
+			const datasets = await Promise.all(datasetPromises);
+
+			for (const dataset of datasets) {
+				const { id, content, kind } = dataset.dsGetter();
+				const insightDataset: InsightDataset = { id: id, kind: kind, numRows: content.length };
+				listOfInsightDatasets.push(insightDataset);
+				console.log(insightDataset);
+			}
+		}
+		return listOfInsightDatasets;
 	}
 }
