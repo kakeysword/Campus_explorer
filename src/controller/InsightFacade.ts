@@ -5,10 +5,12 @@ import {
 	InsightError,
 	InsightResult,
 	NotFoundError,
+	ResultTooLargeError,
 } from "./IInsightFacade";
 import Dataset from "./Dataset";
 import fs from "fs-extra";
 import JSZip from "jszip";
+
 /**
  * This is the main programmatic entry point for the project.
  * Method documentation is in IInsightFacade
@@ -16,6 +18,17 @@ import JSZip from "jszip";
  */
 export default class InsightFacade implements IInsightFacade {
 	private listOfDatasetIDs = new Set<string>(); // keep track of ALL datasets that get added
+	private static MFIELDS: string[] = ["year", "avg", "pass", "fail", "audit"];
+	private static SFIELDS: string[] = ["uuid", "id", "title", "instructor", "dept"];
+	private static BASE_FIELDS: string[] = ["IS", "EQ", "GT", "LT"];
+	private static FIELDS: Map<string, string> = new Map<string, string>([
+		["IS", "string"],
+		["EQ", "number"],
+		["GT", "number"],
+		["LT", "number"],
+	]);
+	private static MAX_QUERY_RESULT_SIZE = 5000;
+
 	private static path: string = "./data";
 
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
@@ -194,8 +207,307 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async performQuery(query: unknown): Promise<InsightResult[]> {
-		// TODO: Remove this once you implement the methods!
-		throw new Error(`InsightFacadeImpl::performQuery() is unimplemented! - query=${query};`);
+		if (typeof query !== "object" || query === null) {
+			throw new InsightError("Query not object or missing");
+		}
+
+		const id = await this.validateQuery(query);
+
+		if (this.listOfDatasetIDs !== null && !this.listOfDatasetIDs.has(id)) {
+			throw new InsightError("A dataset called " + id + " has not been added");
+		}
+
+		const dataset = await this.readDataset(id);
+
+		let results = this.doQuery(query, dataset.dsGetter().content);
+
+		if ("ORDER" in (query as any).OPTIONS) {
+			results = this.sortResult((query as any).OPTIONS.ORDER, results);
+		}
+
+		return results;
+	}
+
+	// Returns id found in query
+	private async validateQuery(query: any): Promise<string> {
+		if (Object.keys(query).length !== 2) {
+			throw new InsightError("Incorrect number of keys");
+		}
+
+		if (!(Object.keys(query)[0] === "WHERE")) {
+			throw new InsightError("WHERE key missing or not first");
+		}
+
+		if (!(Object.keys(query)[1] === "OPTIONS")) {
+			throw new InsightError("OPTIONS key missing or not second");
+		}
+
+		this.validateOptions(query.OPTIONS);
+		const id = query.OPTIONS.COLUMNS[0].split("_", 1)[0];
+
+		if (typeof query.WHERE !== "object" || query.WHERE === null) {
+			throw new InsightError("WHERE value not object or missing");
+		}
+		this.validateWhere(query.WHERE, id);
+
+		return id;
+	}
+
+	private validateOptions(query: any): void {
+		if (typeof query === "object") {
+			if (query === null) {
+				throw new InsightError("Missing OPTIONS input");
+			}
+			if (!("COLUMNS" in query)) {
+				throw new InsightError("Missing COLUMNS key");
+			}
+			if (!(Array.isArray(query.COLUMNS) && query.COLUMNS.every((item: any) => typeof item === "string"))) {
+				throw new InsightError("COLUMNS missing string array");
+			}
+
+			if (query.COLUMNS.length <= 0) {
+				throw new InsightError("COLUMNS empty array");
+			}
+
+			//get supposed id from options columns
+			const id = query.COLUMNS[0].split("_", 1)[0];
+
+			for (const columnsKey of query.COLUMNS) {
+				this.checkKey(columnsKey, id);
+			}
+
+			if ("ORDER" in query) {
+				if (typeof query.ORDER === "string") {
+					if (!query.COLUMNS.includes(query.ORDER)) {
+						throw new InsightError("ORDER key must be in COLUMNS");
+					}
+				} else {
+					throw new InsightError("Missing ORDER key");
+				}
+			}
+		} else {
+			throw new InsightError("OPTIONS not object");
+		}
+	}
+
+	// Private recursive helper to check all WHERE keys and inputs
+	// and throws InsightError at the first invalid aspect
+	private validateWhere(query: any, id: string): void {
+		this.isSingleKey(query);
+		const field = Object.keys(query)[0];
+
+		if (InsightFacade.BASE_FIELDS.includes(field)) {
+			this.checkBaseField(query, field, id);
+		}
+
+		if (field === "NOT") {
+			if (!(typeof query.NOT === "object") || query.NOT === null) {
+				throw new InsightError("NOT input not object");
+			}
+			this.isSingleKey(query.NOT);
+			// Calls on rest of the fields
+			this.validateWhere(query.NOT, id);
+		}
+
+		if (field === "OR" || field === "AND") {
+			this.checkArrayField(query, field, id);
+		}
+	}
+
+	private checkBaseField(query: any, field: string, id: string): void {
+		if (!(typeof query[field] === "object") || query[field] === null) {
+			throw new InsightError(field + " input not object");
+		}
+		this.isSingleKey(query[field]);
+		const key = Object.keys(query[field])[0];
+		this.checkKey(key, id);
+		this.checkInput(key, query[field][key]);
+		if (InsightFacade.FIELDS.get(field) === "string") {
+			if (!this.keyInList(key, InsightFacade.SFIELDS)) {
+				throw new InsightError(field + " must take a string field");
+			}
+			if (typeof (query.IS as any)[key] === "string" && (query.IS as any)[key].includes("*")) {
+				this.checkWildcard((query.IS as any)[key]);
+			}
+		} else if (InsightFacade.FIELDS.get(field) === "number") {
+			if (!this.keyInList(key, InsightFacade.MFIELDS)) {
+				throw new InsightError(field + " must take a number field");
+			}
+		}
+	}
+
+	private checkArrayField(query: any, field: string, id: string): void {
+		if (!(Array.isArray(query[field]) && query[field].every((item) => typeof item === "object"))) {
+			throw new InsightError(field + " missing object array");
+		}
+		if (query[field].length <= 0) {
+			throw new InsightError(field + " array must have at least one Object");
+		}
+		for (const key of query[field]) {
+			// Calls on rest of the fields
+			this.validateWhere(key, id);
+		}
+	}
+
+	private isSingleKey(query: object): void {
+		const key = Object.keys(query);
+		if (key.length !== 1) {
+			throw new InsightError("Too many keys at once");
+		}
+	}
+
+	private checkKey(key: string, id: string): void {
+		const arr = key.split("_");
+		const invalid =
+			id.length > key.length ||
+			arr.length !== 2 ||
+			!(id === arr[0] && (InsightFacade.MFIELDS.includes(arr[1]) || InsightFacade.SFIELDS.includes(arr[1])));
+		if (invalid) {
+			throw new InsightError("Invalid key");
+		}
+	}
+
+	// Assumes is always ran after checkKey
+	private checkInput(key: string, input: any): void {
+		if (this.keyInList(key, InsightFacade.MFIELDS)) {
+			if (!(typeof input === "number")) {
+				throw new InsightError("Invalid key type (expects number)");
+			}
+		}
+		if (this.keyInList(key, InsightFacade.SFIELDS)) {
+			if (!(typeof input === "string")) {
+				throw new InsightError("Invalid key type (expects string)");
+			}
+		}
+	}
+
+	// @param key is in the format id_key
+	// Assumes is always ran after checkKey
+	private keyInList(key: string, list: string[]): Boolean {
+		const keyEnd = key.split("_", 2)[1];
+		return list.includes(keyEnd);
+	}
+
+	// @param input must include "*"
+	private checkWildcard(input: string): void {
+		if (!(input[0] === "*" || input[input.length - 1] === "*")) {
+			throw new InsightError("Invalid wildcard");
+		}
+	}
+
+	// Helper that filters dataset using query and returns an Insight result array
+	private doQuery(query: any, dataset: any[]): InsightResult[] {
+		const results: Array<InsightResult> = [];
+
+		for (const entry of dataset) {
+			if (this.fitFilter(query.WHERE, entry)) {
+				results.push(this.getKeysInColumns(query, entry));
+			}
+			if (results.length > InsightFacade.MAX_QUERY_RESULT_SIZE) {
+				throw new ResultTooLargeError("Result is larger than 5000 entries");
+			}
+		}
+		return results;
+	}
+
+	private getKeysInColumns(query: any, entry: any): InsightResult {
+		const specificKeys: InsightResult = {};
+		for (const key of query.OPTIONS.COLUMNS) {
+			specificKeys[key] = entry[key.split("_", 2)[1]];
+		}
+		return specificKeys;
+	}
+
+	private fitFilter(query: any, entry: any): Boolean {
+		const key = Object.keys(query)[0];
+		if (InsightFacade.BASE_FIELDS.includes(key)) {
+			return this.fitField(query[key], entry, key);
+		}
+
+		if (key === "NOT") {
+			return !this.fitFilter(query[key], entry);
+		}
+
+		if (key === "AND") {
+			let andResult: Boolean = true;
+			for (let i = 0; i < query.AND.length; i++) {
+				andResult = this.fitFilter(query[key][i], entry) && andResult;
+			}
+			return andResult;
+		}
+
+		if (key === "OR") {
+			let orResult: Boolean = false;
+			for (let i = 0; i < query.OR.length; i++) {
+				orResult = this.fitFilter(query[key][i], entry) || orResult;
+			}
+			return orResult;
+		}
+
+		throw new Error("SHOULD NOT OCCUR: FELL THROUGH FIT FILTER CODE");
+	}
+
+	private fitField(query: any, entry: any, field: string): Boolean {
+		const key = Object.keys(query)[0].split("_")[1];
+		const value = query[Object.keys(query)[0]];
+		if (field === "GT") {
+			return entry[key] > value;
+		} else if (field === "LT") {
+			return entry[key] < value;
+		} else {
+			if (typeof value === "string") {
+				if (value.includes("*")) {
+					return this.fitWildcard(value, entry[key]);
+				}
+			}
+			return entry[key] === value;
+		}
+	}
+
+	private fitWildcard(query: string, entry: string): Boolean {
+		if (query[0] === "*") {
+			if (query[query.length - 1] === "*") {
+				return entry.includes(query.slice(1, query.length - 1));
+			} else {
+				for (let i = 1; i < query.length; i++) {
+					if (query[query.length - i] !== entry[entry.length - i]) {
+						return false;
+					}
+				}
+				return true;
+			}
+		} else if (query[query.length - 1] === "*") {
+			for (let i = 0; i < query.length - 1; i++) {
+				if (query[i] !== entry[i]) {
+					return false;
+				}
+			}
+			return true;
+		}
+
+		throw new Error("SHOULD NOT OCCUR: FELL THROUGH FIT WILDCARD CODE");
+	}
+
+	// Helper that returns InsightResult[] in the order specified by order using QuickSort
+	private sortResult(order: string, results: InsightResult[]): InsightResult[] {
+		// quicksort algorithm
+		if (results.length <= 1) {
+			return results;
+		}
+
+		const pivot = results[results.length - 1];
+		const left: InsightResult[] = [];
+		const right: InsightResult[] = [];
+
+		for (let i = 0; i < results.length - 1; i++) {
+			if (results[i][order] < pivot[order]) {
+				left.push(results[i]);
+			} else {
+				right.push(results[i]);
+			}
+		}
+
+		return [...this.sortResult(order, left), pivot, ...this.sortResult(order, right)];
 	}
 
 	public async listDatasets(): Promise<InsightDataset[]> {
