@@ -121,7 +121,9 @@ export default class InsightFacade implements IInsightFacade {
 		const newSections = resultValue.map((section: any) => {
 			const newSection: any = {};
 			const tempSection: any = {};
-
+			if (section.Section === "overall") {
+				section.Year = 1900;
+			}
 			for (const [oldKey, newKeySuffix] of labels) {
 				// do not add section if any mfield value is null
 				if (section[oldKey] === null) {
