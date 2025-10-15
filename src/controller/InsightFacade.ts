@@ -16,7 +16,7 @@ export default class InsightFacade implements IInsightFacade {
 
 		// get ids of all current datasets in the data directory
 
-		if (fs.existsSync(InsightFacade.path)) {
+		if (await fs.pathExists(InsightFacade.path)) {
 			try {
 				const files = await fs.readdir(InsightFacade.path);
 				for (const file of files) this.listOfDatasetIDs.add(file.split(".")[0]);
@@ -24,7 +24,7 @@ export default class InsightFacade implements IInsightFacade {
 				throw new InsightError("Error with retrieving dataset files");
 			}
 		} else {
-			fs.mkdirSync(InsightFacade.path);
+			await fs.mkdir(InsightFacade.path);
 		}
 
 		// check for id containing underscore, all spaces, duplicates, and empty strings
@@ -74,7 +74,6 @@ export default class InsightFacade implements IInsightFacade {
 		// write information about dataset to JSON
 		async function writeToDisk(): Promise<void> {
 			try {
-				zip.folder("testDirectory"); // create a data folder in the main project directory if it does not exist yet
 				await fs.writeJson(InsightFacade.path + "/" + id + ".json", datasetObject.dsGetter());
 			} catch {
 				throw new InsightError("Issue with writing to disk");
@@ -127,23 +126,23 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	// async helper to read JSON files from data directory
+	// @param id to get a specific dataset
 	// returns an Array<Dataset> wrapped in a Promise
-	private async readDatasets(): Promise<Array<Dataset>> {
-		const allDatasets: Array<Dataset> = new Array<Dataset>();
+	private async readDataset(id: string): Promise<Dataset> {
 		try {
 			const files = await fs.readdir(InsightFacade.path);
 			for (const file of files) {
-				// read all datasets in data directory
-				fs.readFile(InsightFacade.path + "/" + file, function (err, data) {
-					const json = JSON.parse(data.toString());
-					const dataset = new Dataset(json.id, json.content, json.kind);
-					allDatasets.push(dataset);
-				});
+				const fileName = file.split(".")[0];
+				if (fileName === id) {
+					const data = await fs.readFile(InsightFacade.path + "/" + file, "utf-8");
+					const json = JSON.parse(data);
+					return new Dataset(json.id, json.content, json.kind);
+				}
 			}
+			throw new Error(`dataset ${id} does not exist`);
 		} catch {
 			throw new InsightError("Error with retrieving dataset files");
 		}
-		return allDatasets;
 	}
 
 	public async removeDataset(id: string): Promise<string> {
