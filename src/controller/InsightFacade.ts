@@ -9,20 +9,23 @@ import JSZip from "jszip";
  */
 export default class InsightFacade implements IInsightFacade {
 	private listOfDatasetIDs = new Set<string>(); // keep track of ALL datasets that get added
-
+	private static path: string = "./data";
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		const dataset: Array<JSON> = [];
 		const zip = new JSZip();
 
 		// get ids of all current datasets in the data directory
-		const path = "./data";
-		try {
-			const files = await fs.readdir(path);
-			for (const file of files) this.listOfDatasetIDs.add(file.split(".")[0]);
-		} catch {
-			throw new InsightError("Error with retrieving dataset files");
+
+		if (fs.existsSync(InsightFacade.path)) {
+			try {
+				const files = await fs.readdir(InsightFacade.path);
+				for (const file of files) this.listOfDatasetIDs.add(file.split(".")[0]);
+			} catch {
+				throw new InsightError("Error with retrieving dataset files");
+			}
+		} else {
+			fs.mkdirSync(InsightFacade.path);
 		}
-		await this.readDatasets();
 
 		// check for id containing underscore, all spaces, duplicates, and empty strings
 		if (id.includes("_") || id.trim().length === 0 || this.listOfDatasetIDs.has(id) || id === "") {
@@ -54,7 +57,7 @@ export default class InsightFacade implements IInsightFacade {
 				const text = await file.async("text");
 				const json = JSON.parse(text);
 				if (this.isValidSection(id, json) && json.result.length > 0) {
-					dataset.push(json.result);
+					dataset.push(...json.result);
 				}
 			} catch (err) {
 				throw new InsightError("Issue with parsing and threw" + err);
@@ -71,8 +74,8 @@ export default class InsightFacade implements IInsightFacade {
 		// write information about dataset to JSON
 		async function writeToDisk(): Promise<void> {
 			try {
-				zip.folder("data"); // create a data folder in the main project directory if it does not exist yet
-				await fs.writeJson("./data/" + id + ".json", datasetObject.dsGetter());
+				zip.folder("testDirectory"); // create a data folder in the main project directory if it does not exist yet
+				await fs.writeJson(InsightFacade.path + "/" + id + ".json", datasetObject.dsGetter());
 			} catch {
 				throw new InsightError("Issue with writing to disk");
 			}
@@ -111,7 +114,7 @@ export default class InsightFacade implements IInsightFacade {
 			const newSection: any = {};
 
 			for (const [oldKey, newKeySuffix] of labels) {
-				newSection[id + "_" + newKeySuffix] = section[oldKey];
+				newSection[newKeySuffix] = section[oldKey];
 			}
 
 			return newSection;
@@ -126,13 +129,12 @@ export default class InsightFacade implements IInsightFacade {
 	// async helper to read JSON files from data directory
 	// returns an Array<Dataset> wrapped in a Promise
 	private async readDatasets(): Promise<Array<Dataset>> {
-		const path = "./data";
 		const allDatasets: Array<Dataset> = new Array<Dataset>();
 		try {
-			const files = await fs.readdir(path);
+			const files = await fs.readdir(InsightFacade.path);
 			for (const file of files) {
 				// read all datasets in data directory
-				fs.readFile(path + "/" + file, function (err, data) {
+				fs.readFile(InsightFacade.path + "/" + file, function (err, data) {
 					const json = JSON.parse(data.toString());
 					const dataset = new Dataset(json.id, json.content, json.kind);
 					allDatasets.push(dataset);
