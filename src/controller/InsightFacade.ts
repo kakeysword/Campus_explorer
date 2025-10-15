@@ -4,6 +4,7 @@ import {
 	InsightDatasetKind,
 	InsightError,
 	InsightResult,
+	NotFoundError,
 	ResultTooLargeError,
 } from "./IInsightFacade";
 import Dataset from "./Dataset";
@@ -29,6 +30,7 @@ export default class InsightFacade implements IInsightFacade {
 	private static MAX_QUERY_RESULT_SIZE = 5000;
 
 	private static path: string = "./data";
+
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		const dataset: Array<JSON> = [];
 		const zip = new JSZip();
@@ -132,7 +134,9 @@ export default class InsightFacade implements IInsightFacade {
 		const newSections = resultValue.map((section: any) => {
 			const newSection: any = {};
 			const tempSection: any = {};
-
+			if (section.Section === "overall") {
+				section.Year = 1900;
+			}
 			for (const [oldKey, newKeySuffix] of labels) {
 				// do not add section if any mfield value is null
 				if (section[oldKey] === null) {
@@ -186,8 +190,20 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async removeDataset(id: string): Promise<string> {
-		// TODO: Remove this once you implement the methods!
-		throw new Error(`InsightFacadeImpl::removeDataset() is unimplemented! - id=${id};`);
+		if (id.includes("_") || id.trim().length === 0 || id === "") {
+			throw new InsightError(`InsightFacade:: id=${id} is invalid!`);
+		}
+		// throw NotFoundError if dataset does not exist
+
+		if (!this.listOfDatasetIDs.has(id)) throw new NotFoundError(`Dataset ${id} not found!`);
+
+		try {
+			await fs.remove(InsightFacade.path + `/${id}.json`);
+			this.listOfDatasetIDs.delete(id);
+			return id;
+		} catch (err) {
+			throw new InsightError(`Unsuccessful remove: ${err}`);
+		}
 	}
 
 	public async performQuery(query: unknown): Promise<InsightResult[]> {
@@ -495,7 +511,17 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async listDatasets(): Promise<InsightDataset[]> {
-		// TODO: Remove this once you implement the methods!
-		throw new Error(`InsightFacadeImpl::listDatasets is unimplemented!`);
+		const listOfInsightDatasets: InsightDataset[] = [];
+		if (this.listOfDatasetIDs.size !== 0) {
+			const datasetPromises = [...this.listOfDatasetIDs].map(async (id) => this.readDataset(id));
+			const datasets = await Promise.all(datasetPromises);
+
+			for (const dataset of datasets) {
+				const { id, content, kind } = dataset.dsGetter();
+				const insightDataset: InsightDataset = { id: id, kind: kind, numRows: content.length };
+				listOfInsightDatasets.push(insightDataset);
+			}
+		}
+		return listOfInsightDatasets;
 	}
 }
