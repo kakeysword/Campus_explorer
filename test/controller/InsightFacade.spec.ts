@@ -8,7 +8,6 @@ import {
 } from "../../src/controller/IInsightFacade";
 import InsightFacade from "../../src/controller/InsightFacade";
 import { clearDisk, getContentFromArchives, loadTestQuery } from "../TestUtil";
-import JSZip from "jszip";
 
 import { expect, use } from "chai";
 import chaiAsPromised from "chai-as-promised";
@@ -245,6 +244,7 @@ describe("InsightFacade", function () {
 		}
 
 		before(async function () {
+			sections = await getContentFromArchives("pair.zip");
 			facade = new InsightFacade();
 
 			// Add the datasets to InsightFacade once.
@@ -294,12 +294,12 @@ describe("InsightFacade", function () {
 
 		// Valid query tests
 		it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
-		// it("[valid/validWildcard.json] Valid wildcard", checkQuery);
-		// it("[valid/ebnfLogic(And).json] ebnf and", checkQuery);
-		// it("[valid/ebnfLogic(Equal).json] ebnf equal", checkQuery);
-		// it("[valid/ebnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
-		// it("[valid/ebnfLogic(LessThan).json] ebnf less than", checkQuery);
-		// it("[valid/ebnfLogic(OrAnd).json] ebnf or and", checkQuery);
-		// it("[valid/complicatedQuery.json] complicated query", checkQuery);
+		it("[valid/validWildcard.json] Valid wildcard", checkQuery);
+		it("[valid/ebnfLogic(And).json] ebnf and", checkQuery);
+		it("[valid/ebnfLogic(Equal).json] ebnf equal", checkQuery);
+		it("[valid/ebnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
+		it("[valid/ebnfLogic(LessThan).json] ebnf less than", checkQuery);
+		it("[valid/ebnfLogic(OrAnd).json] ebnf or and", checkQuery);
+		it("[valid/complicatedQuery.json] complicated query", checkQuery);
 	});
 });

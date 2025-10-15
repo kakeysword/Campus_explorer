@@ -182,19 +182,11 @@ export default class InsightFacade implements IInsightFacade {
 			throw new InsightError("A dataset called " + id + " has not been added");
 		}
 
-		//Read datasets from file
-		const datasets = await this.readDatasets();
-
-		//Get dataset
-		let queryDataset: Dataset = new Dataset("", "", InsightDatasetKind.Sections);
-		for (const dataset of datasets) {
-			if (dataset.dsGetter().id === id) {
-				queryDataset = dataset;
-			}
-		}
+		//get dataset from file
+		const dataset = await this.readDataset(id);
 
 		//Do the query
-		let results = this.doQuery(query, queryDataset.dsGetter().content);
+		let results = this.doQuery(query, dataset.dsGetter().content);
 
 		//Sort results
 		if ("ORDER" in (query as any).OPTIONS) {
