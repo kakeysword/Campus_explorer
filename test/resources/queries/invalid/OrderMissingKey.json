@@ -1,0 +1,19 @@
+{
+	"title": "order missing key",
+	"input": {
+		"WHERE": {
+			"GT": {
+				"sections_avg": 97
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_avg"
+			],
+			"ORDER": null
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}
