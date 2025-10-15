@@ -15,7 +15,6 @@ export default class InsightFacade implements IInsightFacade {
 		const zip = new JSZip();
 
 		// get ids of all current datasets in the data directory
-
 		if (await fs.pathExists(InsightFacade.path)) {
 			try {
 				const files = await fs.readdir(InsightFacade.path);
@@ -42,7 +41,7 @@ export default class InsightFacade implements IInsightFacade {
 			throw new InsightError("Unzip was unsuccessful and threw " + err);
 		}
 
-		// Iterate over files
+		// Iterate over files in courses directory
 		for (const fileName in data.files) {
 			const file = data.files[fileName];
 
@@ -56,8 +55,8 @@ export default class InsightFacade implements IInsightFacade {
 			try {
 				const text = await file.async("text");
 				const json = JSON.parse(text);
-				if (this.isValidSection(id, json) && json.result.length > 0) {
-					dataset.push(...json.result);
+				if (this.isValidSection(id, json, dataset) && json.result.length > 0) {
+					dataset.push(...json.result); // gets rid of extra brackets
 				}
 			} catch (err) {
 				throw new InsightError("Issue with parsing and threw" + err);
@@ -88,20 +87,22 @@ export default class InsightFacade implements IInsightFacade {
 	// and filters out superfluous keys, while changing the key names
 	// @param course: course to validate
 	// @param id: name of the dataset course belongs to
-	private isValidSection(id: string, course: any): boolean {
+	private isValidSection(id: string, course: any, dataset: Array<JSON>): boolean {
 		const labels = new Map([
-			["Title", "title"],
 			["id", "uuid"],
-			["Professor", "instructor"],
-			["Audit", "audit"],
-			["Year", "year"],
 			["Course", "id"],
+			["Title", "title"],
+			["Professor", "instructor"],
+			["Subject", "dept"],
+			["Year", "year"],
+			["Avg", "avg"],
 			["Pass", "pass"],
 			["Fail", "fail"],
-			["Avg", "avg"],
-			["Subject", "dept"],
+			["Audit", "audit"],
 		]);
-
+		const stringLabels = ["id", "Course", "Title", "Professor", "Subject"];
+		// const numberLabels = [...labels.keys()].splice(5);
+		const tempSections: any = [];
 		const resultValue: any = course.result;
 
 		const isValid = resultValue.every((section: any) => [...labels.keys()].every((k) => k in section));
@@ -111,10 +112,30 @@ export default class InsightFacade implements IInsightFacade {
 		// Create course sections with updated keys
 		const newSections = resultValue.map((section: any) => {
 			const newSection: any = {};
+			const tempSection: any = {};
 
 			for (const [oldKey, newKeySuffix] of labels) {
-				newSection[newKeySuffix] = section[oldKey];
+				// do not add section if any mfield value is null
+				if (section[oldKey] === null) {
+					return false;
+				}
+				// cast value of mfield to correct type (either string or number)
+				if (stringLabels.includes(oldKey)) {
+					if (newKeySuffix !== "uuid") {
+						tempSection[newKeySuffix] = section[oldKey].toString();
+					}
+					newSection[newKeySuffix] = section[oldKey].toString();
+				} else {
+					newSection[newKeySuffix] = Number(section[oldKey]);
+				}
+				// casts value of section to newSection with updated mfield key
+				// newSection[newKeySuffix] = section[oldKey];
 			}
+			// check if there is already a duplicate course section with different id
+			if (tempSections.length !== 0) {
+				if (tempSections.includes(tempSection)) return false;
+			}
+			tempSections.push(tempSection);
 
 			return newSection;
 		});
