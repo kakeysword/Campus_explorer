@@ -178,86 +178,24 @@ export default class InsightFacade implements IInsightFacade {
 		//Validate query
 		const id = await this.validateQuery(query);
 
-		//Read datasets from file
+		// check if id is in list of ids, if not throw error
+		if (this.listOfDatasetIDs !== null && !this.listOfDatasetIDs.has(id)) {
+			throw new InsightError("A dataset called " + id + " has not been added");
+		}
 
-		//Check if id is in list if not throw error
-		// if (!this.listOfDatasetIDs.has(id)) {
-		// 	throw new InsightError(id + " has not been added");
-		// }
+		//Read datasets from file
+		const datasets = await this.readDatasets();
 
 		//Get dataset
-		//TODO: fix temporary dataset
-		const dataset = new Dataset(
-			id,
-			{
-				results: [
-					{
-						year: 2020,
-						avg: 70,
-						pass: 100,
-						fail: 50,
-						audit: 2,
-						uuid: "uuid1",
-						id: "id1",
-						title: "title1",
-						instructor: "adam",
-						dept: "abc",
-					},
-					{
-						year: 2025,
-						avg: 55,
-						pass: 55,
-						fail: 90,
-						audit: 30,
-						uuid: "uuid2",
-						id: "id2",
-						title: "title2",
-						instructor: "molly",
-						dept: "abb",
-					},
-					{
-						year: 2011,
-						avg: 10,
-						pass: 55,
-						fail: 90,
-						audit: 30,
-						uuid: "uuid2",
-						id: "id2",
-						title: "title2",
-						instructor: "will",
-						dept: "cda",
-					},
-					{
-						year: 2012,
-						avg: 80,
-						pass: 55,
-						fail: 90,
-						audit: 30,
-						uuid: "uuid2",
-						id: "id2",
-						title: "title2",
-						instructor: "zach",
-						dept: "atfc",
-					},
-					{
-						year: 1999,
-						avg: 75,
-						pass: 55,
-						fail: 90,
-						audit: 30,
-						uuid: "uuid2",
-						id: "id2",
-						title: "title2",
-						instructor: "david",
-						dept: "abggf",
-					},
-				],
-			},
-			InsightDatasetKind.Sections
-		);
+		let queryDataset: Dataset = new Dataset("", "", InsightDatasetKind.Sections);
+		for (const dataset of datasets) {
+			if (dataset.dsGetter().id === id) {
+				queryDataset = dataset;
+			}
+		}
 
 		//Do the query
-		let results = this.doQuery(query, dataset.dsGetter().content);
+		let results = this.doQuery(query, queryDataset.dsGetter().content);
 
 		//Sort results
 		if ("ORDER" in (query as any).OPTIONS) {
@@ -478,19 +416,15 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	// Helper that filters dataset using query and returns an Insight result array
-	private doQuery(query: any, dataset: object): InsightResult[] {
+	private doQuery(query: any, dataset: any[]): InsightResult[] {
 		const results: Array<InsightResult> = [];
-		//TODO: check with carol on how its stored
-		if ("results" in dataset) {
-			if (Array.isArray(dataset.results) && dataset.results.every((item) => typeof item === "object")) {
-				for (const entry of dataset.results) {
-					if (this.fitFilter(query.WHERE, entry)) {
-						results.push(this.getSpecifiedKeys(query, entry));
-					}
-					if (results.length > InsightFacade.MAX_QUERY_RESULT_SIZE) {
-						throw new ResultTooLargeError("Result is larger than 5000 entries");
-					}
-				}
+
+		for (const entry of dataset) {
+			if (this.fitFilter(query.WHERE, entry)) {
+				results.push(this.getSpecifiedKeys(query, entry));
+			}
+			if (results.length > InsightFacade.MAX_QUERY_RESULT_SIZE) {
+				throw new ResultTooLargeError("Result is larger than 5000 entries");
 			}
 		}
 		return results;

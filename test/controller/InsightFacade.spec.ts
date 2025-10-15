@@ -245,18 +245,18 @@ describe("InsightFacade", function () {
 
 		before(async function () {
 			facade = new InsightFacade();
-			//
-			// // Add the datasets to InsightFacade once.
-			// // Will *fail* if there is a problem reading ANY dataset.
-			// const loadDatasetPromises: Promise<string[]>[] = [
-			// 	facade.addDataset("sections", sections, InsightDatasetKind.Sections),
-			// ];
-			//
-			// try {
-			// 	await Promise.all(loadDatasetPromises);
-			// } catch (err) {
-			// 	throw new Error(`In PerformQuery Before hook, dataset(s) failed to be added. \n${err}`);
-			// }
+
+			// Add the datasets to InsightFacade once.
+			// Will *fail* if there is a problem reading ANY dataset.
+			const loadDatasetPromises: Promise<string[]>[] = [
+				facade.addDataset("sections", sections, InsightDatasetKind.Sections),
+			];
+
+			try {
+				await Promise.all(loadDatasetPromises);
+			} catch (err) {
+				throw new Error(`In PerformQuery Before hook, dataset(s) failed to be added. \n${err}`);
+			}
 		});
 
 		after(async function () {
@@ -292,7 +292,7 @@ describe("InsightFacade", function () {
 		it("[invalid/multipleDatasets.json] Multiple datasets", checkQuery);
 
 		// Valid query tests
-		// it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
+		it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
 		// it("[valid/validWildcard.json] Valid wildcard", checkQuery);
 		// it("[valid/ebnfLogic(And).json] ebnf and", checkQuery);
 		// it("[valid/ebnfLogic(Equal).json] ebnf equal", checkQuery);
@@ -300,40 +300,5 @@ describe("InsightFacade", function () {
 		// it("[valid/ebnfLogic(LessThan).json] ebnf less than", checkQuery);
 		// it("[valid/ebnfLogic(OrAnd).json] ebnf or and", checkQuery);
 		// it("[valid/complicatedQuery.json] complicated query", checkQuery);
-
-		//temp tests
-		it("valid query", async function () {
-			try {
-				const results = await facade.performQuery({
-					WHERE: {
-						LT: {
-							sections_avg: 70,
-						},
-					},
-					OPTIONS: {
-						COLUMNS: ["sections_dept", "sections_avg", "sections_instructor", "sections_year", "sections_pass"],
-						ORDER: "sections_avg",
-					},
-				});
-				expect(results).to.deep.equal([
-					{
-						sections_dept: "cda",
-						sections_avg: 10,
-						sections_instructor: "will",
-						sections_year: 2011,
-						sections_pass: 55,
-					},
-					{
-						sections_dept: "abb",
-						sections_avg: 55,
-						sections_instructor: "molly",
-						sections_year: 2025,
-						sections_pass: 55,
-					},
-				]);
-			} catch (err) {
-				expect.fail("Should not have thrown!" + err);
-			}
-		});
 	});
 });
