@@ -270,7 +270,6 @@ describe("InsightFacade", function () {
 		it("[invalid/notObject.json] Not an object", checkQuery);
 		it("[invalid/queryMissing.json] Query missing", checkQuery);
 		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
-		it("[invalid/firstKeyNotWhere.json] Query WHERE is not FIRST", checkQuery);
 
 		// Invalid query tests (OPTIONS)
 		it("[invalid/MissingOptions.json] missing OPTIONS key", checkQuery);
@@ -305,6 +304,7 @@ describe("InsightFacade", function () {
 		it("[invalid/notInList.json] ID not in list", checkQuery);
 
 		// Valid query tests
+		it("[valid/validButSwitchedOrder.json] valid but order and where is switched", checkQuery);
 		it("[valid/ebnfLogic(Equal).json] ebnf equal", checkQuery);
 		it("[valid/ebnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
 		it("[valid/ebnfLogic(LessThan).json] ebnf less than", checkQuery);
