@@ -234,12 +234,12 @@ export default class InsightFacade implements IInsightFacade {
 			throw new InsightError("Incorrect number of keys");
 		}
 
-		if (!(Object.keys(query)[0] === "WHERE")) {
-			throw new InsightError("WHERE key missing or not first");
+		if (!Object.keys(query).includes("WHERE")) {
+			throw new InsightError("WHERE key missing");
 		}
 
-		if (!(Object.keys(query)[1] === "OPTIONS")) {
-			throw new InsightError("OPTIONS key missing or not second");
+		if (!Object.keys(query).includes("OPTIONS")) {
+			throw new InsightError("OPTIONS key missing");
 		}
 
 		this.validateOptions(query.OPTIONS);
@@ -256,7 +256,7 @@ export default class InsightFacade implements IInsightFacade {
 	private validateOptions(query: any): void {
 		if (typeof query === "object") {
 			if (query === null) {
-				throw new InsightError("Missing OPTIONS input");
+				throw new InsightError("Missing OPTIONS value");
 			}
 			if (!("COLUMNS" in query)) {
 				throw new InsightError("Missing COLUMNS key");
