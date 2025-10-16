@@ -1,10 +1,8 @@
 {
-	"title": "invalid query (invalid key type is)",
+	"title": "invalid query (NOT input not object)",
 	"input": {
 		"WHERE": {
-			"IS": {
-				"sections_dept": 2
-			}
+			"NOT": "hello"
 		},
 		"OPTIONS": {
 			"COLUMNS": [

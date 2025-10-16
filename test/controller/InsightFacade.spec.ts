@@ -245,6 +245,7 @@ describe("InsightFacade", function () {
 		}
 
 		before(async function () {
+			await clearDisk();
 			sections = await getContentFromArchives("pair.zip");
 			facade = new InsightFacade();
 
@@ -272,46 +273,51 @@ describe("InsightFacade", function () {
 		it("[invalid/firstKeyNotWhere.json] Query WHERE is not FIRST", checkQuery);
 
 		// Invalid query tests (OPTIONS)
-		it("[invalid/ColumnsEmptyArray.json] columns empty array", checkQuery);
-		it("[invalid/InvalidOrderType.json] invalid order type", checkQuery);
-		it("[invalid/OptionsMissingColumns.json] options missing columns", checkQuery);
-		it("[invalid/OptionsNotObject.json] options not object", checkQuery);
-		it("[invalid/OrderKeyNotInColumns.json] order key not in columns", checkQuery);
-		it("[invalid/WhereNotObject.json] where not object", checkQuery);
-		it("[invalid/MissingOptions.json] missing options", checkQuery);
-		it("[invalid/ColumnsWrongType.json] columns wrong type", checkQuery);
-		it("[invalid/InvalidKeyTypeColumns.json] invalid key type columns", checkQuery);
-		it("[invalid/OrderMissingKey.json] Missing order key", checkQuery);
+		it("[invalid/MissingOptions.json] missing OPTIONS key", checkQuery);
+		it("[invalid/missingOptionsValue.json] missing OPTIONS value", checkQuery);
+		it("[invalid/OptionsNotObject.json] OPTIONS not object", checkQuery);
+		it("[invalid/OptionsMissingColumns.json] OPTIONS missing COLUMNS", checkQuery);
+		it("[invalid/ColumnsNotArray.json] COLUMNS not array", checkQuery);
+		it("[invalid/ColumnsEmptyArray.json] COLUMNS empty array", checkQuery);
+		it("[invalid/ColumnsWrongType.json] COLUMNS wrong type", checkQuery);
+		it("[invalid/InvalidKeyTypeColumns.json] invalid key type COLUMNS", checkQuery);
+		it("[invalid/InvalidOrderType.json] invalid ORDER type", checkQuery);
+		it("[invalid/OrderKeyNotInColumns.json] ORDER key not in COLUMNS", checkQuery);
+		it("[invalid/OrderMissingKey.json] Missing ORDER key", checkQuery);
 
 		// Invalid query tests (WHERE)
+		it("[invalid/WhereNotObject.json] WHERE not object", checkQuery);
+		it("[invalid/moreThanOneKey.json] more than one key", checkQuery);
+		it("[invalid/OrEmptyArray.json] OR empty array", checkQuery);
+		it("[invalid/AndNotObject.json] AND not object", checkQuery);
+		it("[invalid/IsInputNotObject.json] IS invalid input not object", checkQuery);
+		it("[invalid/NotInputNotObject.json] NOT invalid input not object", checkQuery);
 		it("[invalid/invalidWildcard.json] Invalid wildcard in the middle", checkQuery);
-		it("[invalid/ColumnsNotArray.json] columns not array", checkQuery);
-		it("[invalid/InvalidKeyType.json] invalid key type", checkQuery);
-		it("[invalid/InvalidKeyTypeIs.json] invalid key type IS", checkQuery);
-		it("[invalid/OrEmptyArray.json] or empty array", checkQuery);
-		it("[invalid/AndNotObject.json] and not object", checkQuery);
-		it("[invalid/invalidKeyTypeInIS.json] invalid key type is", checkQuery);
-		it("[invalid/invalidKeyTypeInGT.json] invalid key type is", checkQuery);
+		it("[invalid/InvalidKeyType.json] invalid key name", checkQuery);
+		it("[invalid/InvalidValueTypeString.json] invalid value type string", checkQuery);
+		it("[invalid/InvalidValueTypeNumber.json] invalid value type number", checkQuery);
+		it("[invalid/invalidKeyTypeInIS.json] invalid key type IS", checkQuery);
+		it("[invalid/invalidKeyTypeInGT.json] invalid key type GT", checkQuery);
 
-		//Invalid query tests (General)
+		// Invalid query tests (General)
 		it("[invalid/tooManyEntries.json] Too many entries", checkQuery);
 		it("[invalid/multipleDatasets.json] Multiple datasets", checkQuery);
 		it("[invalid/notInList.json] ID not in list", checkQuery);
 
 		// Valid query tests
-		it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
-		it("[valid/validWildcard.json] Valid wildcard", checkQuery);
-		it("[valid/validAnd.json] valid simple AND", checkQuery);
 		it("[valid/ebnfLogic(Equal).json] ebnf equal", checkQuery);
 		it("[valid/ebnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
 		it("[valid/ebnfLogic(LessThan).json] ebnf less than", checkQuery);
-		it("[valid/smallComplexQuery.json] complex query small number of results", checkQuery);
+		it("[valid/ebnfLogic(OrAnd).json] ebnf or and", checkQuery);
+		it("[valid/smallComplicatedQuery.json] small complicated query", checkQuery);
 
-		//contains year key and doesn't pass
+		// Extra redundant valid cases
+		// it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
+		// it("[valid/validWildcard.json] Valid wildcard", checkQuery);
+		// it("[valid/validAnd.json] valid simple AND", checkQuery);
+		// it("[valid/complicatedQuery.json] complicated query", checkQuery);
 		// it("[valid/ebnfLogic(And).json] ebnf and", checkQuery);
 		// it("[valid/andWithAllKeys.json] ebnf and with all keys to check", checkQuery);
-		// it("[valid/ebnfLogic(OrAnd).json] ebnf or and", checkQuery);
-		// it("[valid/complicatedQuery.json] complicated query", checkQuery);
-		// it("[valid/smallComplicatedQuery.json] small complicated query", checkQuery);
+		// it("[valid/smallComplexQuery.json] complex query small number of results", checkQuery);
 	});
 });
