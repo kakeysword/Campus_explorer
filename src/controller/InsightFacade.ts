@@ -18,8 +18,8 @@ import JSZip from "jszip";
  */
 export default class InsightFacade implements IInsightFacade {
 	private listOfDatasetIDs = new Set<string>(); // keep track of ALL datasets that get added
-	private static MFIELDS: string[] = ["year", "avg", "pass", "fail", "audit"];
-	private static SFIELDS: string[] = ["uuid", "id", "title", "instructor", "dept"];
+	private static M_FIELDS: string[] = ["year", "avg", "pass", "fail", "audit"];
+	private static S_FIELDS: string[] = ["uuid", "id", "title", "instructor", "dept"];
 	private static BASE_FIELDS: string[] = ["IS", "EQ", "GT", "LT"];
 	private static FIELDS: Map<string, string> = new Map<string, string>([
 		["IS", "string"],
@@ -138,11 +138,11 @@ export default class InsightFacade implements IInsightFacade {
 				section.Year = 1900;
 			}
 			for (const [oldKey, newKeySuffix] of labels) {
-				// do not add section if any mfield value is null
+				// do not add section if any m_field value is null
 				if (section[oldKey] === null) {
 					return false;
 				}
-				// cast value of mfield to correct type (either string or number)
+				// cast value of m_field to correct type (either string or number)
 				if (stringLabels.includes(oldKey)) {
 					if (newKeySuffix !== "uuid") {
 						tempSection[newKeySuffix] = section[oldKey].toString();
@@ -151,7 +151,7 @@ export default class InsightFacade implements IInsightFacade {
 				} else {
 					newSection[newKeySuffix] = Number(section[oldKey]);
 				}
-				// casts value of section to newSection with updated mfield key
+				// casts value of section to newSection with updated m_field key
 				// newSection[newKeySuffix] = section[oldKey];
 			}
 			// check if there is already a duplicate course section with different id
@@ -323,14 +323,14 @@ export default class InsightFacade implements IInsightFacade {
 		this.checkKey(key, id);
 		this.checkInput(key, query[field][key]);
 		if (InsightFacade.FIELDS.get(field) === "string") {
-			if (!this.keyInList(key, InsightFacade.SFIELDS)) {
+			if (!this.keyInList(key, InsightFacade.S_FIELDS)) {
 				throw new InsightError(field + " must take a string field");
 			}
 			if (typeof (query.IS as any)[key] === "string" && (query.IS as any)[key].includes("*")) {
 				this.checkWildcard((query.IS as any)[key]);
 			}
 		} else if (InsightFacade.FIELDS.get(field) === "number") {
-			if (!this.keyInList(key, InsightFacade.MFIELDS)) {
+			if (!this.keyInList(key, InsightFacade.M_FIELDS)) {
 				throw new InsightError(field + " must take a number field");
 			}
 		}
@@ -361,7 +361,7 @@ export default class InsightFacade implements IInsightFacade {
 		const invalid =
 			id.length > key.length ||
 			arr.length !== 2 ||
-			!(id === arr[0] && (InsightFacade.MFIELDS.includes(arr[1]) || InsightFacade.SFIELDS.includes(arr[1])));
+			!(id === arr[0] && (InsightFacade.M_FIELDS.includes(arr[1]) || InsightFacade.S_FIELDS.includes(arr[1])));
 		if (invalid) {
 			throw new InsightError("Invalid key");
 		}
@@ -369,12 +369,12 @@ export default class InsightFacade implements IInsightFacade {
 
 	// Assumes is always ran after checkKey
 	private checkInput(key: string, input: any): void {
-		if (this.keyInList(key, InsightFacade.MFIELDS)) {
+		if (this.keyInList(key, InsightFacade.M_FIELDS)) {
 			if (!(typeof input === "number")) {
 				throw new InsightError("Invalid key type (expects number)");
 			}
 		}
-		if (this.keyInList(key, InsightFacade.SFIELDS)) {
+		if (this.keyInList(key, InsightFacade.S_FIELDS)) {
 			if (!(typeof input === "string")) {
 				throw new InsightError("Invalid key type (expects string)");
 			}

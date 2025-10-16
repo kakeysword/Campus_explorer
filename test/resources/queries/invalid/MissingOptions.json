@@ -5,7 +5,8 @@
 			"IS": {
 				"sections_invalid": "cpsc"
 			}
-		}
+		},
+		"WRONG" : "wrong"
 	},
 	"errorExpected": true,
 	"expected": "InsightError"

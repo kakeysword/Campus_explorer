@@ -22,7 +22,7 @@
 						},
 						{
 							"IS": {
-								"sections_dept": "cpsc"
+								"sections_dept": "*cpsc"
 							}
 						},
 						{

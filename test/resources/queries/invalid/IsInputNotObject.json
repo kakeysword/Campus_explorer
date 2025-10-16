@@ -1,0 +1,16 @@
+{
+	"title": "invalid query (IS input not object)",
+	"input": {
+		"WHERE": {
+			"IS": "hello"
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept"
+			],
+			"ORDER": "sections_dept"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

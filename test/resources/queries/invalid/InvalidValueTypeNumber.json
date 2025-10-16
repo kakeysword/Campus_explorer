@@ -1,0 +1,18 @@
+{
+	"title": "invalid query (invalid value type number)",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_avg": "2"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept"
+			],
+			"ORDER": "sections_dept"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}
