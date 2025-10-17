@@ -63,6 +63,8 @@ export default class InsightFacade implements IInsightFacade {
 		}
 
 		// Iterate over files in courses directory
+		const files: any[] = [];
+
 		for (const fileName in data.files) {
 			const file = data.files[fileName];
 
@@ -72,20 +74,21 @@ export default class InsightFacade implements IInsightFacade {
 			if (rootFolder !== "courses") {
 				throw new InsightError("Root folder is not courses!");
 			}
+			files.push(file);
+		}
 
+		const filePromises = files.map(async (f) => f.async("text"));
+		const fileTexts = await Promise.all(filePromises);
+
+		for (const text of fileTexts) {
+			let json;
 			try {
-				const text = await file.async("text");
-				let json;
-				try {
-					json = JSON.parse(text);
-				} catch {
-					continue;
-				} // skip attempt to read if not a json file
-				if (this.isValidSection(id, json, dataset) && json.result.length > 0) {
-					dataset.push(...json.result); // gets rid of extra brackets
-				}
-			} catch (err) {
-				throw new InsightError("Issue with parsing and threw" + err);
+				json = JSON.parse(text);
+			} catch {
+				continue;
+			} // skip attempt to read if not a json file
+			if (this.isValidSection(id, json, dataset) && json.result.length > 0) {
+				dataset.push(...json.result); // gets rid of extra brackets
 			}
 		}
 
