@@ -122,8 +122,26 @@ describe("InsightFacade", function () {
 		});
 		it("should reject with an invalid kind", async function () {
 			try {
-				const badSections = "invalid";
-				await facade.addDataset("ubc", badSections, InsightDatasetKind.Rooms);
+				const smallDataset = await getContentFromArchives("smallDataset.zip");
+				await facade.addDataset("ubc", smallDataset, InsightDatasetKind.Rooms);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+		it("should reject with an sections not in result key", async function () {
+			try {
+				const notInResult = await getContentFromArchives("sectionsNotInResult.zip");
+				await facade.addDataset("ubc", notInResult, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+		it("should reject with invalid JSON format", async function () {
+			try {
+				const invalidJSON = await getContentFromArchives("invalidJSONFormat.zip");
+				await facade.addDataset("ubc", invalidJSON, InsightDatasetKind.Sections);
 				expect.fail("Should have thrown!");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -164,6 +182,19 @@ describe("InsightFacade", function () {
 				let files = await fs.readdir("./data");
 				expect(files).to.have.length(2);
 				const result = await facade.removeDataset("ubc");
+				files = await fs.readdir("./data");
+				expect(files).to.have.length(1);
+				expect(result).to.equal("ubc");
+			} catch (err) {
+				expect.fail(`Should not have thrown! ${err}`);
+			}
+		});
+		it("should remove dataset with new instance of InsightFacade (persistence)", async function () {
+			try {
+				const newIF = new InsightFacade();
+				let files = await fs.readdir("./data");
+				expect(files).to.have.length(2);
+				const result = await newIF.removeDataset("ubc");
 				files = await fs.readdir("./data");
 				expect(files).to.have.length(1);
 				expect(result).to.equal("ubc");
@@ -223,6 +254,54 @@ describe("InsightFacade", function () {
 			try {
 				const result = await facade.listDatasets();
 				expect(result).to.have.length(3);
+			} catch {
+				expect.fail("Should not have thrown!");
+			}
+		});
+
+		it("should list datasets on disk with new InsightFacade (persistence)", async function () {
+			try {
+				const newFacade = new InsightFacade();
+				const result = await newFacade.listDatasets();
+				expect(result).to.have.length(3);
+			} catch {
+				expect.fail("Should not have thrown!");
+			}
+		});
+		it("should return empty list with no datasets", async function () {
+			try {
+				let result = await facade.listDatasets();
+				expect(result).to.have.length(3);
+				await facade.removeDataset("ubc");
+				await facade.removeDataset("ubc1");
+				await facade.removeDataset("ubc2");
+				result = await facade.listDatasets();
+				expect(result).to.have.length(0);
+			} catch {
+				expect.fail("Should not have thrown!");
+			}
+		});
+		it("should have correct dataset attributes", async function () {
+			try {
+				const result = await facade.listDatasets();
+				expect(result).to.have.length(3);
+				expect(result).to.deep.equal([
+					{
+						id: "ubc",
+						kind: InsightDatasetKind.Sections,
+						numRows: 2,
+					},
+					{
+						id: "ubc1",
+						kind: InsightDatasetKind.Sections,
+						numRows: 2,
+					},
+					{
+						id: "ubc2",
+						kind: InsightDatasetKind.Sections,
+						numRows: 2,
+					},
+				]);
 			} catch {
 				expect.fail("Should not have thrown!");
 			}
