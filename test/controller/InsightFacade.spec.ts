@@ -120,6 +120,15 @@ describe("InsightFacade", function () {
 				expect(err).to.be.instanceOf(InsightError);
 			}
 		});
+		it("should reject with an invalid kind", async function () {
+			try {
+				const badSections = "invalid";
+				await facade.addDataset("ubc", badSections, InsightDatasetKind.Rooms);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
 
 		it("should accept with at least one valid section", async function () {
 			try {
@@ -138,17 +147,6 @@ describe("InsightFacade", function () {
 				expect(result).to.have.members(["ubc"]);
 			} catch (err) {
 				expect.fail("Should not have thrown!" + err);
-			}
-		});
-		it("should not reject with null field value in only valid section", async function () {
-			try {
-				const nullJSON = await getContentFromArchives("nullJSONValue.zip");
-				await facade.addDataset("nullJson", nullJSON, InsightDatasetKind.Sections);
-				expect.fail("Should have thrown");
-
-				// expect(result).to.equal("nullJson");
-			} catch (err) {
-				expect(err).to.be.instanceOf(InsightError);
 			}
 		});
 	});

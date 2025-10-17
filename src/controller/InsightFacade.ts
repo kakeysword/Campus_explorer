@@ -51,7 +51,7 @@ export default class InsightFacade implements IInsightFacade {
 		if (id.includes("_") || id.trim().length === 0 || this.listOfDatasetIDs.has(id) || id === "") {
 			throw new InsightError(`InsightFacade:: id=${id} is invalid!`);
 		}
-		if (kind !== InsightDatasetKind.Sections && kind !== InsightDatasetKind.Rooms) {
+		if (kind !== InsightDatasetKind.Sections) {
 			throw new InsightError("kind is not one of type InsightDatasetKind!");
 		}
 
