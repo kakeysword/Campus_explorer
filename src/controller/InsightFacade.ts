@@ -51,7 +51,7 @@ export default class InsightFacade implements IInsightFacade {
 		if (id.includes("_") || id.trim().length === 0 || this.listOfDatasetIDs.has(id) || id === "") {
 			throw new InsightError(`InsightFacade:: id=${id} is invalid!`);
 		}
-		if (kind !== InsightDatasetKind.Sections && kind !== InsightDatasetKind.Rooms) {
+		if (kind !== InsightDatasetKind.Sections) {
 			throw new InsightError("kind is not one of type InsightDatasetKind!");
 		}
 
@@ -75,7 +75,12 @@ export default class InsightFacade implements IInsightFacade {
 
 			try {
 				const text = await file.async("text");
-				const json = JSON.parse(text);
+				let json;
+				try {
+					json = JSON.parse(text);
+				} catch {
+					continue;
+				} // skip attempt to read if not a json file
 				if (this.isValidSection(id, json, dataset) && json.result.length > 0) {
 					dataset.push(...json.result); // gets rid of extra brackets
 				}
@@ -139,9 +144,9 @@ export default class InsightFacade implements IInsightFacade {
 			}
 			for (const [oldKey, newKeySuffix] of labels) {
 				// do not add section if any m_field value is null
-				if (section[oldKey] === null) {
-					return false;
-				}
+				// if (section[oldKey] === null) {
+				// 	return false;
+				// }
 				// cast value of m_field to correct type (either string or number)
 				if (stringLabels.includes(oldKey)) {
 					if (newKeySuffix !== "uuid") {
