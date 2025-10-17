@@ -121,13 +121,13 @@ describe("InsightFacade", function () {
 			}
 		});
 
-		it("should reject with one file not JSON", async function () {
+		it("should accept with at least one valid section", async function () {
 			try {
 				const oneFileNotJSON = await getContentFromArchives("oneFileNotJSON.zip");
-				await facade.addDataset("ubc", oneFileNotJSON, InsightDatasetKind.Sections);
-				expect.fail("Should have thrown!");
+				const result = await facade.addDataset("ubc", oneFileNotJSON, InsightDatasetKind.Sections);
+				expect(result).to.have.members(["ubc"]);
 			} catch (err) {
-				expect(err).to.be.instanceOf(InsightError);
+				expect.fail(`Should not have thrown! ${err}`);
 			}
 		});
 

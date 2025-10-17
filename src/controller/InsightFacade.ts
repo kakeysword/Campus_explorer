@@ -75,7 +75,12 @@ export default class InsightFacade implements IInsightFacade {
 
 			try {
 				const text = await file.async("text");
-				const json = JSON.parse(text);
+				let json;
+				try {
+					json = JSON.parse(text);
+				} catch {
+					continue;
+				} // skip attempt to read if not a json file
 				if (this.isValidSection(id, json, dataset) && json.result.length > 0) {
 					dataset.push(...json.result); // gets rid of extra brackets
 				}
