@@ -140,6 +140,17 @@ describe("InsightFacade", function () {
 				expect.fail("Should not have thrown!" + err);
 			}
 		});
+		it("should not reject with null field value in only valid section", async function () {
+			try {
+				const nullJSON = await getContentFromArchives("nullJSONValue.zip");
+				await facade.addDataset("nullJson", nullJSON, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown");
+
+				// expect(result).to.equal("nullJson");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
 	});
 
 	describe("RemoveDataset", function () {

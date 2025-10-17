@@ -144,9 +144,9 @@ export default class InsightFacade implements IInsightFacade {
 			}
 			for (const [oldKey, newKeySuffix] of labels) {
 				// do not add section if any m_field value is null
-				if (section[oldKey] === null) {
-					return false;
-				}
+				// if (section[oldKey] === null) {
+				// 	return false;
+				// }
 				// cast value of m_field to correct type (either string or number)
 				if (stringLabels.includes(oldKey)) {
 					if (newKeySuffix !== "uuid") {
