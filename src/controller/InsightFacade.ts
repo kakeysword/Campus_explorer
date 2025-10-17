@@ -35,17 +35,7 @@ export default class InsightFacade implements IInsightFacade {
 		const dataset: Array<JSON> = [];
 		const zip = new JSZip();
 
-		// get ids of all current datasets in the data directory
-		if (await fs.pathExists(InsightFacade.path)) {
-			try {
-				const files = await fs.readdir(InsightFacade.path);
-				for (const file of files) this.listOfDatasetIDs.add(file.split(".")[0]);
-			} catch (e) {
-				throw new InsightError(`Error with retrieving dataset files: ${e}`);
-			}
-		} else {
-			await fs.mkdir(InsightFacade.path);
-		}
+		await this.loadDisk();
 
 		// check for id containing underscore, all spaces, duplicates, and empty strings
 		if (id.includes("_") || id.trim().length === 0 || this.listOfDatasetIDs.has(id) || id === "") {
@@ -132,6 +122,7 @@ export default class InsightFacade implements IInsightFacade {
 		const stringLabels = ["id", "Course", "Title", "Professor", "Subject"];
 		// const numberLabels = [...labels.keys()].splice(5);
 		const tempSections: any = [];
+		if (!Object.keys(course).includes("result")) return false;
 		const resultValue: any = course.result;
 
 		const isValid = resultValue.every((section: any) => [...labels.keys()].every((k) => k in section));
@@ -201,12 +192,27 @@ export default class InsightFacade implements IInsightFacade {
 		}
 	}
 
+	// Private helper to load datasets from disk
+	private async loadDisk(): Promise<void> {
+		// get ids of all current datasets in the data directory
+		if (await fs.pathExists(InsightFacade.path)) {
+			try {
+				const files = await fs.readdir(InsightFacade.path);
+				for (const file of files) this.listOfDatasetIDs.add(file.split(".")[0]);
+			} catch (e) {
+				throw new InsightError(`Error with retrieving dataset files: ${e}`);
+			}
+		} else {
+			await fs.mkdir(InsightFacade.path);
+		}
+	}
+
 	public async removeDataset(id: string): Promise<string> {
 		if (id.includes("_") || id.trim().length === 0 || id === "") {
 			throw new InsightError(`InsightFacade:: id=${id} is invalid!`);
 		}
 		// throw NotFoundError if dataset does not exist
-
+		await this.loadDisk();
 		if (!this.listOfDatasetIDs.has(id)) throw new NotFoundError(`Dataset ${id} not found!`);
 
 		try {
@@ -525,6 +531,7 @@ export default class InsightFacade implements IInsightFacade {
 
 	public async listDatasets(): Promise<InsightDataset[]> {
 		const listOfInsightDatasets: InsightDataset[] = [];
+		await this.loadDisk();
 		if (this.listOfDatasetIDs.size !== 0) {
 			const datasetPromises = [...this.listOfDatasetIDs].map(async (id) => this.readDataset(id));
 			const datasets = await Promise.all(datasetPromises);
