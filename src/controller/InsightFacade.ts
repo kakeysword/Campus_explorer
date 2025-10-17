@@ -231,7 +231,7 @@ export default class InsightFacade implements IInsightFacade {
 		}
 
 		const id = await this.validateQuery(query);
-
+		await this.loadDisk();
 		if (this.listOfDatasetIDs !== null && !this.listOfDatasetIDs.has(id)) {
 			throw new InsightError("A dataset called " + id + " has not been added");
 		}
