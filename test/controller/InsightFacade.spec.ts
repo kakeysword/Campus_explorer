@@ -281,6 +281,31 @@ describe("InsightFacade", function () {
 				expect.fail("Should not have thrown!");
 			}
 		});
+		it("should have correct dataset attributes", async function () {
+			try {
+				const result = await facade.listDatasets();
+				expect(result).to.have.length(3);
+				expect(result).to.deep.equal([
+					{
+						id: "ubc",
+						kind: InsightDatasetKind.Sections,
+						numRows: 2,
+					},
+					{
+						id: "ubc1",
+						kind: InsightDatasetKind.Sections,
+						numRows: 2,
+					},
+					{
+						id: "ubc2",
+						kind: InsightDatasetKind.Sections,
+						numRows: 2,
+					},
+				]);
+			} catch {
+				expect.fail("Should not have thrown!");
+			}
+		});
 	});
 
 	describe("PerformQuery", function () {

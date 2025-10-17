@@ -19,7 +19,7 @@ export default class Dataset {
 		return {
 			id: this.id,
 			content: this.content,
-			kind: this.kind,
+			kind: this.kind as InsightDatasetKind,
 		};
 	}
 }

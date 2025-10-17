@@ -537,8 +537,9 @@ export default class InsightFacade implements IInsightFacade {
 			const datasets = await Promise.all(datasetPromises);
 
 			for (const dataset of datasets) {
-				const { id, content, kind } = dataset.dsGetter();
-				const insightDataset: InsightDataset = { id: id, kind: kind, numRows: content.length };
+				const { id, content, kind: rawKind } = dataset.dsGetter();
+				const kind = rawKind as InsightDatasetKind;
+				const insightDataset: InsightDataset = { id, kind, numRows: content.length };
 				listOfInsightDatasets.push(insightDataset);
 			}
 		}
