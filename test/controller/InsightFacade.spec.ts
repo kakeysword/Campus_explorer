@@ -8,7 +8,7 @@ import {
 } from "../../src/controller/IInsightFacade";
 import InsightFacade from "../../src/controller/InsightFacade";
 import { clearDisk, getContentFromArchives, loadTestQuery } from "../TestUtil";
-
+import fs from "fs-extra";
 import { expect, use } from "chai";
 import chaiAsPromised from "chai-as-promised";
 
@@ -121,6 +121,16 @@ describe("InsightFacade", function () {
 			}
 		});
 
+		it("should reject with one file not JSON", async function () {
+			try {
+				const oneFileNotJSON = await getContentFromArchives("oneFileNotJSON.zip");
+				await facade.addDataset("ubc", oneFileNotJSON, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
 		// Valid test case
 		it("should not reject with all valid inputs", async function () {
 			try {
@@ -142,10 +152,14 @@ describe("InsightFacade", function () {
 
 		it("should remove dataset with valid ID and in list", async function () {
 			try {
+				let files = await fs.readdir("./data");
+				expect(files).to.have.length(2);
 				const result = await facade.removeDataset("ubc");
+				files = await fs.readdir("./data");
+				expect(files).to.have.length(1);
 				expect(result).to.equal("ubc");
-			} catch {
-				expect.fail("Should not have thrown!");
+			} catch (err) {
+				expect.fail(`Should not have thrown! ${err}`);
 			}
 		});
 

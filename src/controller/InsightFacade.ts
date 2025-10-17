@@ -40,8 +40,8 @@ export default class InsightFacade implements IInsightFacade {
 			try {
 				const files = await fs.readdir(InsightFacade.path);
 				for (const file of files) this.listOfDatasetIDs.add(file.split(".")[0]);
-			} catch {
-				throw new InsightError("Error with retrieving dataset files");
+			} catch (e) {
+				throw new InsightError(`Error with retrieving dataset files: ${e}`);
 			}
 		} else {
 			await fs.mkdir(InsightFacade.path);
@@ -178,14 +178,18 @@ export default class InsightFacade implements IInsightFacade {
 			for (const file of files) {
 				const fileName = file.split(".")[0];
 				if (fileName === id) {
-					const data = await fs.readFile(InsightFacade.path + "/" + file, "utf-8");
-					const json = JSON.parse(data);
-					return new Dataset(json.id, json.content, json.kind);
+					try {
+						const data = await fs.readFile(InsightFacade.path + "/" + file, "utf-8");
+						const json = JSON.parse(data);
+						return new Dataset(json.id, json.content, json.kind);
+					} catch (err) {
+						throw new InsightError(`Error with reading file: ${err}`);
+					}
 				}
 			}
-			throw new Error(`dataset ${id} does not exist`);
-		} catch {
-			throw new InsightError("Error with retrieving dataset files");
+			throw new InsightError(`dataset ${id} does not exist`);
+		} catch (e) {
+			throw new InsightError(`Error with retrieving dataset files:${e}`);
 		}
 	}
 
@@ -198,7 +202,8 @@ export default class InsightFacade implements IInsightFacade {
 		if (!this.listOfDatasetIDs.has(id)) throw new NotFoundError(`Dataset ${id} not found!`);
 
 		try {
-			await fs.remove(InsightFacade.path + `/${id}.json`);
+			const filePath = InsightFacade.path + `/${id}.json`;
+			await fs.remove(filePath);
 			this.listOfDatasetIDs.delete(id);
 			return id;
 		} catch (err) {
