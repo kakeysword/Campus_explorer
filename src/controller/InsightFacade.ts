@@ -44,7 +44,7 @@ export default class InsightFacade implements IInsightFacade {
 
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		const zip = new JSZip();
-
+		let dataset: JSON[] = [];
 		await this.loadDisk();
 		this.validateId(id);
 
@@ -55,10 +55,14 @@ export default class InsightFacade implements IInsightFacade {
 			throw new InsightError("Unzip was unsuccessful and threw " + err);
 		}
 
-		const filePromises = await this.loadSectionFiles(data);
-		const fileTexts = await Promise.all(filePromises);
+		if (kind == "rooms") {
+			console.log(data);
+		} else if (kind == "sections") {
+			const filePromises = await this.loadSectionFiles(data);
+			const fileTexts = await Promise.all(filePromises);
 
-		const dataset = this.validateSectionFiles(id, fileTexts);
+			dataset = this.validateSectionFiles(id, fileTexts);
+		}
 
 		this.listOfDatasetIDs.add(id); // only add on success
 		const datasetObject = new Dataset(id, dataset, kind);
@@ -67,6 +71,9 @@ export default class InsightFacade implements IInsightFacade {
 		return [...this.listOfDatasetIDs];
 	}
 
+	// private helper that returns validated section files
+	// @param id:string id of dataset currently being added
+	// @param fileTexts:any text files to be parsed as json
 	private validateSectionFiles(id: string, fileTexts: any): Array<JSON> {
 		const dataset: Array<JSON> = [];
 
@@ -89,7 +96,7 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	// private helper to load each individual file from the courses directory
-	// @param data: JSZip file being read
+	// @param data:JSZip JSZip file being read
 	private async loadSectionFiles(data: JSZip): Promise<Promise<any>[]> {
 		const files: any[] = [];
 
@@ -128,8 +135,8 @@ export default class InsightFacade implements IInsightFacade {
 
 	// helper to check whether a course section contains the necessary keys
 	// and filters out superfluous keys, while changing the key names
-	// @param course: course to validate
-	// @param id: name of the dataset course belongs to
+	// @param course:any course to validate
+	// @param id:string name of the dataset course belongs to
 	private isValidSection(id: string, course: any, dataset: Array<JSON>): boolean {
 		const stringLabels = ["id", "Course", "Title", "Professor", "Subject"];
 
