@@ -19,16 +19,6 @@ import QueryParser from "../query/QueryParser";
  */
 export default class InsightFacade implements IInsightFacade {
 	private listOfDatasetIDs = new Set<string>(); // keep track of ALL datasets that get added
-	private static M_FIELDS: string[] = ["year", "avg", "pass", "fail", "audit"];
-	private static S_FIELDS: string[] = ["uuid", "id", "title", "instructor", "dept"];
-	private static BASE_FIELDS: string[] = ["IS", "EQ", "GT", "LT"];
-	private static FIELDS: Map<string, string> = new Map<string, string>([
-		["IS", "string"],
-		["EQ", "number"],
-		["GT", "number"],
-		["LT", "number"],
-	]);
-	private static MAX_QUERY_RESULT_SIZE = 5000;
 
 	private static path: string = "./data";
 

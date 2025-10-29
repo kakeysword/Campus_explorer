@@ -3,8 +3,8 @@ import Query from "./Query";
 
 export default class QueryValidator extends Query {
 	private query: any;
-	private where: any;
-	private options: any;
+	private readonly where: any;
+	private readonly options: any;
 	private id: string;
 	private M_FIELDS: string[] = [];
 	private S_FIELDS: string[] = [];

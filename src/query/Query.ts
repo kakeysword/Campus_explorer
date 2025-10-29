@@ -8,5 +8,5 @@ export default abstract class Query {
 	]);
 	protected static MAX_QUERY_RESULT_SIZE = 5000;
 
-	public constructor() {}
+	protected constructor() {}
 }

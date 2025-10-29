@@ -2,11 +2,12 @@ import { InsightResult, ResultTooLargeError } from "../controller/IInsightFacade
 import Query from "./Query";
 
 export default class QueryParser extends Query {
-	private dataset: any;
-	private where: any;
-	private columns: any;
-	private order: any;
-	private results: InsightResult[];
+	private readonly dataset: any;
+	private readonly where: any;
+	private readonly columns: any;
+	private readonly order: any;
+	private readonly results: InsightResult[];
+
 	public constructor(query: any, dataset: any) {
 		super();
 		this.where = query.WHERE;
@@ -20,6 +21,7 @@ export default class QueryParser extends Query {
 	public getResults(): InsightResult[] {
 		return this.results;
 	}
+
 	// Helper that filters dataset using query and returns an Insight result array
 	private doQuery(): InsightResult[] {
 		const results: Array<InsightResult> = [];
