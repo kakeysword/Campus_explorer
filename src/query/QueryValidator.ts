@@ -8,10 +8,14 @@ export default class QueryValidator extends Query {
 	private id: string;
 	private M_FIELDS: string[] = [];
 	private S_FIELDS: string[] = [];
+	private GROUP_KEYS: string[] = [];
+	private APPLY_KEYS: string[] = [];
+	private readonly MAX_KEYS: number = 3;
 	private static SECTS_M_FIELDS = ["year", "avg", "pass", "fail", "audit"];
 	private static SECTS_S_FIELDS = ["uuid", "id", "title", "instructor", "dept"];
 	private static ROOMS_M_FIELDS = ["lat", "lon", "seats"];
 	private static ROOMS_S_FIELDS = ["fullname", "shortname", "number", "name", "address", "type", "furniture", "href"];
+	private static APPLY_TOKEN = ["MAX", "MIN", "AVG", "SUM", "COUNT"]; // count is all, rest is num
 
 	public constructor(query: any) {
 		super();
@@ -28,6 +32,9 @@ export default class QueryValidator extends Query {
 	}
 
 	private validate(): void {
+		if ("TRANSFORMATIONS" in this.query) {
+			this.validateTransformations();
+		}
 		this.validateOptions();
 		if (typeof this.where !== "object" || this.where === null) {
 			throw new InsightError("WHERE value not object or missing");
@@ -35,8 +42,8 @@ export default class QueryValidator extends Query {
 		this.validateWhere(this.where);
 	}
 
-	protected initValidation(): void {
-		if (Object.keys(this.query).length !== 2) {
+	private initValidation(): void {
+		if (Object.keys(this.query).length > this.MAX_KEYS) {
 			throw new InsightError("Incorrect number of keys");
 		}
 
@@ -46,6 +53,91 @@ export default class QueryValidator extends Query {
 
 		if (!Object.keys(this.query).includes("OPTIONS")) {
 			throw new InsightError("OPTIONS key missing");
+		}
+	}
+
+	private validateTransformations(): void {
+		const keys = Object.keys(this.options.TRANSFORMATIONS);
+		if (keys.length > 2) {
+			throw new InsightError("Excess keys in TRANSFORMATIONS");
+		}
+
+		if (!("GROUP" in this.query.TRANSFORMATIONS)) {
+			throw new InsightError("TRANSFORMATIONS missing GROUP");
+		}
+
+		if (!("APPLY" in this.query.TRANSFORMATIONS)) {
+			throw new InsightError("TRANSFORMATIONS missing APPLY");
+		}
+
+		const group = this.query.TRANSFORMATIONS.GROUP;
+		if (!(Array.isArray(group) && group.every((item: any) => typeof item === "string"))) {
+			throw new InsightError("GROUP missing string array");
+		}
+
+		if (group.length <= 0) {
+			throw new InsightError("GROUP empty array");
+		}
+		//get supposed id from options columns
+		this.id = group[0].split("_", 1)[0];
+		this.setKind(group[0]);
+
+		for (const groupKey of group) {
+			this.checkKey(groupKey);
+		}
+		this.GROUP_KEYS = group;
+
+		const applyruleList = this.query.TRANSFORMATIONS.APPLY;
+		if (!(Array.isArray(applyruleList) && applyruleList.every((item) => typeof item === "object"))) {
+			throw new InsightError("Apply rule not a list of objects");
+		}
+		if (applyruleList.length <= 0) {
+			throw new InsightError(" Apply rule list empty array");
+		}
+		for (const applyRule of applyruleList) {
+			this.checkApplyRule(applyRule);
+		}
+
+		/*
+		MAX/MIN/AVG/SUM should only be requested for numeric keys. COUNT can be requested for all keys.
+The applykey in an APPLYRULE should be unique, so no two APPLYRULEs should share an applykey with the same name.
+If GROUP is present, all COLUMNS keys must correspond to one of the GROUP keys or to applykeys defined in the APPLY block.
+		* */
+		//transformation must have both group and apply
+		// GROUP is a list of string keys (use check keys on them) and set groupkeys to that
+		// APPLY is a list of "unique_name within apply keys with NO UNDERSCORE" : {apply_token: key}
+	}
+
+	private checkApplyRule(applyRule: any): void {
+		if (typeof applyRule !== "object" || typeof applyRule === null) {
+			throw new InsightError("Apply rule not an object or null");
+		}
+		this.isSingleKey(applyRule);
+		//should be {"uniquename" : {apply_token: valid key}}
+		const applyKey = Object.keys(applyRule)[0];
+		if (this.APPLY_KEYS.includes(applyKey)) {
+			throw new InsightError("Apply rule key is not unique");
+		}
+		this.checkApplyToken(applyRule[applyKey]);
+
+		this.APPLY_KEYS.push(applyKey);
+	}
+
+	private checkApplyToken(applyToken: any): void {
+		if (typeof applyToken !== "object" || typeof applyToken === null) {
+			throw new InsightError("Apply token not an object or null");
+		}
+		this.isSingleKey(applyToken);
+		const applyTokenKey = Object.keys(applyToken)[0];
+		if (!QueryValidator.APPLY_TOKEN.includes(applyTokenKey)) {
+			throw new InsightError("Apply token not a valid token");
+		}
+		this.checkKey(applyToken[applyTokenKey]);
+		if (applyTokenKey !== "COUNT") {
+			const key = applyToken[applyTokenKey].split("_")[1];
+			if (!this.M_FIELDS.includes(key)) {
+				throw new InsightError("Key of ApplyToken(MAX, MIN, AVG, SUM) must be a number");
+			}
 		}
 	}
 
@@ -65,21 +157,61 @@ export default class QueryValidator extends Query {
 			if (columns.length <= 0) {
 				throw new InsightError("COLUMNS empty array");
 			}
-
-			//get supposed id from options columns
-			this.id = columns[0].split("_", 1)[0];
-			this.setKInd(columns[0]);
-			for (const columnsKey of columns) {
-				this.checkKey(columnsKey);
+			if (this.M_FIELDS.length <= 0) {
+				//get supposed id from options columns
+				this.id = columns[0].split("_", 1)[0];
+				this.setKind(columns[0]);
+			}
+			//TODO: columns can contain apply stuff
+			if (this.GROUP_KEYS.length === 0) {
+				for (const columnsKey of columns) {
+					this.checkKey(columnsKey);
+				}
+			} else {
+				for (const columnsKey of columns) {
+					if (!this.GROUP_KEYS.includes(columnsKey) && !this.APPLY_KEYS.includes(columnsKey)) {
+						throw new InsightError("COLUMNS key must be one of GROUP keys or APPLY keys");
+					}
+				}
 			}
 
 			if ("ORDER" in this.options) {
+				//'ORDER: { dir:'  DIRECTION ', keys: [ ' ANYKEY_LIST '] }' | 'ORDER: ' ANYKEY
+				if (this.options.ORDER === null) {
+					throw new InsightError("Missing ORDER value");
+				}
 				if (typeof this.options.ORDER === "string") {
 					if (!this.options.COLUMNS.includes(this.options.ORDER)) {
 						throw new InsightError("ORDER key must be in COLUMNS");
 					}
+				} else if (typeof this.options.ORDER === "object" && !Array.isArray(this.options.ORDER)) {
+					let keys = Object.keys(this.options.ORDER);
+					if (keys.length > 2) {
+						throw new InsightError("Excess keys in ORDER");
+					}
+					if (!("dir" in this.options.ORDER)) {
+						throw new InsightError("ORDER object must include dir");
+					}
+					if (!("keys" in this.options.ORDER)) {
+						throw new InsightError("ORDER object must include keys");
+					}
+					if (this.options.ORDER.dir !== "UP" && this.options.ORDER.dir !== "DOWN") {
+						throw new InsightError("ORDER dir must be UP or DOWN");
+					}
+					keys = this.options.ORDER.keys;
+					if (!(Array.isArray(keys) && columns.every((item: any) => typeof item === "string"))) {
+						throw new InsightError("ORDER keys missing string array");
+					}
+					if (keys.length <= 0) {
+						throw new InsightError("ORDER keys empty array");
+					}
+					for (const key of this.options.ORDER.keys) {
+						if (!this.options.COLUMNS.includes(key)) {
+							throw new InsightError("ORDER key must be in COLUMNS");
+						}
+					}
 				} else {
-					throw new InsightError("Missing ORDER key");
+					throw new InsightError("ORDER not object or string");
 				}
 			}
 		} else {
@@ -87,7 +219,7 @@ export default class QueryValidator extends Query {
 		}
 	}
 
-	private setKInd(key: string): void {
+	private setKind(key: string): void {
 		const field = key.split("_", 2);
 		if (field.length !== 2) {
 			throw new InsightError("Invalid Key");
