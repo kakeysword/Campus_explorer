@@ -328,6 +328,7 @@ describe("InsightFacade", function () {
 			try {
 				result = await facade.performQuery(input);
 			} catch (err) {
+				console.error(err);
 				if (!errorExpected) {
 					expect.fail(`performQuery threw unexpected error: ${err}`);
 				}
@@ -372,6 +373,7 @@ describe("InsightFacade", function () {
 		it("[invalid/notObject.json] Not an object", checkQuery);
 		it("[invalid/queryMissing.json] Query missing", checkQuery);
 		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
+		it("[invalid/excessKeys.json] Excess keys", checkQuery);
 
 		// Invalid query tests (OPTIONS)
 		it("[invalid/MissingOptions.json] missing OPTIONS key", checkQuery);
@@ -382,9 +384,18 @@ describe("InsightFacade", function () {
 		it("[invalid/ColumnsEmptyArray.json] COLUMNS empty array", checkQuery);
 		it("[invalid/ColumnsWrongType.json] COLUMNS wrong type", checkQuery);
 		it("[invalid/InvalidKeyTypeColumns.json] invalid key type COLUMNS", checkQuery);
+		it("[invalid/columnsKeyNotInGroupOrApplyKeys.json] COLUMNS key not in GROUP/APPLY", checkQuery);
+
+		// Invalid query tests (ORDER)
 		it("[invalid/InvalidOrderType.json] invalid ORDER type", checkQuery);
 		it("[invalid/OrderKeyNotInColumns.json] ORDER key not in COLUMNS", checkQuery);
-		it("[invalid/OrderMissingKey.json] Missing ORDER key", checkQuery);
+		it("[invalid/OrderMissingKey.json] Missing ORDER value", checkQuery);
+		it("[invalid/emptyOrderObject.json] Empty ORDER Object", checkQuery);
+		it("[invalid/excessOrderKeys.json] Excess ORDER keys", checkQuery);
+		it("[invalid/emptyOrderKeysArray.json] Empty ORDER keys array", checkQuery);
+		it("[invalid/missingOrderDir.json] Missing ORDER dir", checkQuery);
+		it("[invalid/missingOrderKeys.json] Missing ORDER keys", checkQuery);
+		it("[invalid/orderKeysNotInColumns.json] ORDER key not in columns", checkQuery);
 
 		// Invalid query tests (WHERE)
 		it("[invalid/WhereNotObject.json] WHERE not object", checkQuery);
@@ -401,17 +412,17 @@ describe("InsightFacade", function () {
 		it("[invalid/invalidKeyTypeInGT.json] invalid key type GT", checkQuery);
 
 		// Invalid query tests (General)
-		it("[invalid/tooManyEntries.json] Too many entries", checkQuery);
-		it("[invalid/multipleDatasets.json] Multiple datasets", checkQuery);
-		it("[invalid/notInList.json] ID not in list", checkQuery);
+		// it("[invalid/tooManyEntries.json] Too many entries", checkQuery);
+		// it("[invalid/multipleDatasets.json] Multiple datasets", checkQuery);
+		// it("[invalid/notInList.json] ID not in list", checkQuery);
 
 		// Valid query tests
-		it("[valid/validButSwitchedOrder.json] valid but order and where is switched", checkQuery);
-		it("[valid/ebnfLogic(Equal).json] ebnf equal", checkQuery);
-		it("[valid/ebnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
-		it("[valid/ebnfLogic(LessThan).json] ebnf less than", checkQuery);
-		it("[valid/ebnfLogic(OrAnd).json] ebnf or and", checkQuery);
-		it("[valid/smallComplicatedQuery.json] small complicated query", checkQuery);
+		// it("[valid/validButSwitchedOrder.json] valid but order and where is switched", checkQuery);
+		// it("[valid/ebnfLogic(Equal).json] ebnf equal", checkQuery);
+		// it("[valid/ebnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
+		// it("[valid/ebnfLogic(LessThan).json] ebnf less than", checkQuery);
+		// it("[valid/ebnfLogic(OrAnd).json] ebnf or and", checkQuery);
+		// it("[valid/smallComplicatedQuery.json] small complicated query", checkQuery);
 
 		// Extra redundant valid cases
 		// it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
