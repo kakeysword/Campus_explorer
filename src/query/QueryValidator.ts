@@ -57,7 +57,7 @@ export default class QueryValidator extends Query {
 	}
 
 	private validateTransformations(): void {
-		const keys = Object.keys(this.options.TRANSFORMATIONS);
+		const keys = Object.keys(this.query.TRANSFORMATIONS);
 		if (keys.length > 2) {
 			throw new InsightError("Excess keys in TRANSFORMATIONS");
 		}
@@ -78,7 +78,7 @@ export default class QueryValidator extends Query {
 		if (group.length <= 0) {
 			throw new InsightError("GROUP empty array");
 		}
-		//get supposed id from options columns
+
 		this.id = group[0].split("_", 1)[0];
 		this.setKind(group[0]);
 
@@ -91,30 +91,21 @@ export default class QueryValidator extends Query {
 		if (!(Array.isArray(applyruleList) && applyruleList.every((item) => typeof item === "object"))) {
 			throw new InsightError("Apply rule not a list of objects");
 		}
-		if (applyruleList.length <= 0) {
-			throw new InsightError(" Apply rule list empty array");
-		}
+
 		for (const applyRule of applyruleList) {
 			this.checkApplyRule(applyRule);
 		}
-
-		/*
-		MAX/MIN/AVG/SUM should only be requested for numeric keys. COUNT can be requested for all keys.
-The applykey in an APPLYRULE should be unique, so no two APPLYRULEs should share an applykey with the same name.
-If GROUP is present, all COLUMNS keys must correspond to one of the GROUP keys or to applykeys defined in the APPLY block.
-		* */
-		//transformation must have both group and apply
-		// GROUP is a list of string keys (use check keys on them) and set groupkeys to that
-		// APPLY is a list of "unique_name within apply keys with NO UNDERSCORE" : {apply_token: key}
 	}
 
 	private checkApplyRule(applyRule: any): void {
-		if (typeof applyRule !== "object" || typeof applyRule === null) {
+		if (typeof applyRule !== "object" || applyRule === null) {
 			throw new InsightError("Apply rule not an object or null");
 		}
 		this.isSingleKey(applyRule);
-		//should be {"uniquename" : {apply_token: valid key}}
 		const applyKey = Object.keys(applyRule)[0];
+		if (applyKey.includes("_")) {
+			throw new InsightError("Apply rule key cannot contain underscore");
+		}
 		if (this.APPLY_KEYS.includes(applyKey)) {
 			throw new InsightError("Apply rule key is not unique");
 		}
@@ -124,13 +115,16 @@ If GROUP is present, all COLUMNS keys must correspond to one of the GROUP keys o
 	}
 
 	private checkApplyToken(applyToken: any): void {
-		if (typeof applyToken !== "object" || typeof applyToken === null) {
+		if (typeof applyToken !== "object" || applyToken === null) {
 			throw new InsightError("Apply token not an object or null");
 		}
 		this.isSingleKey(applyToken);
 		const applyTokenKey = Object.keys(applyToken)[0];
 		if (!QueryValidator.APPLY_TOKEN.includes(applyTokenKey)) {
 			throw new InsightError("Apply token not a valid token");
+		}
+		if (typeof applyToken[applyTokenKey] !== "string" || applyToken[applyTokenKey] === null) {
+			throw new InsightError("Apply token key must be a string");
 		}
 		this.checkKey(applyToken[applyTokenKey]);
 		if (applyTokenKey !== "COUNT") {
@@ -162,7 +156,7 @@ If GROUP is present, all COLUMNS keys must correspond to one of the GROUP keys o
 				this.id = columns[0].split("_", 1)[0];
 				this.setKind(columns[0]);
 			}
-			//TODO: columns can contain apply stuff
+
 			if (this.GROUP_KEYS.length === 0) {
 				for (const columnsKey of columns) {
 					this.checkKey(columnsKey);
@@ -176,7 +170,6 @@ If GROUP is present, all COLUMNS keys must correspond to one of the GROUP keys o
 			}
 
 			if ("ORDER" in this.options) {
-				//'ORDER: { dir:'  DIRECTION ', keys: [ ' ANYKEY_LIST '] }' | 'ORDER: ' ANYKEY
 				if (this.options.ORDER === null) {
 					throw new InsightError("Missing ORDER value");
 				}
@@ -233,8 +226,6 @@ If GROUP is present, all COLUMNS keys must correspond to one of the GROUP keys o
 		}
 	}
 
-	// Private recursive helper to check all WHERE keys and inputs
-	// and throws InsightError at the first invalid aspect
 	private validateWhere(query: any): void {
 		this.isSingleKey(query);
 		const field = Object.keys(query)[0];
@@ -248,7 +239,6 @@ If GROUP is present, all COLUMNS keys must correspond to one of the GROUP keys o
 				throw new InsightError("NOT input not object");
 			}
 			this.isSingleKey(query.NOT);
-			// Calls on rest of the fields
 			this.validateWhere(query.NOT);
 		}
 
@@ -287,7 +277,6 @@ If GROUP is present, all COLUMNS keys must correspond to one of the GROUP keys o
 			throw new InsightError(field + " array must have at least one Object");
 		}
 		for (const key of query[field]) {
-			// Calls on rest of the fields
 			this.validateWhere(key);
 		}
 	}

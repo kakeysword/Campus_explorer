@@ -328,7 +328,6 @@ describe("InsightFacade", function () {
 			try {
 				result = await facade.performQuery(input);
 			} catch (err) {
-				console.error(err);
 				if (!errorExpected) {
 					expect.fail(`performQuery threw unexpected error: ${err}`);
 				}
@@ -375,6 +374,24 @@ describe("InsightFacade", function () {
 		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
 		it("[invalid/excessKeys.json] Excess keys", checkQuery);
 
+		// Invalid query tests (TRANSFORMATIONS)
+		it("[invalid/transformationsMissingAPPLY.json] missing APPLY key", checkQuery);
+		it("[invalid/transformationsMissingGROUP.json] missing GROUP key", checkQuery);
+		it("[invalid/extraKeysInTRANSFORMATIONS.json] Extra keys TRANSFORMATION", checkQuery);
+		it("[invalid/gROUPEmptyArray.json] Empty GROUP array", checkQuery);
+		it("[invalid/gROUPIsNull.json] Null GROUP value", checkQuery);
+		it("[invalid/gROUPNotArray.json] GROUP value not array", checkQuery);
+		it("[invalid/groupArrayNotString.json] GROUP array not string", checkQuery);
+		it("[invalid/applyArrayNotObject.json] APPLY array not object", checkQuery);
+		it("[invalid/applyNotArray.json] APPLY not array", checkQuery);
+		it("[invalid/applyRuleBodyMustBeObject.json] APPLY rule body not object", checkQuery);
+		it("[invalid/duplicateApplyKey.json] duplicate APPLY rule key", checkQuery);
+		it("[invalid/aPPLYRuleNull.json] APPLY run null", checkQuery);
+		it("[invalid/invalidApplyRuleKeyType.json] Invalid APPLY rule key type", checkQuery);
+		it("[invalid/invalidApplyRuleTargetKey.json] Invalid APPLY rule target key", checkQuery);
+		it("[invalid/invalidApplyToken.json] Invalid APPLY token", checkQuery);
+		it("[invalid/aPPLYRuleKeyContainsUnderscore.json] APPLY rule key contains underscore", checkQuery);
+
 		// Invalid query tests (OPTIONS)
 		it("[invalid/MissingOptions.json] missing OPTIONS key", checkQuery);
 		it("[invalid/missingOptionsValue.json] missing OPTIONS value", checkQuery);
@@ -395,7 +412,9 @@ describe("InsightFacade", function () {
 		it("[invalid/emptyOrderKeysArray.json] Empty ORDER keys array", checkQuery);
 		it("[invalid/missingOrderDir.json] Missing ORDER dir", checkQuery);
 		it("[invalid/missingOrderKeys.json] Missing ORDER keys", checkQuery);
-		it("[invalid/orderKeysNotInColumns.json] ORDER key not in columns", checkQuery);
+		it("[invalid/orderKeysNotInColumns.json] ORDER keys not in columns", checkQuery);
+		it("[invalid/invalidORDERDirection.json] invalid ORDER direction", checkQuery);
+		it("[invalid/oRDERKeysNotArray.json] ORDER keys not array", checkQuery);
 
 		// Invalid query tests (WHERE)
 		it("[invalid/WhereNotObject.json] WHERE not object", checkQuery);
@@ -412,17 +431,17 @@ describe("InsightFacade", function () {
 		it("[invalid/invalidKeyTypeInGT.json] invalid key type GT", checkQuery);
 
 		// Invalid query tests (General)
-		// it("[invalid/tooManyEntries.json] Too many entries", checkQuery);
-		// it("[invalid/multipleDatasets.json] Multiple datasets", checkQuery);
-		// it("[invalid/notInList.json] ID not in list", checkQuery);
+		it("[invalid/tooManyEntries.json] Too many entries", checkQuery);
+		it("[invalid/multipleDatasets.json] Multiple datasets", checkQuery);
+		it("[invalid/notInList.json] ID not in list", checkQuery);
 
 		// Valid query tests
-		// it("[valid/validButSwitchedOrder.json] valid but order and where is switched", checkQuery);
-		// it("[valid/ebnfLogic(Equal).json] ebnf equal", checkQuery);
-		// it("[valid/ebnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
-		// it("[valid/ebnfLogic(LessThan).json] ebnf less than", checkQuery);
-		// it("[valid/ebnfLogic(OrAnd).json] ebnf or and", checkQuery);
-		// it("[valid/smallComplicatedQuery.json] small complicated query", checkQuery);
+		it("[valid/validButSwitchedOrder.json] valid but order and where is switched", checkQuery);
+		it("[valid/ebnfLogic(Equal).json] ebnf equal", checkQuery);
+		it("[valid/ebnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
+		it("[valid/ebnfLogic(LessThan).json] ebnf less than", checkQuery);
+		it("[valid/ebnfLogic(OrAnd).json] ebnf or and", checkQuery);
+		it("[valid/smallComplicatedQuery.json] small complicated query", checkQuery);
 
 		// Extra redundant valid cases
 		// it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
