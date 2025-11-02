@@ -19,7 +19,19 @@ import QueryParser from "../query/QueryParser";
  */
 export default class InsightFacade implements IInsightFacade {
 	private listOfDatasetIDs = new Set<string>(); // keep track of ALL datasets that get added
-  	private static path: string = "./data";
+	private static OLD_TO_NEW_LABELS = new Map([
+		["id", "uuid"],
+		["Course", "id"],
+		["Title", "title"],
+		["Professor", "instructor"],
+		["Subject", "dept"],
+		["Year", "year"],
+		["Avg", "avg"],
+		["Pass", "pass"],
+		["Fail", "fail"],
+		["Audit", "audit"],
+	]);
+	private static PATH: string = "./data";
 
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		const zip = new JSZip();
@@ -34,9 +46,8 @@ export default class InsightFacade implements IInsightFacade {
 			throw new InsightError("Unzip was unsuccessful and threw " + err);
 		}
 
-		if (kind == "rooms") {
-			console.log(data);
-		} else if (kind == "sections") {
+		if (kind === "rooms") {
+		} else if (kind === "sections") {
 			const filePromises = await this.loadSectionFiles(data);
 			const fileTexts = await Promise.all(filePromises);
 

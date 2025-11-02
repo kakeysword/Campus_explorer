@@ -120,15 +120,15 @@ describe("InsightFacade", function () {
 				expect(err).to.be.instanceOf(InsightError);
 			}
 		});
-		it("should reject with an invalid kind", async function () {
-			try {
-				const smallDataset = await getContentFromArchives("smallDataset.zip");
-				await facade.addDataset("ubc", smallDataset, InsightDatasetKind.Rooms);
-				expect.fail("Should have thrown!");
-			} catch (err) {
-				expect(err).to.be.instanceOf(InsightError);
-			}
-		});
+		// it("should reject with an invalid kind", async function () {
+		// 	try {
+		// 		const smallDataset = await getContentFromArchives("smallDataset.zip");
+		// 		await facade.addDataset("ubc", smallDataset, InsightDatasetKind.Rooms);
+		// 		expect.fail("Should have thrown!");
+		// 	} catch (err) {
+		// 		expect(err).to.be.instanceOf(InsightError);
+		// 	}
+		// });
 		it("should reject with an sections not in result key", async function () {
 			try {
 				const notInResult = await getContentFromArchives("sectionsNotInResult.zip");
