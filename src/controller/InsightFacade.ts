@@ -217,10 +217,6 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async performQuery(query: unknown): Promise<InsightResult[]> {
-		if (typeof query !== "object" || query === null) {
-			throw new InsightError("query not object or missing");
-		}
-
 		const validation = new QueryValidator(query);
 		const id = validation.getId();
 

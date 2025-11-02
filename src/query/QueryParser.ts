@@ -15,9 +15,9 @@ export default class QueryParser extends Query {
 		this.dataset = dataset;
 		this.order = query.OPTIONS.ORDER;
 		this.results = this.doQuery();
-		this.results = this.sortResult(this.results);
+		this.sortResult();
 	}
-
+	//TODO: valid edge cases on incomplete dataset is sometimes not passing (some incomplete sections?)
 	public getResults(): InsightResult[] {
 		return this.results;
 	}
@@ -115,25 +115,12 @@ export default class QueryParser extends Query {
 		throw new Error("SHOULD NOT OCCUR: FELL THROUGH FIT WILDCARD CODE");
 	}
 
-	// Helper that returns InsightResult[] in the order specified by order using QuickSort
-	private sortResult(results: InsightResult[]): InsightResult[] {
-		// quicksort algorithm
-		if (results.length <= 1) {
-			return results;
+	private sortResult(): void {
+		const key = this.order.split("_")[1];
+		if (QueryParser.ROOMS_M_FIELDS.includes(key) || QueryParser.SECTS_M_FIELDS.includes(key)) {
+			this.results.sort((a, b) => Number(a[this.order]) - Number(b[this.order]));
+		} else {
+			this.results.sort((a, b) => String(a[this.order]).localeCompare(String(b[this.order])));
 		}
-
-		const pivot = results[results.length - 1];
-		const left: InsightResult[] = [];
-		const right: InsightResult[] = [];
-
-		for (let i = 0; i < results.length - 1; i++) {
-			if (results[i][this.order] < pivot[this.order]) {
-				left.push(results[i]);
-			} else {
-				right.push(results[i]);
-			}
-		}
-
-		return [...this.sortResult(left), pivot, ...this.sortResult(right)];
 	}
 }

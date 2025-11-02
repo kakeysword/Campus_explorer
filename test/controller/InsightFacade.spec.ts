@@ -341,7 +341,6 @@ describe("InsightFacade", function () {
 			if (errorExpected) {
 				expect.fail(`performQuery resolved when it should have rejected with ${expected}`);
 			}
-
 			expect(result).to.deep.equal(expected);
 			return;
 		}
@@ -436,20 +435,11 @@ describe("InsightFacade", function () {
 		it("[invalid/notInList.json] ID not in list", checkQuery);
 
 		// Valid query tests
-		it("[valid/validButSwitchedOrder.json] valid but order and where is switched", checkQuery);
-		it("[valid/ebnfLogic(Equal).json] ebnf equal", checkQuery);
-		it("[valid/ebnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
-		it("[valid/ebnfLogic(LessThan).json] ebnf less than", checkQuery);
-		it("[valid/ebnfLogic(OrAnd).json] ebnf or and", checkQuery);
-		it("[valid/smallComplicatedQuery.json] small complicated query", checkQuery);
-
-		// Extra redundant valid cases
-		// it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
-		// it("[valid/validWildcard.json] Valid wildcard", checkQuery);
-		// it("[valid/validAnd.json] valid simple AND", checkQuery);
-		// it("[valid/complicatedQuery.json] complicated query", checkQuery);
-		// it("[valid/ebnfLogic(And).json] ebnf and", checkQuery);
-		// it("[valid/andWithAllKeys.json] ebnf and with all keys to check", checkQuery);
-		// it("[valid/smallComplexQuery.json] complex query small number of results", checkQuery);
+		it("[valid/UPDATEDValidOrderButSwitched.json] valid but order and where is switched", checkQuery);
+		it("[valid/updatedEbnfLogic(Equal).json] ebnf equal", checkQuery);
+		it("[valid/updatedEbnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
+		it("[valid/updatedEbnfLogic(LessThan).json] ebnf less than", checkQuery);
+		it("[valid/updatedEbnfLogic(OrAnd).json] ebnf or and", checkQuery);
+		it("[valid/updatedSmallComplicatedValidQuery.json] small complicated query", checkQuery);
 	});
 });
