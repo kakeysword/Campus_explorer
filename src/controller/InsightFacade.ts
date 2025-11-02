@@ -19,47 +19,42 @@ import QueryParser from "../query/QueryParser";
  */
 export default class InsightFacade implements IInsightFacade {
 	private listOfDatasetIDs = new Set<string>(); // keep track of ALL datasets that get added
-
-	private static path: string = "./data";
+  	private static path: string = "./data";
 
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
-		const dataset: Array<JSON> = [];
 		const zip = new JSZip();
-
+		let dataset: JSON[] = [];
 		await this.loadDisk();
+		this.validateId(id);
 
-		// check for id containing underscore, all spaces, duplicates, and empty strings
-		if (id.includes("_") || id.trim().length === 0 || this.listOfDatasetIDs.has(id) || id === "") {
-			throw new InsightError(`InsightFacade:: id=${id} is invalid!`);
-		}
-		if (kind !== InsightDatasetKind.Sections) {
-			throw new InsightError("kind is not one of type InsightDatasetKind!");
-		}
-
-		let data;
+		let data: JSZip;
 		try {
 			data = await zip.loadAsync(content, { base64: true });
 		} catch (err) {
 			throw new InsightError("Unzip was unsuccessful and threw " + err);
 		}
 
-		// Iterate over files in courses directory
-		const files: any[] = [];
+		if (kind == "rooms") {
+			console.log(data);
+		} else if (kind == "sections") {
+			const filePromises = await this.loadSectionFiles(data);
+			const fileTexts = await Promise.all(filePromises);
 
-		for (const fileName in data.files) {
-			const file = data.files[fileName];
-
-			if (file.dir) continue;
-
-			const rootFolder = file.name.split("/", 1)[0];
-			if (rootFolder !== "courses") {
-				throw new InsightError("Root folder is not courses!");
-			}
-			files.push(file);
+			dataset = this.validateSectionFiles(id, fileTexts);
 		}
 
-		const filePromises = files.map(async (f) => f.async("text"));
-		const fileTexts = await Promise.all(filePromises);
+		this.listOfDatasetIDs.add(id); // only add on success
+		const datasetObject = new Dataset(id, dataset, kind);
+
+		await this.writeToDisk(id, datasetObject);
+		return [...this.listOfDatasetIDs];
+	}
+
+	// private helper that returns validated section files
+	// @param id:string id of dataset currently being added
+	// @param fileTexts:any text files to be parsed as json
+	private validateSectionFiles(id: string, fileTexts: any): Array<JSON> {
+		const dataset: Array<JSON> = [];
 
 		for (const text of fileTexts) {
 			let json;
@@ -76,47 +71,61 @@ export default class InsightFacade implements IInsightFacade {
 		if (dataset.length === 0) {
 			throw new InsightError("No valid sections!");
 		}
+		return dataset;
+	}
 
-		this.listOfDatasetIDs.add(id); // only add on success
-		const datasetObject = new Dataset(id, dataset, kind);
+	// private helper to load each individual file from the courses directory
+	// @param data:JSZip JSZip file being read
+	private async loadSectionFiles(data: JSZip): Promise<Promise<any>[]> {
+		const files: any[] = [];
 
-		// write information about dataset to JSON
-		async function writeToDisk(): Promise<void> {
-			try {
-				await fs.writeJson(InsightFacade.path + "/" + id + ".json", datasetObject.dsGetter());
-			} catch {
-				throw new InsightError("Issue with writing to disk");
+		for (const fileName in data.files) {
+			const file = data.files[fileName];
+
+			if (file.dir) continue;
+
+			const rootFolder = file.name.split("/", 1)[0];
+			if (rootFolder !== "courses") {
+				throw new InsightError("Root folder is not courses!");
 			}
+			files.push(file);
 		}
+		return files.map(async (f) => f.async("text"));
+	}
 
-		await writeToDisk();
-		return [...this.listOfDatasetIDs];
+	// helper that writes dataset information to disk in JSON format
+	// @param id:string name of the dataset being added
+	// @param dsObject:Dataset a Dataset object being written to disk
+	private async writeToDisk(id: string, dsObject: Dataset): Promise<void> {
+		try {
+			await fs.writeJson(InsightFacade.PATH + "/" + id + ".json", dsObject.dsGetter());
+		} catch {
+			throw new InsightError("Issue with writing to disk");
+		}
+	}
+
+	// helper to validate id name, throws InsightError if id is invalid
+	// @param id:string id of the dataset being added
+	private validateId(id: string): void {
+		if (id.includes("_") || id.trim().length === 0 || this.listOfDatasetIDs.has(id) || id === "") {
+			throw new InsightError(`InsightFacade:: id=${id} is invalid!`);
+		}
 	}
 
 	// helper to check whether a course section contains the necessary keys
 	// and filters out superfluous keys, while changing the key names
-	// @param course: course to validate
-	// @param id: name of the dataset course belongs to
+	// @param course:any course to validate
+	// @param id:string name of the dataset course belongs to
 	private isValidSection(id: string, course: any, dataset: Array<JSON>): boolean {
-		const labels = new Map([
-			["id", "uuid"],
-			["Course", "id"],
-			["Title", "title"],
-			["Professor", "instructor"],
-			["Subject", "dept"],
-			["Year", "year"],
-			["Avg", "avg"],
-			["Pass", "pass"],
-			["Fail", "fail"],
-			["Audit", "audit"],
-		]);
 		const stringLabels = ["id", "Course", "Title", "Professor", "Subject"];
-		// const numberLabels = [...labels.keys()].splice(5);
+
 		const tempSections: any = [];
 		if (!Object.keys(course).includes("result")) return false;
 		const resultValue: any = course.result;
 
-		const isValid = resultValue.every((section: any) => [...labels.keys()].every((k) => k in section));
+		const isValid = resultValue.every((section: any) =>
+			[...InsightFacade.OLD_TO_NEW_LABELS.keys()].every((k) => k in section)
+		);
 		// necessary keys are missing
 		if (!isValid) return false;
 
@@ -127,12 +136,7 @@ export default class InsightFacade implements IInsightFacade {
 			if (section.Section === "overall") {
 				section.Year = 1900;
 			}
-			for (const [oldKey, newKeySuffix] of labels) {
-				// do not add section if any m_field value is null
-				// if (section[oldKey] === null) {
-				// 	return false;
-				// }
-				// cast value of m_field to correct type (either string or number)
+			for (const [oldKey, newKeySuffix] of InsightFacade.OLD_TO_NEW_LABELS) {
 				if (stringLabels.includes(oldKey)) {
 					if (newKeySuffix !== "uuid") {
 						tempSection[newKeySuffix] = section[oldKey].toString();
@@ -141,10 +145,8 @@ export default class InsightFacade implements IInsightFacade {
 				} else {
 					newSection[newKeySuffix] = Number(section[oldKey]);
 				}
-				// casts value of section to newSection with updated m_field key
-				// newSection[newKeySuffix] = section[oldKey];
 			}
-			// check if there is already a duplicate course section with different id
+
 			if (tempSections.length !== 0) {
 				if (tempSections.includes(tempSection)) return false;
 			}
@@ -164,12 +166,12 @@ export default class InsightFacade implements IInsightFacade {
 	// returns an Array<Dataset> wrapped in a Promise
 	private async readDataset(id: string): Promise<Dataset> {
 		try {
-			const files = await fs.readdir(InsightFacade.path);
+			const files = await fs.readdir(InsightFacade.PATH);
 			for (const file of files) {
 				const fileName = file.split(".")[0];
 				if (fileName === id) {
 					try {
-						const data = await fs.readFile(InsightFacade.path + "/" + file, "utf-8");
+						const data = await fs.readFile(InsightFacade.PATH + "/" + file, "utf-8");
 						const json = JSON.parse(data);
 						return new Dataset(json.id, json.content, json.kind);
 					} catch (err) {
@@ -186,15 +188,15 @@ export default class InsightFacade implements IInsightFacade {
 	// Private helper to load datasets from disk
 	private async loadDisk(): Promise<void> {
 		// get ids of all current datasets in the data directory
-		if (await fs.pathExists(InsightFacade.path)) {
+		if (await fs.pathExists(InsightFacade.PATH)) {
 			try {
-				const files = await fs.readdir(InsightFacade.path);
+				const files = await fs.readdir(InsightFacade.PATH);
 				for (const file of files) this.listOfDatasetIDs.add(file.split(".")[0]);
 			} catch (e) {
 				throw new InsightError(`Error with retrieving dataset files: ${e}`);
 			}
 		} else {
-			await fs.mkdir(InsightFacade.path);
+			await fs.mkdir(InsightFacade.PATH);
 		}
 	}
 
@@ -207,7 +209,7 @@ export default class InsightFacade implements IInsightFacade {
 		if (!this.listOfDatasetIDs.has(id)) throw new NotFoundError(`Dataset ${id} not found!`);
 
 		try {
-			const filePath = InsightFacade.path + `/${id}.json`;
+			const filePath = InsightFacade.PATH + `/${id}.json`;
 			await fs.remove(filePath);
 			this.listOfDatasetIDs.delete(id);
 			return id;
