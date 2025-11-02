@@ -372,6 +372,25 @@ describe("InsightFacade", function () {
 		it("[invalid/notObject.json] Not an object", checkQuery);
 		it("[invalid/queryMissing.json] Query missing", checkQuery);
 		it("[invalid/invalid.json] Query missing WHERE", checkQuery);
+		it("[invalid/excessKeys.json] Excess keys", checkQuery);
+
+		// Invalid query tests (TRANSFORMATIONS)
+		it("[invalid/transformationsMissingAPPLY.json] missing APPLY key", checkQuery);
+		it("[invalid/transformationsMissingGROUP.json] missing GROUP key", checkQuery);
+		it("[invalid/extraKeysInTRANSFORMATIONS.json] Extra keys TRANSFORMATION", checkQuery);
+		it("[invalid/gROUPEmptyArray.json] Empty GROUP array", checkQuery);
+		it("[invalid/gROUPIsNull.json] Null GROUP value", checkQuery);
+		it("[invalid/gROUPNotArray.json] GROUP value not array", checkQuery);
+		it("[invalid/groupArrayNotString.json] GROUP array not string", checkQuery);
+		it("[invalid/applyArrayNotObject.json] APPLY array not object", checkQuery);
+		it("[invalid/applyNotArray.json] APPLY not array", checkQuery);
+		it("[invalid/applyRuleBodyMustBeObject.json] APPLY rule body not object", checkQuery);
+		it("[invalid/duplicateApplyKey.json] duplicate APPLY rule key", checkQuery);
+		it("[invalid/aPPLYRuleNull.json] APPLY run null", checkQuery);
+		it("[invalid/invalidApplyRuleKeyType.json] Invalid APPLY rule key type", checkQuery);
+		it("[invalid/invalidApplyRuleTargetKey.json] Invalid APPLY rule target key", checkQuery);
+		it("[invalid/invalidApplyToken.json] Invalid APPLY token", checkQuery);
+		it("[invalid/aPPLYRuleKeyContainsUnderscore.json] APPLY rule key contains underscore", checkQuery);
 
 		// Invalid query tests (OPTIONS)
 		it("[invalid/MissingOptions.json] missing OPTIONS key", checkQuery);
@@ -382,9 +401,20 @@ describe("InsightFacade", function () {
 		it("[invalid/ColumnsEmptyArray.json] COLUMNS empty array", checkQuery);
 		it("[invalid/ColumnsWrongType.json] COLUMNS wrong type", checkQuery);
 		it("[invalid/InvalidKeyTypeColumns.json] invalid key type COLUMNS", checkQuery);
+		it("[invalid/columnsKeyNotInGroupOrApplyKeys.json] COLUMNS key not in GROUP/APPLY", checkQuery);
+
+		// Invalid query tests (ORDER)
 		it("[invalid/InvalidOrderType.json] invalid ORDER type", checkQuery);
 		it("[invalid/OrderKeyNotInColumns.json] ORDER key not in COLUMNS", checkQuery);
-		it("[invalid/OrderMissingKey.json] Missing ORDER key", checkQuery);
+		it("[invalid/OrderMissingKey.json] Missing ORDER value", checkQuery);
+		it("[invalid/emptyOrderObject.json] Empty ORDER Object", checkQuery);
+		it("[invalid/excessOrderKeys.json] Excess ORDER keys", checkQuery);
+		it("[invalid/emptyOrderKeysArray.json] Empty ORDER keys array", checkQuery);
+		it("[invalid/missingOrderDir.json] Missing ORDER dir", checkQuery);
+		it("[invalid/missingOrderKeys.json] Missing ORDER keys", checkQuery);
+		it("[invalid/orderKeysNotInColumns.json] ORDER keys not in columns", checkQuery);
+		it("[invalid/invalidORDERDirection.json] invalid ORDER direction", checkQuery);
+		it("[invalid/oRDERKeysNotArray.json] ORDER keys not array", checkQuery);
 
 		// Invalid query tests (WHERE)
 		it("[invalid/WhereNotObject.json] WHERE not object", checkQuery);
