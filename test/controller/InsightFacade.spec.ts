@@ -456,5 +456,6 @@ describe("InsightFacade", function () {
 			"[valid/simpleTransformations(NotAllGroup).json] simple transformations but columns only contain some of group",
 			checkQuery
 		);
+		it("[valid/simpleTransformations(MultipleApplyRules).json] simple transformations multiple rules", checkQuery);
 	});
 });
