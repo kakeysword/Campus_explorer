@@ -149,6 +149,19 @@ export default class QueryParser extends Query {
 			}
 			results.push(entry);
 		}
+		return this.keepColumnsKeys(results);
+	}
+
+	private keepColumnsKeys(list: InsightResult[]): InsightResult[] {
+		const results: InsightResult[] = [];
+		const groupBy = this.columns;
+		for (const item of list) {
+			const entry: InsightResult = {};
+			for (const key of groupBy) {
+				entry[key] = item[key];
+			}
+			results.push(entry);
+		}
 		return results;
 	}
 

@@ -452,5 +452,9 @@ describe("InsightFacade", function () {
 		it("[valid/simpleTransformations(Sum).json] simple transformations sum", checkQuery);
 		it("[valid/simpleTransformations(CountNumber).json] simple transformations count number", checkQuery);
 		it("[valid/simpleTransformations(CountString).json] simple transformations count string", checkQuery);
+		it(
+			"[valid/simpleTransformations(NotAllGroup).json] simple transformations but columns only contain some of group",
+			checkQuery
+		);
 	});
 });
