@@ -1,11 +1,13 @@
 import { InsightResult, ResultTooLargeError } from "../controller/IInsightFacade";
 import Query from "./Query";
+import Decimal from "decimal.js";
 
 export default class QueryParser extends Query {
 	private readonly dataset: any;
 	private readonly where: any;
 	private readonly columns: any;
 	private readonly order: any;
+	private readonly transformations: any;
 	private readonly results: InsightResult[];
 
 	public constructor(query: any, dataset: any) {
@@ -17,6 +19,11 @@ export default class QueryParser extends Query {
 			this.order = query.OPTIONS.ORDER;
 		} else {
 			this.order = null;
+		}
+		if ("TRANSFORMATIONS" in query) {
+			this.transformations = query.TRANSFORMATIONS;
+		} else {
+			this.transformations = null;
 		}
 		this.results = this.doQuery();
 		if (this.order !== null) {
@@ -34,11 +41,18 @@ export default class QueryParser extends Query {
 
 		for (const entry of this.dataset) {
 			if (this.fitFilter(this.where, entry)) {
-				results.push(this.getKeysInColumns(entry));
+				if (this.transformations !== null) {
+					results.push(entry);
+				} else {
+					results.push(this.getKeysInColumns(entry));
+				}
 			}
 			if (results.length > QueryParser.MAX_QUERY_RESULT_SIZE) {
 				throw new ResultTooLargeError("Result is larger than 5000 entries");
 			}
+		}
+		if (this.transformations !== null) {
+			return this.transform(results);
 		}
 		return results;
 	}
@@ -119,6 +133,121 @@ export default class QueryParser extends Query {
 		}
 
 		throw new Error("SHOULD NOT OCCUR: FELL THROUGH FIT WILDCARD CODE");
+	}
+
+	private transform(list: InsightResult[]): InsightResult[] {
+		const groups = this.group(list);
+		const results: InsightResult[] = [];
+		for (const group of groups) {
+			const entry: InsightResult = this.keepGroupKeys(group);
+			const applyRules = this.transformations.APPLY;
+			for (const applyRule in applyRules) {
+				const name: any = Object.keys(applyRules)[0];
+				const applyToken: any = Object.keys(applyRule[name])[0];
+				const key = applyRule[name][applyToken];
+				entry[name] = this.calc(applyToken, key, group);
+			}
+			results.push(entry);
+		}
+		return results;
+	}
+	private group(list: InsightResult[]): InsightResult[][] {
+		let groups: InsightResult[][] = [];
+		for (const entry of list) {
+			if (this.alreadyInList(groups, entry)) {
+				groups = this.addToList(groups, entry);
+			} else {
+				groups.push([entry]);
+			}
+		}
+		return groups;
+	}
+	private keepGroupKeys(list: InsightResult[]): InsightResult {
+		const entry: InsightResult = {};
+		const groupBy = this.transformations.GROUP;
+		for (const key of groupBy) {
+			entry[key] = list[0][key];
+		}
+		return entry;
+	}
+
+	private addToList(groups: InsightResult[][], entry: InsightResult): InsightResult[][] {
+		for (const group of groups) {
+			if (this.checkQueryMatch(entry, group[0])) {
+				group.push(entry);
+			}
+		}
+		return groups;
+	}
+
+	private alreadyInList(groups: InsightResult[][], entry: InsightResult): boolean {
+		let results = false;
+		for (const group of groups) {
+			if (this.checkQueryMatch(entry, group[0])) {
+				results = true;
+			}
+		}
+		return results;
+	}
+	private checkQueryMatch(entryA: InsightResult, entryB: InsightResult): boolean {
+		const groupBy = this.transformations.GROUP;
+		let result = true;
+		for (const key of groupBy) {
+			if (entryA[key] !== entryB[key]) {
+				result = false;
+			}
+		}
+		return result;
+	}
+
+	private calc(applyToken: string, key: string, list: InsightResult[]): number {
+		if (applyToken === "MAX") {
+			return this.max(key, list);
+		} else if (applyToken === "MIN") {
+			return this.min(key, list);
+		} else if (applyToken === "SUM") {
+			return this.sum(key, list);
+		} else if (applyToken === "AVG") {
+			return this.avg(key, list);
+		} else {
+			return this.count(key, list);
+		}
+	}
+
+	private max(key: string, list: InsightResult[]): number {
+		return list.reduce((max, item) => {
+			return Math.max(max, Number(item[key]));
+		}, 0);
+	}
+
+	private min(key: string, list: InsightResult[]): number {
+		return list.reduce((min, item) => {
+			return Math.min(min, Number(item[key]));
+		}, 0);
+	}
+
+	private sum(key: string, list: InsightResult[]): number {
+		return list.reduce((sum, item) => {
+			return sum + Number(item[key]);
+		}, 0);
+	}
+
+	private avg(key: string, list: InsightResult[]): number {
+		const sum: Decimal = new Decimal(this.sum(key, list));
+		const entryNum: Decimal = new Decimal(list.length);
+		return Number(Decimal.div(sum, entryNum));
+	}
+
+	private count(key: string, list: InsightResult[]): number {
+		const uniqueValues: any[] = [];
+		let count = 0;
+		for (const entry of list) {
+			if (!uniqueValues.includes(entry[key])) {
+				count++;
+				uniqueValues.push(entry[key]);
+			}
+		}
+		return count;
 	}
 
 	private sortResult(): void {
