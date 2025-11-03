@@ -1,0 +1,238 @@
+{
+	"title": "Simple valid transformations (empty apply)",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_dept": "cpsc"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_title",
+				"sections_id"
+			]
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": [
+				"sections_title",
+				"sections_id"
+			],
+			"APPLY": []
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_title": "comptn, progrmng",
+			"sections_id": "110"
+		},
+		{
+			"sections_title": "model comptn",
+			"sections_id": "121"
+		},
+		{
+			"sections_title": "sftwr constructn",
+			"sections_id": "210"
+		},
+		{
+			"sections_title": "intro comp sys",
+			"sections_id": "213"
+		},
+		{
+			"sections_title": "basic alg&data",
+			"sections_id": "221"
+		},
+		{
+			"sections_title": "dta&alg elec eng",
+			"sections_id": "259"
+		},
+		{
+			"sections_title": "basics comp syst",
+			"sections_id": "261"
+		},
+		{
+			"sections_title": "comptng life sci",
+			"sections_id": "301"
+		},
+		{
+			"sections_title": "num comp alg prb",
+			"sections_id": "302"
+		},
+		{
+			"sections_title": "num approx/discr",
+			"sections_id": "303"
+		},
+		{
+			"sections_title": "intr rel databse",
+			"sections_id": "304"
+		},
+		{
+			"sections_title": "intr sftwr eng",
+			"sections_id": "310"
+		},
+		{
+			"sections_title": "programmng langs",
+			"sections_id": "311"
+		},
+		{
+			"sections_title": "func & logic prg",
+			"sections_id": "312"
+		},
+		{
+			"sections_title": "comp hard&os",
+			"sections_id": "313"
+		},
+		{
+			"sections_title": "comp graphics",
+			"sections_id": "314"
+		},
+		{
+			"sections_title": "internet comp",
+			"sections_id": "317"
+		},
+		{
+			"sections_title": "softwr eng proj",
+			"sections_id": "319"
+		},
+		{
+			"sections_title": "intr alg dsgn&an",
+			"sections_id": "320"
+		},
+		{
+			"sections_title": "artificial intel",
+			"sections_id": "322"
+		},
+		{
+			"sections_title": "machine lrn mine",
+			"sections_id": "340"
+		},
+		{
+			"sections_title": "hum-com interact",
+			"sections_id": "344"
+		},
+		{
+			"sections_title": "adv rel databse",
+			"sections_id": "404"
+		},
+		{
+			"sections_title": "adv software eng",
+			"sections_id": "410"
+		},
+		{
+			"sections_title": "compiler constrc",
+			"sections_id": "411"
+		},
+		{
+			"sections_title": "adv opertng sysm",
+			"sections_id": "415"
+		},
+		{
+			"sections_title": "distrbt'd systms",
+			"sections_id": "416"
+		},
+		{
+			"sections_title": "parallel comput",
+			"sections_id": "418"
+		},
+		{
+			"sections_title": "adv alg dsgn&anl",
+			"sections_id": "420"
+		},
+		{
+			"sections_title": "theory comptg",
+			"sections_id": "421"
+		},
+		{
+			"sections_title": "intel systems",
+			"sections_id": "422"
+		},
+		{
+			"sections_title": "computer vision",
+			"sections_id": "425"
+		},
+		{
+			"sections_title": "comptr & society",
+			"sections_id": "430"
+		},
+		{
+			"sections_title": "hmn-cp interactn",
+			"sections_id": "444"
+		},
+		{
+			"sections_title": "alg in bioin",
+			"sections_id": "445"
+		},
+		{
+			"sections_title": "honours thesis",
+			"sections_id": "449"
+		},
+		{
+			"sections_title": "student seminar",
+			"sections_id": "490"
+		},
+		{
+			"sections_title": "fund alg dsgn&an",
+			"sections_id": "500"
+		},
+		{
+			"sections_title": "thry of automata",
+			"sections_id": "501"
+		},
+		{
+			"sections_title": "artif intell 1",
+			"sections_id": "502"
+		},
+		{
+			"sections_title": "computl ling 1",
+			"sections_id": "503"
+		},
+		{
+			"sections_title": "software eng",
+			"sections_id": "507"
+		},
+		{
+			"sections_title": "prog lang princ",
+			"sections_id": "509"
+		},
+		{
+			"sections_title": "intgrt sys desgn",
+			"sections_id": "513"
+		},
+		{
+			"sections_title": "comput robotics",
+			"sections_id": "515"
+		},
+		{
+			"sections_title": "para algs & arch",
+			"sections_id": "521"
+		},
+		{
+			"sections_title": "artif intell 2",
+			"sections_id": "522"
+		},
+		{
+			"sections_title": "comp comm protcl",
+			"sections_id": "527"
+		},
+		{
+			"sections_title": "machine learn i",
+			"sections_id": "540"
+		},
+		{
+			"sections_title": "phy user intfc",
+			"sections_id": "543"
+		},
+		{
+			"sections_title": "hmn-cmpt intract",
+			"sections_id": "544"
+		},
+		{
+			"sections_title": "info visualizatn",
+			"sections_id": "547"
+		},
+		{
+			"sections_title": "m.sc major essay",
+			"sections_id": "589"
+		}
+	]
+}

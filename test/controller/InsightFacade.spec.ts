@@ -443,5 +443,14 @@ describe("InsightFacade", function () {
 		it("[valid/updatedSmallComplicatedValidQuery.json] small complicated query", checkQuery);
 		it("[valid/validDownOrderWithTieBreak.json] down order with tie break", checkQuery);
 		it("[valid/noOrder.json] no order", checkQuery);
+
+		// Valid transformations
+		it("[valid/simpleValidTransformations.json] simple transformations avg", checkQuery);
+		it("[valid/simpleValidTransformations(EmptyApply).json] simple transformations with empty apply", checkQuery);
+		it("[valid/simpleTransformations(Max).json] simple transformations max", checkQuery);
+		it("[valid/simpleTransformations(Min).json] simple min", checkQuery);
+		it("[valid/simpleTransformations(Sum).json] simple transformations sum", checkQuery);
+		it("[valid/simpleTransformations(CountNumber).json] simple transformations count number", checkQuery);
+		it("[valid/simpleTransformations(CountString).json] simple transformations count string", checkQuery);
 	});
 });

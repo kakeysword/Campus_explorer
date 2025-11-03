@@ -141,8 +141,8 @@ export default class QueryParser extends Query {
 		for (const group of groups) {
 			const entry: InsightResult = this.keepGroupKeys(group);
 			const applyRules = this.transformations.APPLY;
-			for (const applyRule in applyRules) {
-				const name: any = Object.keys(applyRules)[0];
+			for (const applyRule of applyRules) {
+				const name: any = Object.keys(applyRule)[0];
 				const applyToken: any = Object.keys(applyRule[name])[0];
 				const key = applyRule[name][applyToken];
 				entry[name] = this.calc(applyToken, key, group);
@@ -151,6 +151,7 @@ export default class QueryParser extends Query {
 		}
 		return results;
 	}
+
 	private group(list: InsightResult[]): InsightResult[][] {
 		let groups: InsightResult[][] = [];
 		for (const entry of list) {
@@ -166,7 +167,7 @@ export default class QueryParser extends Query {
 		const entry: InsightResult = {};
 		const groupBy = this.transformations.GROUP;
 		for (const key of groupBy) {
-			entry[key] = list[0][key];
+			entry[key] = list[0][key.split("_")[1]];
 		}
 		return entry;
 	}
@@ -193,7 +194,7 @@ export default class QueryParser extends Query {
 		const groupBy = this.transformations.GROUP;
 		let result = true;
 		for (const key of groupBy) {
-			if (entryA[key] !== entryB[key]) {
+			if (entryA[key.split("_")[1]] !== entryB[key.split("_")[1]]) {
 				result = false;
 			}
 		}
@@ -201,41 +202,51 @@ export default class QueryParser extends Query {
 	}
 
 	private calc(applyToken: string, key: string, list: InsightResult[]): number {
+		const keyOnly = key.split("_")[1];
 		if (applyToken === "MAX") {
-			return this.max(key, list);
+			return this.max(keyOnly, list);
 		} else if (applyToken === "MIN") {
-			return this.min(key, list);
+			return this.min(keyOnly, list);
 		} else if (applyToken === "SUM") {
-			return this.sum(key, list);
+			return this.sum(keyOnly, list);
 		} else if (applyToken === "AVG") {
-			return this.avg(key, list);
+			return this.avg(keyOnly, list);
 		} else {
-			return this.count(key, list);
+			return this.count(keyOnly, list);
 		}
 	}
 
 	private max(key: string, list: InsightResult[]): number {
 		return list.reduce((max, item) => {
 			return Math.max(max, Number(item[key]));
-		}, 0);
+		}, Number.NEGATIVE_INFINITY);
 	}
 
 	private min(key: string, list: InsightResult[]): number {
 		return list.reduce((min, item) => {
 			return Math.min(min, Number(item[key]));
-		}, 0);
+		}, Number.POSITIVE_INFINITY);
 	}
 
 	private sum(key: string, list: InsightResult[]): number {
-		return list.reduce((sum, item) => {
-			return sum + Number(item[key]);
-		}, 0);
+		return Number(
+			list
+				.reduce((sum: number, item: InsightResult) => {
+					return sum + Number(item[key]);
+				}, 0)
+				.toFixed(2)
+		);
 	}
 
 	private avg(key: string, list: InsightResult[]): number {
-		const sum: Decimal = new Decimal(this.sum(key, list));
-		const entryNum: Decimal = new Decimal(list.length);
-		return Number(Decimal.div(sum, entryNum));
+		let total = new Decimal(0);
+
+		for (const entry of list) {
+			total = total.add(new Decimal(entry[key]));
+		}
+
+		const avg = total.toNumber() / list.length;
+		return Number(avg.toFixed(2));
 	}
 
 	private count(key: string, list: InsightResult[]): number {
@@ -272,7 +283,13 @@ export default class QueryParser extends Query {
 
 	private compare(a: any, b: any): number {
 		if (typeof a === "string") {
-			return a.localeCompare(b);
+			if (a.toLowerCase() < b.toLowerCase()) {
+				return -1;
+			} else if (a.toLowerCase() > b.toLowerCase()) {
+				return 1;
+			} else {
+				return 0;
+			}
 		} else {
 			return a - b;
 		}
