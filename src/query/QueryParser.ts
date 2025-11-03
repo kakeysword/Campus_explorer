@@ -13,9 +13,15 @@ export default class QueryParser extends Query {
 		this.where = query.WHERE;
 		this.columns = query.OPTIONS.COLUMNS;
 		this.dataset = dataset;
-		this.order = query.OPTIONS.ORDER;
+		if ("ORDER" in query.OPTIONS) {
+			this.order = query.OPTIONS.ORDER;
+		} else {
+			this.order = null;
+		}
 		this.results = this.doQuery();
-		this.sortResult();
+		if (this.order !== null) {
+			this.sortResult();
+		}
 	}
 	//TODO: valid edge cases on incomplete dataset is sometimes not passing (some incomplete sections?)
 	public getResults(): InsightResult[] {
@@ -116,11 +122,30 @@ export default class QueryParser extends Query {
 	}
 
 	private sortResult(): void {
-		const key = this.order.split("_")[1];
-		if (QueryParser.ROOMS_M_FIELDS.includes(key) || QueryParser.SECTS_M_FIELDS.includes(key)) {
-			this.results.sort((a, b) => Number(a[this.order]) - Number(b[this.order]));
+		if (typeof this.order === "string") {
+			this.results.sort((a, b) => this.compare(a[this.order], b[this.order]));
 		} else {
-			this.results.sort((a, b) => String(a[this.order]).localeCompare(String(b[this.order])));
+			const direction = this.order.dir === "UP" ? 1 : -1;
+			this.results.sort((a, b): number => {
+				let result: number = 0;
+				for (let i = 0; i < this.order.keys.length; i++) {
+					const key = this.order.keys[i];
+					const c = this.compare(a[key], b[key]);
+					if (c !== 0) return direction * c;
+					if (i === this.order.keys.length - 1) {
+						result = direction * c;
+					}
+				}
+				return result;
+			});
+		}
+	}
+
+	private compare(a: any, b: any): number {
+		if (typeof a === "string") {
+			return a.localeCompare(b);
+		} else {
+			return a - b;
 		}
 	}
 }
