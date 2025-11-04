@@ -20,8 +20,10 @@ import * as parse5 from "parse5";
  */
 export default class InsightFacade implements IInsightFacade {
 	private listOfDatasetIDs = new Set<string>(); // keep track of ALL datasets that get added
+
 	private static path: string = "./data";
 	private static partialGeoPath: string = "http://cs310.students.cs.ubc.ca:11316/api/v1/project_team199/";
+
 	private static OLD_TO_NEW_LABELS = new Map([
 		["id", "uuid"],
 		["Course", "id"],
@@ -134,6 +136,7 @@ export default class InsightFacade implements IInsightFacade {
 				}
 				dataset = allRoomsJSON;
 			}
+
 		} else if (kind === "sections") {
 			const filePromises = await this.loadSectionFiles(data);
 			const fileTexts = await Promise.all(filePromises);
@@ -521,10 +524,6 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async performQuery(query: unknown): Promise<InsightResult[]> {
-		if (typeof query !== "object" || query === null) {
-			throw new InsightError("query not object or missing");
-		}
-
 		const validation = new QueryValidator(query);
 		const id = validation.getId();
 

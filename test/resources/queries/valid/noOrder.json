@@ -1,0 +1,90 @@
+{
+	"title": "no order",
+	"input": {
+		"WHERE": {
+			"EQ": {
+				"sections_avg": 66
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_avg",
+				"sections_uuid"
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "asia",
+			"sections_avg": 66,
+			"sections_uuid": "94572"
+		},
+		{
+			"sections_dept": "asia",
+			"sections_avg": 66,
+			"sections_uuid": "94573"
+		},
+		{
+			"sections_dept": "busi",
+			"sections_avg": 66,
+			"sections_uuid": "16844"
+		},
+		{
+			"sections_dept": "econ",
+			"sections_avg": 66,
+			"sections_uuid": "78325"
+		},
+		{
+			"sections_dept": "engl",
+			"sections_avg": 66,
+			"sections_uuid": "18810"
+		},
+		{
+			"sections_dept": "fre",
+			"sections_avg": 66,
+			"sections_uuid": "5424"
+		},
+		{
+			"sections_dept": "fre",
+			"sections_avg": 66,
+			"sections_uuid": "44588"
+		},
+		{
+			"sections_dept": "geog",
+			"sections_avg": 66,
+			"sections_uuid": "14430"
+		},
+		{
+			"sections_dept": "japn",
+			"sections_avg": 66,
+			"sections_uuid": "42"
+		},
+		{
+			"sections_dept": "math",
+			"sections_avg": 66,
+			"sections_uuid": "47006"
+		},
+		{
+			"sections_dept": "math",
+			"sections_avg": 66,
+			"sections_uuid": "5181"
+		},
+		{
+			"sections_dept": "math",
+			"sections_avg": 66,
+			"sections_uuid": "34009"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 66,
+			"sections_uuid": "89698"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 66,
+			"sections_uuid": "89721"
+		}
+	]
+}
