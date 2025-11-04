@@ -1,0 +1,1053 @@
+{
+	"title": "updated ebnf logic (or and)",
+	"input": {
+		"WHERE": {
+			"OR": [
+				{
+					"AND": [
+						{
+							"IS": {
+								"sections_dept": "cpsc"
+							}
+						},
+						{
+							"GT": {
+								"sections_avg": 80
+							}
+						},
+						{
+							"EQ": {
+								"sections_year": 2013
+							}
+						}
+					]
+				},
+				{
+					"IS": {
+						"sections_instructor": "*smith*"
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_year",
+				"sections_avg",
+				"sections_instructor"
+			],
+			"ORDER": "sections_avg"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "math",
+			"sections_year": 2009,
+			"sections_avg": 60.29,
+			"sections_instructor": "smith, matthew"
+		},
+		{
+			"sections_dept": "math",
+			"sections_year": 2007,
+			"sections_avg": 62.87,
+			"sections_instructor": "smith, jefferey"
+		},
+		{
+			"sections_dept": "frst",
+			"sections_year": 2013,
+			"sections_avg": 64.55,
+			"sections_instructor": "smith, gregory"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2011,
+			"sections_avg": 65.37,
+			"sections_instructor": "smith, james leslie;tba"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2013,
+			"sections_avg": 66.09,
+			"sections_instructor": "smith, james leslie;tba"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2015,
+			"sections_avg": 66.29,
+			"sections_instructor": "pedretti, daniele;smith, james leslie"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2014,
+			"sections_avg": 67.57,
+			"sections_instructor": "pedretti, daniele;smith, james leslie"
+		},
+		{
+			"sections_dept": "frst",
+			"sections_year": 2015,
+			"sections_avg": 68.76,
+			"sections_instructor": "smith, gregory"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2010,
+			"sections_avg": 69.12,
+			"sections_instructor": "smith, james leslie"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_year": 2010,
+			"sections_avg": 69.56,
+			"sections_instructor": "kion, tracy;smith, karen"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_year": 2012,
+			"sections_avg": 69.78,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_year": 2011,
+			"sections_avg": 69.9,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2012,
+			"sections_avg": 70.61,
+			"sections_instructor": "smith, james leslie"
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_year": 2011,
+			"sections_avg": 70.66,
+			"sections_instructor": "smith, kevin"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_year": 2010,
+			"sections_avg": 70.75,
+			"sections_instructor": "smith, karen;spiegelman, george b"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2009,
+			"sections_avg": 70.78,
+			"sections_instructor": "smith, james leslie"
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_year": 2012,
+			"sections_avg": 70.97,
+			"sections_instructor": "smith, kevin"
+		},
+		{
+			"sections_dept": "math",
+			"sections_year": 2009,
+			"sections_avg": 71.17,
+			"sections_instructor": "smith, jefferey"
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_year": 2010,
+			"sections_avg": 71.34,
+			"sections_instructor": "smith, kevin"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_year": 2011,
+			"sections_avg": 71.46,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "wood",
+			"sections_year": 2014,
+			"sections_avg": 71.5,
+			"sections_instructor": "smith, gregory"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_year": 2010,
+			"sections_avg": 71.7,
+			"sections_instructor": "smith, karen;spiegelman, george b"
+		},
+		{
+			"sections_dept": "arth",
+			"sections_year": 2013,
+			"sections_avg": 71.97,
+			"sections_instructor": "smith, tai lin"
+		},
+		{
+			"sections_dept": "wood",
+			"sections_year": 2012,
+			"sections_avg": 72.08,
+			"sections_instructor": "smith, gregory"
+		},
+		{
+			"sections_dept": "arth",
+			"sections_year": 2012,
+			"sections_avg": 72.21,
+			"sections_instructor": "smith, tai lin"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2007,
+			"sections_avg": 72.41,
+			"sections_instructor": "longridge, louise;smith, paul laurence"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2015,
+			"sections_avg": 72.46,
+			"sections_instructor": "bevier, mary lou;bustin, robert marc;mortensen, james;simpson, kirsten anne;smith, paul laurence"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2014,
+			"sections_avg": 72.71,
+			"sections_instructor": "smith, paul laurence"
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_year": 2012,
+			"sections_avg": 72.73,
+			"sections_instructor": "smith, kevin"
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_year": 2013,
+			"sections_avg": 72.78,
+			"sections_instructor": "smith, kevin"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2010,
+			"sections_avg": 72.83,
+			"sections_instructor": "bevier, mary lou;harris, sara;phillips, steve;smith, paul laurence"
+		},
+		{
+			"sections_dept": "wood",
+			"sections_year": 2014,
+			"sections_avg": 72.92,
+			"sections_instructor": "smith, gregory"
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_year": 2011,
+			"sections_avg": 73.04,
+			"sections_instructor": "smith, kevin"
+		},
+		{
+			"sections_dept": "arth",
+			"sections_year": 2012,
+			"sections_avg": 73.26,
+			"sections_instructor": "smith, tai lin"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_year": 2013,
+			"sections_avg": 73.44,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "wood",
+			"sections_year": 2015,
+			"sections_avg": 73.44,
+			"sections_instructor": "smith, gregory"
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_year": 2014,
+			"sections_avg": 73.49,
+			"sections_instructor": "smith, kevin"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_year": 2014,
+			"sections_avg": 73.54,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "arth",
+			"sections_year": 2014,
+			"sections_avg": 73.56,
+			"sections_instructor": "smith, tai lin"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2007,
+			"sections_avg": 73.66,
+			"sections_instructor": "smith, james leslie"
+		},
+		{
+			"sections_dept": "arth",
+			"sections_year": 2013,
+			"sections_avg": 73.68,
+			"sections_instructor": "smith, tai lin"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2013,
+			"sections_avg": 73.95,
+			"sections_instructor": "bevier, mary lou;mindell, randal;mortensen, james;smith, paul laurence"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_year": 2012,
+			"sections_avg": 74.01,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2007,
+			"sections_avg": 74.13,
+			"sections_instructor": "mayer, ulrich;smith, james leslie"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_year": 2014,
+			"sections_avg": 74.26,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2013,
+			"sections_avg": 74.36,
+			"sections_instructor": "smith, paul laurence"
+		},
+		{
+			"sections_dept": "wood",
+			"sections_year": 2009,
+			"sections_avg": 74.47,
+			"sections_instructor": "smith, gregory"
+		},
+		{
+			"sections_dept": "arth",
+			"sections_year": 2015,
+			"sections_avg": 74.78,
+			"sections_instructor": "smith, tai lin"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2014,
+			"sections_avg": 74.79,
+			"sections_instructor": "bevier, mary lou;bustin, robert marc;golding, martyn;mortensen, james;smith, paul laurence"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_year": 2015,
+			"sections_avg": 74.86,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "micb",
+			"sections_year": 2007,
+			"sections_avg": 74.87,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2010,
+			"sections_avg": 74.91,
+			"sections_instructor": "beckie, roger;mayer, ulrich;smith, james leslie"
+		},
+		{
+			"sections_dept": "micb",
+			"sections_year": 2010,
+			"sections_avg": 75,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "arth",
+			"sections_year": 2015,
+			"sections_avg": 75.02,
+			"sections_instructor": "smith, tai lin"
+		},
+		{
+			"sections_dept": "phys",
+			"sections_year": 2010,
+			"sections_avg": 75.07,
+			"sections_instructor": "korbelik, mladen;minchinton, andrew;moiseenko, vitali;reinsberg, stefan;smith, craig"
+		},
+		{
+			"sections_dept": "micb",
+			"sections_year": 2010,
+			"sections_avg": 75.08,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_year": 2015,
+			"sections_avg": 75.49,
+			"sections_instructor": "smith, kevin"
+		},
+		{
+			"sections_dept": "micb",
+			"sections_year": 2013,
+			"sections_avg": 75.57,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "wood",
+			"sections_year": 2011,
+			"sections_avg": 75.57,
+			"sections_instructor": "smith, gregory"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2010,
+			"sections_avg": 75.66,
+			"sections_instructor": "smith, paul laurence"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2015,
+			"sections_avg": 75.68,
+			"sections_instructor": "smith, paul laurence"
+		},
+		{
+			"sections_dept": "micb",
+			"sections_year": 2009,
+			"sections_avg": 75.68,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "micb",
+			"sections_year": 2009,
+			"sections_avg": 75.88,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "path",
+			"sections_year": 2010,
+			"sections_avg": 76,
+			"sections_instructor": "doheny, g. james;dyck, helen;park, carol;smith, brenda"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2011,
+			"sections_avg": 76.05,
+			"sections_instructor": "beckie, roger;mayer, ulrich;smith, james leslie"
+		},
+		{
+			"sections_dept": "math",
+			"sections_year": 2009,
+			"sections_avg": 76.37,
+			"sections_instructor": "smith, matthew"
+		},
+		{
+			"sections_dept": "micb",
+			"sections_year": 2015,
+			"sections_avg": 76.39,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "wood",
+			"sections_year": 2015,
+			"sections_avg": 76.41,
+			"sections_instructor": "smith, gregory"
+		},
+		{
+			"sections_dept": "micb",
+			"sections_year": 2007,
+			"sections_avg": 76.61,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "wood",
+			"sections_year": 2013,
+			"sections_avg": 76.62,
+			"sections_instructor": "smith, gregory"
+		},
+		{
+			"sections_dept": "math",
+			"sections_year": 2007,
+			"sections_avg": 76.65,
+			"sections_instructor": "smith, jefferey"
+		},
+		{
+			"sections_dept": "micb",
+			"sections_year": 2012,
+			"sections_avg": 76.75,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "micb",
+			"sections_year": 2014,
+			"sections_avg": 77.18,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "arth",
+			"sections_year": 2015,
+			"sections_avg": 77.19,
+			"sections_instructor": "smith, tai lin"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2014,
+			"sections_avg": 77.36,
+			"sections_instructor": "smith, james leslie"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2007,
+			"sections_avg": 77.46,
+			"sections_instructor": "smith, paul laurence;sutherland, stuart"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_year": 2015,
+			"sections_avg": 77.56,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "micb",
+			"sections_year": 2011,
+			"sections_avg": 77.72,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2009,
+			"sections_avg": 77.93,
+			"sections_instructor": "beckie, roger;mayer, ulrich;smith, james leslie"
+		},
+		{
+			"sections_dept": "fmst",
+			"sections_year": 2015,
+			"sections_avg": 78.05,
+			"sections_instructor": "lester-smith, donna"
+		},
+		{
+			"sections_dept": "micb",
+			"sections_year": 2012,
+			"sections_avg": 78.14,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "path",
+			"sections_year": 2010,
+			"sections_avg": 78.25,
+			"sections_instructor": "dhasi, sonny;sedgwick, ted;smith, craig;thomson, stephanie"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2015,
+			"sections_avg": 78.4,
+			"sections_instructor": "golding, martyn;smith, paul laurence"
+		},
+		{
+			"sections_dept": "micb",
+			"sections_year": 2014,
+			"sections_avg": 78.58,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2013,
+			"sections_avg": 78.59,
+			"sections_instructor": "beckie, roger;mayer, ulrich;smith, james leslie"
+		},
+		{
+			"sections_dept": "micb",
+			"sections_year": 2011,
+			"sections_avg": 78.6,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "libe",
+			"sections_year": 2009,
+			"sections_avg": 78.72,
+			"sections_instructor": "smith, lauren a"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2012,
+			"sections_avg": 79.06,
+			"sections_instructor": "beckie, roger;mayer, ulrich;smith, james leslie"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_year": 2013,
+			"sections_avg": 79.22,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2010,
+			"sections_avg": 79.22,
+			"sections_instructor": "smith, james leslie"
+		},
+		{
+			"sections_dept": "micb",
+			"sections_year": 2013,
+			"sections_avg": 79.91,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_year": 2007,
+			"sections_avg": 80,
+			"sections_instructor": "smith, kevin"
+		},
+		{
+			"sections_dept": "libe",
+			"sections_year": 2010,
+			"sections_avg": 80,
+			"sections_instructor": "smith, lauren a"
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_year": 2007,
+			"sections_avg": 80.03,
+			"sections_instructor": "smith, kevin"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 80.09,
+			"sections_instructor": "mitchell, ian"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 80.24,
+			"sections_instructor": "wohlstadter, eric"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 80.24,
+			"sections_instructor": "dawson, jessica;maclean, karon"
+		},
+		{
+			"sections_dept": "micb",
+			"sections_year": 2015,
+			"sections_avg": 80.48,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2013,
+			"sections_avg": 80.57,
+			"sections_instructor": "smith, james leslie"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 80.85,
+			"sections_instructor": "maclean, karon"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 81,
+			"sections_instructor": "allen, meghan"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2014,
+			"sections_avg": 81,
+			"sections_instructor": "golding, martyn;smith, paul laurence"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2013,
+			"sections_avg": 81.67,
+			"sections_instructor": "smith, paul laurence;sutherland, stuart"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 81.76,
+			"sections_instructor": "tsiknis, georgios"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2012,
+			"sections_avg": 82,
+			"sections_instructor": "beckie, roger;mayer, ulrich;smith, james leslie"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2011,
+			"sections_avg": 82.14,
+			"sections_instructor": "smith, james leslie"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 82.2,
+			"sections_instructor": "tsiknis, georgios"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2007,
+			"sections_avg": 82.2,
+			"sections_instructor": "smith, james leslie"
+		},
+		{
+			"sections_dept": "arth",
+			"sections_year": 2014,
+			"sections_avg": 82.33,
+			"sections_instructor": "smith, tai lin"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 82.44,
+			"sections_instructor": "garcia, ronald"
+		},
+		{
+			"sections_dept": "cnps",
+			"sections_year": 2016,
+			"sections_avg": 82.6,
+			"sections_instructor": "smith, barbara ann"
+		},
+		{
+			"sections_dept": "libr",
+			"sections_year": 2015,
+			"sections_avg": 83.14,
+			"sections_instructor": "smith, trevor"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 83.32,
+			"sections_instructor": "manuch, jan"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 83.32,
+			"sections_instructor": "poole, david"
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_year": 2012,
+			"sections_avg": 83.36,
+			"sections_instructor": "smith, kevin"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_year": 2016,
+			"sections_avg": 83.68,
+			"sections_instructor": "smith, karen"
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_year": 2015,
+			"sections_avg": 83.97,
+			"sections_instructor": "baldwin, susan;forbes, michael;lim, choon jim;smith, kevin"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2015,
+			"sections_avg": 84,
+			"sections_instructor": "smith, james leslie"
+		},
+		{
+			"sections_dept": "phys",
+			"sections_year": 2009,
+			"sections_avg": 84.11,
+			"sections_instructor": "korbelik, mladen;minchinton, andrew;moiseenko, vitali;reinsberg, stefan;smith, craig"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2009,
+			"sections_avg": 84.13,
+			"sections_instructor": "smith, james leslie"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2007,
+			"sections_avg": 84.29,
+			"sections_instructor": "mayer, ulrich;smith, james leslie"
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_year": 2014,
+			"sections_avg": 84.48,
+			"sections_instructor": "baldwin, susan;posarac, dusko;smith, kevin"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2009,
+			"sections_avg": 84.55,
+			"sections_instructor": "beckie, roger;mayer, ulrich;smith, james leslie"
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_year": 2014,
+			"sections_avg": 84.58,
+			"sections_instructor": "baldwin, susan;posarac, dusko;smith, kevin"
+		},
+		{
+			"sections_dept": "spph",
+			"sections_year": 2012,
+			"sections_avg": 84.6,
+			"sections_instructor": "smith, robert"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 84.66,
+			"sections_instructor": "eiselt, kurt"
+		},
+		{
+			"sections_dept": "epse",
+			"sections_year": 2009,
+			"sections_avg": 84.85,
+			"sections_instructor": "smith, gillian"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 85,
+			"sections_instructor": "wagner, alan"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 85.17,
+			"sections_instructor": "maclean, karon"
+		},
+		{
+			"sections_dept": "spph",
+			"sections_year": 2013,
+			"sections_avg": 85.26,
+			"sections_instructor": "smith, robert"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2011,
+			"sections_avg": 85.33,
+			"sections_instructor": "beckie, roger;mayer, ulrich;smith, james leslie"
+		},
+		{
+			"sections_dept": "epse",
+			"sections_year": 2009,
+			"sections_avg": 85.42,
+			"sections_instructor": "smith, gillian"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 85.5,
+			"sections_instructor": "tsiknis, georgios"
+		},
+		{
+			"sections_dept": "spph",
+			"sections_year": 2012,
+			"sections_avg": 85.55,
+			"sections_instructor": "smith, robert"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 85.59,
+			"sections_instructor": "eiselt, kurt"
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_year": 2015,
+			"sections_avg": 85.75,
+			"sections_instructor": "baldwin, susan;forbes, michael;lim, choon jim;smith, kevin"
+		},
+		{
+			"sections_dept": "spph",
+			"sections_year": 2013,
+			"sections_avg": 86.17,
+			"sections_instructor": "smith, robert"
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_year": 2012,
+			"sections_avg": 86.18,
+			"sections_instructor": "smith, james leslie"
+		},
+		{
+			"sections_dept": "educ",
+			"sections_year": 2015,
+			"sections_avg": 86.27,
+			"sections_instructor": "smith, mary"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 86.33,
+			"sections_instructor": "friedman, joel"
+		},
+		{
+			"sections_dept": "educ",
+			"sections_year": 2011,
+			"sections_avg": 86.46,
+			"sections_instructor": "smith, mary gale"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 86.47,
+			"sections_instructor": "eiselt, kurt"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 86.5,
+			"sections_instructor": "maclean, karon"
+		},
+		{
+			"sections_dept": "educ",
+			"sections_year": 2013,
+			"sections_avg": 86.63,
+			"sections_instructor": "smith, mary gale"
+		},
+		{
+			"sections_dept": "arth",
+			"sections_year": 2015,
+			"sections_avg": 86.69,
+			"sections_instructor": "smith, tai lin"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 86.71,
+			"sections_instructor": "hu, alan"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 87,
+			"sections_instructor": ""
+		},
+		{
+			"sections_dept": "epse",
+			"sections_year": 2013,
+			"sections_avg": 87.08,
+			"sections_instructor": "smith, laurie"
+		},
+		{
+			"sections_dept": "epse",
+			"sections_year": 2013,
+			"sections_avg": 87.19,
+			"sections_instructor": "smith, laurie"
+		},
+		{
+			"sections_dept": "micb",
+			"sections_year": 2016,
+			"sections_avg": 87.26,
+			"sections_instructor": "nomellini, john;smith, karen"
+		},
+		{
+			"sections_dept": "spph",
+			"sections_year": 2011,
+			"sections_avg": 87.93,
+			"sections_instructor": "smailes, elizabeth;smith, robert"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 88,
+			"sections_instructor": "garcia, ronald"
+		},
+		{
+			"sections_dept": "epse",
+			"sections_year": 2012,
+			"sections_avg": 88.18,
+			"sections_instructor": "smith, laurie"
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_year": 2010,
+			"sections_avg": 88.71,
+			"sections_instructor": "smith, kevin"
+		},
+		{
+			"sections_dept": "spph",
+			"sections_year": 2011,
+			"sections_avg": 89,
+			"sections_instructor": "smailes, elizabeth;smith, robert"
+		},
+		{
+			"sections_dept": "edcp",
+			"sections_year": 2014,
+			"sections_avg": 89.45,
+			"sections_instructor": "smith, mary gale"
+		},
+		{
+			"sections_dept": "spph",
+			"sections_year": 2011,
+			"sections_avg": 89.53,
+			"sections_instructor": "smailes, elizabeth;smith, robert"
+		},
+		{
+			"sections_dept": "epse",
+			"sections_year": 2012,
+			"sections_avg": 90.07,
+			"sections_instructor": "smith, gillian"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 90.6,
+			"sections_instructor": ""
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 91.79,
+			"sections_instructor": "wohlstadter, eric"
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_year": 2015,
+			"sections_avg": 91.8,
+			"sections_instructor": "smith, kevin"
+		},
+		{
+			"sections_dept": "spph",
+			"sections_year": 2011,
+			"sections_avg": 91.81,
+			"sections_instructor": "smailes, elizabeth;smith, robert"
+		},
+		{
+			"sections_dept": "epse",
+			"sections_year": 2011,
+			"sections_avg": 92.5,
+			"sections_instructor": "smith, veronica"
+		},
+		{
+			"sections_dept": "epse",
+			"sections_year": 2010,
+			"sections_avg": 92.56,
+			"sections_instructor": "smith, gillian"
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_year": 2013,
+			"sections_avg": 93.38,
+			"sections_instructor": "tsiknis, georgios"
+		},
+		{
+			"sections_dept": "edcp",
+			"sections_year": 2015,
+			"sections_avg": 93.56,
+			"sections_instructor": "smith, mary"
+		},
+		{
+			"sections_dept": "cnps",
+			"sections_year": 2014,
+			"sections_avg": 94.56,
+			"sections_instructor": "smith, gillian"
+		},
+		{
+			"sections_dept": "epse",
+			"sections_year": 2010,
+			"sections_avg": 95.13,
+			"sections_instructor": "smith, gillian"
+		}
+	]
+}

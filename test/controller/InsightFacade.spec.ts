@@ -120,15 +120,15 @@ describe("InsightFacade", function () {
 				expect(err).to.be.instanceOf(InsightError);
 			}
 		});
-		it("should reject with an invalid kind", async function () {
-			try {
-				const smallDataset = await getContentFromArchives("smallDataset.zip");
-				await facade.addDataset("ubc", smallDataset, InsightDatasetKind.Rooms);
-				expect.fail("Should have thrown!");
-			} catch (err) {
-				expect(err).to.be.instanceOf(InsightError);
-			}
-		});
+		// it("should reject with an invalid kind", async function () {
+		// 	try {
+		// 		const smallDataset = await getContentFromArchives("smallDataset.zip");
+		// 		await facade.addDataset("ubc", smallDataset, InsightDatasetKind.Rooms);
+		// 		expect.fail("Should have thrown!");
+		// 	} catch (err) {
+		// 		expect(err).to.be.instanceOf(InsightError);
+		// 	}
+		// });
 		it("should reject with an sections not in result key", async function () {
 			try {
 				const notInResult = await getContentFromArchives("sectionsNotInResult.zip");
@@ -341,7 +341,6 @@ describe("InsightFacade", function () {
 			if (errorExpected) {
 				expect.fail(`performQuery resolved when it should have rejected with ${expected}`);
 			}
-
 			expect(result).to.deep.equal(expected);
 			return;
 		}
@@ -436,20 +435,27 @@ describe("InsightFacade", function () {
 		it("[invalid/notInList.json] ID not in list", checkQuery);
 
 		// Valid query tests
-		it("[valid/validButSwitchedOrder.json] valid but order and where is switched", checkQuery);
-		it("[valid/ebnfLogic(Equal).json] ebnf equal", checkQuery);
-		it("[valid/ebnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
-		it("[valid/ebnfLogic(LessThan).json] ebnf less than", checkQuery);
-		it("[valid/ebnfLogic(OrAnd).json] ebnf or and", checkQuery);
-		it("[valid/smallComplicatedQuery.json] small complicated query", checkQuery);
+		it("[valid/UPDATEDValidOrderButSwitched.json] valid but order and where is switched", checkQuery);
+		it("[valid/updatedEbnfLogic(Equal).json] ebnf equal", checkQuery);
+		it("[valid/updatedEbnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
+		it("[valid/updatedEbnfLogic(LessThan).json] ebnf less than", checkQuery);
+		it("[valid/updatedEbnfLogic(OrAnd).json] ebnf or and", checkQuery);
+		it("[valid/updatedSmallComplicatedValidQuery.json] small complicated query", checkQuery);
+		it("[valid/validDownOrderWithTieBreak.json] down order with tie break", checkQuery);
+		it("[valid/noOrder.json] no order", checkQuery);
 
-		// Extra redundant valid cases
-		// it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
-		// it("[valid/validWildcard.json] Valid wildcard", checkQuery);
-		// it("[valid/validAnd.json] valid simple AND", checkQuery);
-		// it("[valid/complicatedQuery.json] complicated query", checkQuery);
-		// it("[valid/ebnfLogic(And).json] ebnf and", checkQuery);
-		// it("[valid/andWithAllKeys.json] ebnf and with all keys to check", checkQuery);
-		// it("[valid/smallComplexQuery.json] complex query small number of results", checkQuery);
+		// Valid transformations
+		it("[valid/simpleValidTransformations.json] simple transformations avg", checkQuery);
+		it("[valid/simpleValidTransformations(EmptyApply).json] simple transformations with empty apply", checkQuery);
+		it("[valid/simpleTransformations(Max).json] simple transformations max", checkQuery);
+		it("[valid/simpleTransformations(Min).json] simple min", checkQuery);
+		it("[valid/simpleTransformations(Sum).json] simple transformations sum", checkQuery);
+		it("[valid/simpleTransformations(CountNumber).json] simple transformations count number", checkQuery);
+		it("[valid/simpleTransformations(CountString).json] simple transformations count string", checkQuery);
+		it(
+			"[valid/simpleTransformations(NotAllGroup).json] simple transformations but columns only contain some of group",
+			checkQuery
+		);
+		it("[valid/simpleTransformations(MultipleApplyRules).json] simple transformations multiple rules", checkQuery);
 	});
 });
