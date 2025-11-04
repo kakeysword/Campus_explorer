@@ -7,11 +7,12 @@ import {
 	NotFoundError,
 } from "./IInsightFacade";
 import Dataset from "./Dataset";
+import Room from "./Room";
 import fs from "fs-extra";
 import JSZip from "jszip";
 import QueryValidator from "../query/QueryValidator";
 import QueryParser from "../query/QueryParser";
-
+import * as parse5 from "parse5";
 /**
  * This is the main programmatic entry point for the project.
  * Method documentation is in IInsightFacade
@@ -19,6 +20,10 @@ import QueryParser from "../query/QueryParser";
  */
 export default class InsightFacade implements IInsightFacade {
 	private listOfDatasetIDs = new Set<string>(); // keep track of ALL datasets that get added
+
+	private static path: string = "./data";
+	private static partialGeoPath: string = "http://cs310.students.cs.ubc.ca:11316/api/v1/project_team199/";
+
 	private static OLD_TO_NEW_LABELS = new Map([
 		["id", "uuid"],
 		["Course", "id"],
@@ -31,7 +36,6 @@ export default class InsightFacade implements IInsightFacade {
 		["Fail", "fail"],
 		["Audit", "audit"],
 	]);
-	private static PATH: string = "./data";
 
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
 		const zip = new JSZip();
@@ -45,8 +49,94 @@ export default class InsightFacade implements IInsightFacade {
 		} catch (err) {
 			throw new InsightError("Unzip was unsuccessful and threw " + err);
 		}
+		// <building_shortname, <dataset_key, value>>
+		let allBuildingInfo: Map<string, Map<string, any>>; // Building specific information
+		const allRoomsData = new Map<string, Set<Map<string, any>>>();
 
 		if (kind === "rooms") {
+			if (!data.files["index.htm"]) throw new InsightError("No index.html found");
+			const readIndex = data.files["index.htm"];
+			const indexData = await readIndex.async("text"); // html
+			const document = parse5.parse(indexData); // type document
+			const buildingTables: any[] = [];
+			this.getHTMLElements(document, "table", buildingTables);
+			const validBuildingTable = this.getValidBuildingTable(buildingTables);
+
+			const hrefs: any[] = [];
+
+			// look into building TRs
+			const allBuildingTRs: any[] = [];
+			const validBuildingTrs: any[] = [];
+			this.getHTMLElements(validBuildingTable, "tr", allBuildingTRs);
+			for (const tr of allBuildingTRs) {
+				const attributes = tr.attrs;
+				if (!attributes) continue;
+				for (const attribute of attributes) {
+					if (attribute.name === "class" && attribute.value) {
+						const classes = attribute.value.split(" ");
+						if (classes.length !== 0) {
+							if (
+								classes.includes("even") ||
+								classes.includes("odd") ||
+								classes.includes("views-row-first") ||
+								classes.includes("views-row-last")
+							) {
+								validBuildingTrs.push(tr);
+							}
+						}
+					}
+				}
+			}
+
+			allBuildingInfo = await this.getOnlyBuildingInformation(validBuildingTrs, hrefs);
+
+			const buildingMap: Map<string, any> = new Map<string, any>();
+
+			await Promise.all(
+				hrefs.map(async (href) => {
+					const hrefPath = href.replace("./", "");
+					const directories = hrefPath.split("/");
+					const buildingKey = directories.at(-1)!.replace(".htm", "");
+
+					const file = data.file(hrefPath);
+					if (!file) return null; // skip missing files
+
+					const text = await file.async("text");
+					const buildingDocument = parse5.parse(text);
+
+					buildingMap.set(buildingKey, buildingDocument);
+					return { buildingKey, buildingDocument };
+				})
+			);
+			for (const [buildingKey, buildingDocument] of buildingMap.entries()) {
+				const validTable = this.findValidRoomTable(buildingDocument);
+				if (!validTable) continue;
+
+				const roomTRs = this.getValidRoomRows(validTable);
+
+				for (const tr of roomTRs) {
+					const currentRoomData = this.extractRoomData(tr, allBuildingInfo.get(buildingKey), buildingKey);
+					if (!currentRoomData) continue;
+
+					if (!allRoomsData.has(buildingKey)) {
+						allRoomsData.set(buildingKey, new Set());
+					}
+					allRoomsData.get(buildingKey)!.add(currentRoomData);
+				}
+				const allRoomsJSON: JSON[] = [];
+
+				for (const [buildingKeyname, roomSet] of allRoomsData.entries()) {
+					const buildingInfo = allBuildingInfo.get(buildingKeyname);
+					if (!buildingInfo) continue;
+
+					for (const roomInfo of roomSet) {
+						const room = Room.mapToRoomKeys(buildingInfo, roomInfo).roomJSONGetter();
+						allRoomsJSON.push(room);
+					}
+				}
+				dataset = allRoomsJSON;
+			}
+
 		} else if (kind === "sections") {
 			const filePromises = await this.loadSectionFiles(data);
 			const fileTexts = await Promise.all(filePromises);
@@ -59,6 +149,209 @@ export default class InsightFacade implements IInsightFacade {
 
 		await this.writeToDisk(id, datasetObject);
 		return [...this.listOfDatasetIDs];
+	}
+	// Helper to extract room data information in buildingKey
+	// @param tr:any row being searched
+	// @param buildingInfo:Map<string, any> | undefined
+	// @param buildingKey:string current building room belongs in
+	private extractRoomData(
+		tr: any,
+		buildingInfo: Map<string, any> | undefined,
+		buildingKey: string
+	): Map<string, any> | null {
+		const currentRoomData = new Map<string, any>();
+		const roomTDs: any[] = [];
+		this.getHTMLElements(tr, "td", roomTDs);
+
+		for (const td of roomTDs) {
+			if (!td.attrs) continue;
+
+			for (const attr of td.attrs) {
+				if (attr.name !== "class" || !attr.value) continue;
+				const classes = attr.value.split(" ");
+				if (classes.length === 0) continue;
+
+				const aElements: any[] = [];
+
+				if (classes.includes("views-field-field-room-number")) {
+					this.getHTMLElements(td, "a", aElements);
+					for (const a of aElements) {
+						const hrefAttr = a.attrs?.find((aAttr: any) => aAttr.name === "href");
+						if (hrefAttr) currentRoomData.set("href", hrefAttr.value);
+
+						const numberValue = this.getChildnodeValue(a);
+						if (numberValue) currentRoomData.set("number", numberValue);
+					}
+				} else if (classes.includes("views-field-field-room-capacity")) {
+					const seatsValue = this.getChildnodeValue(td);
+					if (seatsValue) currentRoomData.set("seats", seatsValue);
+				} else if (classes.includes("views-field-field-room-furniture")) {
+					const furnitureValue = this.getChildnodeValue(td);
+					if (furnitureValue) currentRoomData.set("furniture", furnitureValue);
+				} else if (classes.includes("views-field-field-room-type")) {
+					const typeValue = this.getChildnodeValue(td);
+					currentRoomData.set("type", typeValue);
+				}
+			}
+		}
+
+		const roomNumber = currentRoomData.get("number");
+		const roomShortname = buildingInfo?.get("shortname");
+		if (roomNumber && roomShortname) {
+			currentRoomData.set("name", `${roomShortname}_${roomNumber}`);
+		}
+
+		return currentRoomData.size > 0 ? currentRoomData : null;
+	}
+
+	// Helper to get valid room rows in room table
+	// @param table:any room table being traversed
+	private getValidRoomRows(table: any): any[] {
+		const tableTRs: any[] = [];
+		this.getHTMLElements(table, "tr", tableTRs);
+
+		return tableTRs.filter((tr) => {
+			const attrs = tr.attrs;
+			return attrs?.some((attr: any) => attr.value.includes("odd") || attr.value.includes("even"));
+		});
+	}
+
+	// Helper to find the valid room table in a building document
+	// @param document:any the building document being traversed
+	private findValidRoomTable(document: any): any | null {
+		const roomTables: any[] = [];
+		this.getHTMLElements(document, "table", roomTables);
+
+		return (
+			roomTables.find((table) => {
+				if (!table.attrs) return false;
+				return table.attrs.some((attr: any) => attr.value.includes("views-table"));
+			}) ?? null
+		);
+	}
+
+	// Helper to retrieve all information only pertinent to buildings
+	// @param validBuildingTrs:any[]
+	// @param hrefs:any[] link to all building files in campus
+	private async getOnlyBuildingInformation(
+		validBuildingTrs: any[],
+		hrefs: any[]
+	): Promise<Map<string, Map<string, any>>> {
+		const allBuildingInfo = new Map<string, Map<string, any>>();
+
+		for (const tr of validBuildingTrs) {
+			const currentBuildingData = new Map<string, string>();
+			const buildingTDs: any[] = [];
+			this.getHTMLElements(tr, "td", buildingTDs);
+
+			for (const td of buildingTDs) {
+				if (!td.attrs) continue;
+
+				const classAttr = td.attrs.find((a: any) => a.name === "class");
+				if (!classAttr?.value) continue;
+
+				const classes = classAttr.value.split(" ");
+				if (classes.length === 0) continue;
+
+				// --- Building Fullname + href ---
+				if (classes.includes("views-field-title")) {
+					const aElements: any[] = [];
+					this.getHTMLElements(td, "a", aElements);
+
+					for (const a of aElements) {
+						const hrefAttr = a.attrs?.find((aAttr: any) => aAttr.name === "href" && aAttr.value.includes(".htm"));
+						if (hrefAttr) hrefs.push(hrefAttr.value);
+
+						const fullname = this.getChildnodeValue(a);
+						if (fullname) currentBuildingData.set("fullname", fullname.trim());
+					}
+				} else if (classes.includes("views-field-field-building-code")) {
+					const shortname = this.getChildnodeValue(td);
+					if (shortname) currentBuildingData.set("shortname", shortname.trim());
+				} else if (classes.includes("views-field-field-building-address")) {
+					const address = this.getChildnodeValue(td);
+					if (!address) continue;
+
+					currentBuildingData.set("address", address.trim());
+
+					const encodedAddress = encodeURIComponent(address);
+					const geoPath = InsightFacade.partialGeoPath + encodedAddress;
+
+					try {
+						const response = await fetch(geoPath);
+						if (!response.ok) throw new Error(`HTTP ${response.status}`);
+						const json = await response.json();
+
+						currentBuildingData.set("lat", json.lat);
+						currentBuildingData.set("lon", json.lon);
+					} catch (err) {
+						throw new InsightError(`Error retrieving geolocation for ${address}: ${err}`);
+					}
+				}
+			}
+
+			const key = currentBuildingData.get("shortname");
+			if (key) allBuildingInfo.set(key, currentBuildingData);
+		}
+
+		return allBuildingInfo;
+	}
+
+	// Helper to return childNode.value of node element
+	// @param node:any node that contains childNodes
+	private getChildnodeValue(node: any): any {
+		const childNodes = node.childNodes;
+		let value;
+		if (childNodes) {
+			for (const childNode of childNodes) {
+				if (childNode.value) {
+					value = childNode.value.replace("\n", "").trim();
+				}
+			}
+		}
+		return value;
+	}
+
+	// Helper to get validBuildingTable from initial index.htm
+	//@param buildingTables:any[] list of tables in index.htm
+	private getValidBuildingTable(buildingTables: any[]): any {
+		let validBuildingTable;
+		let hasFoundTable = false;
+		for (const table of buildingTables) {
+			if (hasFoundTable) break;
+			const tds: any[] = [];
+			this.getHTMLElements(table, "td", tds);
+			for (const td of tds) {
+				if (hasFoundTable) break;
+				const attributes = td.attrs;
+				if (!attributes) continue;
+				for (const attribute of attributes) {
+					if (attribute.name === "class" && attribute.value) {
+						const classes = attribute.value.split(" ");
+						if (classes.length !== 0) {
+							if (classes[0].includes("views-field") && classes[1].includes("views-field")) {
+								validBuildingTable = table;
+								hasFoundTable = true;
+								break;
+							}
+						}
+					}
+				}
+			}
+		}
+		return validBuildingTable;
+	}
+	// Helper to get all nested elements by type
+	// @param node:any current HTML element we're looking at
+	// @param type:string name of element type we're looking for
+	private getHTMLElements(node: any, type: string, elements: any[]): any[] {
+		if (node.tagName === type) elements.push(node);
+		if (node.childNodes) {
+			for (const child of node.childNodes) {
+				this.getHTMLElements(child, type, elements);
+			}
+		}
+		return elements;
 	}
 
 	// private helper that returns validated section files
@@ -109,7 +402,7 @@ export default class InsightFacade implements IInsightFacade {
 	// @param dsObject:Dataset a Dataset object being written to disk
 	private async writeToDisk(id: string, dsObject: Dataset): Promise<void> {
 		try {
-			await fs.writeJson(InsightFacade.PATH + "/" + id + ".json", dsObject.dsGetter());
+			await fs.writeJson(InsightFacade.path + "/" + id + ".json", dsObject.dsGetter());
 		} catch {
 			throw new InsightError("Issue with writing to disk");
 		}
@@ -154,6 +447,7 @@ export default class InsightFacade implements IInsightFacade {
 					}
 					newSection[newKeySuffix] = section[oldKey].toString();
 				} else {
+					// TODO: type check year before converting to type number
 					newSection[newKeySuffix] = Number(section[oldKey]);
 				}
 			}
@@ -177,12 +471,12 @@ export default class InsightFacade implements IInsightFacade {
 	// returns an Array<Dataset> wrapped in a Promise
 	private async readDataset(id: string): Promise<Dataset> {
 		try {
-			const files = await fs.readdir(InsightFacade.PATH);
+			const files = await fs.readdir(InsightFacade.path);
 			for (const file of files) {
 				const fileName = file.split(".")[0];
 				if (fileName === id) {
 					try {
-						const data = await fs.readFile(InsightFacade.PATH + "/" + file, "utf-8");
+						const data = await fs.readFile(InsightFacade.path + "/" + file, "utf-8");
 						const json = JSON.parse(data);
 						return new Dataset(json.id, json.content, json.kind);
 					} catch (err) {
@@ -199,15 +493,15 @@ export default class InsightFacade implements IInsightFacade {
 	// Private helper to load datasets from disk
 	private async loadDisk(): Promise<void> {
 		// get ids of all current datasets in the data directory
-		if (await fs.pathExists(InsightFacade.PATH)) {
+		if (await fs.pathExists(InsightFacade.path)) {
 			try {
-				const files = await fs.readdir(InsightFacade.PATH);
+				const files = await fs.readdir(InsightFacade.path);
 				for (const file of files) this.listOfDatasetIDs.add(file.split(".")[0]);
 			} catch (e) {
 				throw new InsightError(`Error with retrieving dataset files: ${e}`);
 			}
 		} else {
-			await fs.mkdir(InsightFacade.PATH);
+			await fs.mkdir(InsightFacade.path);
 		}
 	}
 
@@ -220,7 +514,7 @@ export default class InsightFacade implements IInsightFacade {
 		if (!this.listOfDatasetIDs.has(id)) throw new NotFoundError(`Dataset ${id} not found!`);
 
 		try {
-			const filePath = InsightFacade.PATH + `/${id}.json`;
+			const filePath = InsightFacade.path + `/${id}.json`;
 			await fs.remove(filePath);
 			this.listOfDatasetIDs.delete(id);
 			return id;
