@@ -26,9 +26,11 @@ describe("InsightFacade", function () {
 
 	// Declare datasets used in tests. You should add more datasets like this!
 	let sections: string;
+
 	before(async function () {
 		// This block runs once and loads the datasets.
 		sections = await getContentFromArchives("oneEntry.zip");
+
 		// Just in case there is anything hanging around from a previous run of the test suite
 		await clearDisk();
 	});

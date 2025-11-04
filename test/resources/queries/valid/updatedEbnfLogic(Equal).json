@@ -1,0 +1,76 @@
+{
+	"title": "updated ebnf logic (equal)",
+	"input": {
+		"WHERE": {
+			"EQ": {
+				"sections_avg": 66
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_avg"
+			],
+			"ORDER": "sections_avg"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "asia",
+			"sections_avg": 66
+		},
+		{
+			"sections_dept": "asia",
+			"sections_avg": 66
+		},
+		{
+			"sections_dept": "busi",
+			"sections_avg": 66
+		},
+		{
+			"sections_dept": "econ",
+			"sections_avg": 66
+		},
+		{
+			"sections_dept": "engl",
+			"sections_avg": 66
+		},
+		{
+			"sections_dept": "fre",
+			"sections_avg": 66
+		},
+		{
+			"sections_dept": "fre",
+			"sections_avg": 66
+		},
+		{
+			"sections_dept": "geog",
+			"sections_avg": 66
+		},
+		{
+			"sections_dept": "japn",
+			"sections_avg": 66
+		},
+		{
+			"sections_dept": "math",
+			"sections_avg": 66
+		},
+		{
+			"sections_dept": "math",
+			"sections_avg": 66
+		},
+		{
+			"sections_dept": "math",
+			"sections_avg": 66
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 66
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 66
+		}
+	]
+}

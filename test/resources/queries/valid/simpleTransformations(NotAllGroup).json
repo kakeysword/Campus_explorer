@@ -1,0 +1,244 @@
+{
+	"title": "Simple transformations (not all group)",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_dept": "cpsc"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_title",
+				"count"
+			]
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": [
+				"sections_title",
+				"sections_id"
+			],
+			"APPLY": [
+				{
+					"count": {
+						"COUNT": "sections_instructor"
+					}
+				}
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_title": "comptn, progrmng",
+			"count": 12
+		},
+		{
+			"sections_title": "model comptn",
+			"count": 12
+		},
+		{
+			"sections_title": "sftwr constructn",
+			"count": 9
+		},
+		{
+			"sections_title": "intro comp sys",
+			"count": 8
+		},
+		{
+			"sections_title": "basic alg&data",
+			"count": 12
+		},
+		{
+			"sections_title": "dta&alg elec eng",
+			"count": 3
+		},
+		{
+			"sections_title": "basics comp syst",
+			"count": 3
+		},
+		{
+			"sections_title": "comptng life sci",
+			"count": 3
+		},
+		{
+			"sections_title": "num comp alg prb",
+			"count": 5
+		},
+		{
+			"sections_title": "num approx/discr",
+			"count": 5
+		},
+		{
+			"sections_title": "intr rel databse",
+			"count": 7
+		},
+		{
+			"sections_title": "intr sftwr eng",
+			"count": 9
+		},
+		{
+			"sections_title": "programmng langs",
+			"count": 6
+		},
+		{
+			"sections_title": "func & logic prg",
+			"count": 5
+		},
+		{
+			"sections_title": "comp hard&os",
+			"count": 7
+		},
+		{
+			"sections_title": "comp graphics",
+			"count": 8
+		},
+		{
+			"sections_title": "internet comp",
+			"count": 6
+		},
+		{
+			"sections_title": "softwr eng proj",
+			"count": 4
+		},
+		{
+			"sections_title": "intr alg dsgn&an",
+			"count": 8
+		},
+		{
+			"sections_title": "artificial intel",
+			"count": 8
+		},
+		{
+			"sections_title": "machine lrn mine",
+			"count": 6
+		},
+		{
+			"sections_title": "hum-com interact",
+			"count": 5
+		},
+		{
+			"sections_title": "adv rel databse",
+			"count": 4
+		},
+		{
+			"sections_title": "adv software eng",
+			"count": 6
+		},
+		{
+			"sections_title": "compiler constrc",
+			"count": 4
+		},
+		{
+			"sections_title": "adv opertng sysm",
+			"count": 2
+		},
+		{
+			"sections_title": "distrbt'd systms",
+			"count": 4
+		},
+		{
+			"sections_title": "parallel comput",
+			"count": 2
+		},
+		{
+			"sections_title": "adv alg dsgn&anl",
+			"count": 4
+		},
+		{
+			"sections_title": "theory comptg",
+			"count": 3
+		},
+		{
+			"sections_title": "intel systems",
+			"count": 4
+		},
+		{
+			"sections_title": "computer vision",
+			"count": 4
+		},
+		{
+			"sections_title": "comptr & society",
+			"count": 6
+		},
+		{
+			"sections_title": "hmn-cp interactn",
+			"count": 3
+		},
+		{
+			"sections_title": "alg in bioin",
+			"count": 5
+		},
+		{
+			"sections_title": "honours thesis",
+			"count": 3
+		},
+		{
+			"sections_title": "student seminar",
+			"count": 3
+		},
+		{
+			"sections_title": "fund alg dsgn&an",
+			"count": 4
+		},
+		{
+			"sections_title": "thry of automata",
+			"count": 3
+		},
+		{
+			"sections_title": "artif intell 1",
+			"count": 5
+		},
+		{
+			"sections_title": "computl ling 1",
+			"count": 2
+		},
+		{
+			"sections_title": "software eng",
+			"count": 3
+		},
+		{
+			"sections_title": "prog lang princ",
+			"count": 2
+		},
+		{
+			"sections_title": "intgrt sys desgn",
+			"count": 4
+		},
+		{
+			"sections_title": "comput robotics",
+			"count": 2
+		},
+		{
+			"sections_title": "para algs & arch",
+			"count": 3
+		},
+		{
+			"sections_title": "artif intell 2",
+			"count": 2
+		},
+		{
+			"sections_title": "comp comm protcl",
+			"count": 4
+		},
+		{
+			"sections_title": "machine learn i",
+			"count": 5
+		},
+		{
+			"sections_title": "phy user intfc",
+			"count": 2
+		},
+		{
+			"sections_title": "hmn-cmpt intract",
+			"count": 5
+		},
+		{
+			"sections_title": "info visualizatn",
+			"count": 2
+		},
+		{
+			"sections_title": "m.sc major essay",
+			"count": 1
+		}
+	]
+}

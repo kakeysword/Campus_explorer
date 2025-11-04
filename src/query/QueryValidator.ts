@@ -11,10 +11,6 @@ export default class QueryValidator extends Query {
 	private GROUP_KEYS: string[] = [];
 	private APPLY_KEYS: string[] = [];
 	private readonly MAX_KEYS: number = 3;
-	private static SECTS_M_FIELDS = ["year", "avg", "pass", "fail", "audit"];
-	private static SECTS_S_FIELDS = ["uuid", "id", "title", "instructor", "dept"];
-	private static ROOMS_M_FIELDS = ["lat", "lon", "seats"];
-	private static ROOMS_S_FIELDS = ["fullname", "shortname", "number", "name", "address", "type", "furniture", "href"];
 	private static APPLY_TOKEN = ["MAX", "MIN", "AVG", "SUM", "COUNT"]; // count is all, rest is num
 
 	public constructor(query: any) {
@@ -43,6 +39,10 @@ export default class QueryValidator extends Query {
 	}
 
 	private initValidation(): void {
+		if (typeof this.query !== "object" || this.query === null) {
+			throw new InsightError("query not object or missing");
+		}
+
 		if (Object.keys(this.query).length > this.MAX_KEYS) {
 			throw new InsightError("Incorrect number of keys");
 		}
