@@ -26,11 +26,9 @@ describe("InsightFacade", function () {
 
 	// Declare datasets used in tests. You should add more datasets like this!
 	let sections: string;
-
 	before(async function () {
 		// This block runs once and loads the datasets.
 		sections = await getContentFromArchives("oneEntry.zip");
-
 		// Just in case there is anything hanging around from a previous run of the test suite
 		await clearDisk();
 	});
@@ -120,15 +118,17 @@ describe("InsightFacade", function () {
 				expect(err).to.be.instanceOf(InsightError);
 			}
 		});
-		// it("should reject with an invalid kind", async function () {
-		// 	try {
-		// 		const smallDataset = await getContentFromArchives("smallDataset.zip");
-		// 		await facade.addDataset("ubc", smallDataset, InsightDatasetKind.Rooms);
-		// 		expect.fail("Should have thrown!");
-		// 	} catch (err) {
-		// 		expect(err).to.be.instanceOf(InsightError);
-		// 	}
-		// });
+
+		it("should accept with an InsightDatasetKind.Rooms", async function () {
+			try {
+				const smallDataset = await getContentFromArchives("campus.zip");
+				const result = await facade.addDataset("ubcRooms", smallDataset, InsightDatasetKind.Rooms);
+				expect(result).to.have.members(["ubcRooms"]);
+			} catch (err) {
+				expect.fail(`Should not have thrown! ${err}`);
+			}
+		});
+
 		it("should reject with an sections not in result key", async function () {
 			try {
 				const notInResult = await getContentFromArchives("sectionsNotInResult.zip");
