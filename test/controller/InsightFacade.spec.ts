@@ -441,7 +441,8 @@ describe("InsightFacade", function () {
 		it("[valid/updatedEbnfLogic(LessThan).json] ebnf less than", checkQuery);
 		it("[valid/updatedEbnfLogic(OrAnd).json] ebnf or and", checkQuery);
 		it("[valid/updatedSmallComplicatedValidQuery.json] small complicated query", checkQuery);
-		it("[valid/validDownOrderWithTieBreak.json] down order with tie break", checkQuery);
+		it("[valid/validDownOrderWithTieBreak.json] DOWN order with tie break", checkQuery);
+		it("[valid/tieBreakWithUp.json] UP order with tie break", checkQuery);
 		it("[valid/noOrder.json] no order", checkQuery);
 
 		// Valid transformations
