@@ -50,7 +50,6 @@ export default class InsightFacade implements IInsightFacade {
 
 		if (kind === "rooms") {
 			// <building_shortname, <dataset_key, value>>
-			let allBuildingInfo: Map<string, Map<string, any>>; // Building specific information
 			const allRoomsData = new Map<string, Set<Map<string, any>>>();
 
 			if (!data.files["index.htm"]) throw new InsightError("No index.html found");
@@ -87,7 +86,7 @@ export default class InsightFacade implements IInsightFacade {
 				}
 			}
 
-			allBuildingInfo = await this.getOnlyBuildingInformation(validBuildingTrs, hrefs);
+			const allBuildingInfo = await this.getOnlyBuildingInformation(validBuildingTrs, hrefs);
 
 			const buildingMap: Map<string, any> = new Map<string, any>();
 
@@ -182,7 +181,7 @@ export default class InsightFacade implements IInsightFacade {
 					}
 				} else if (classes.includes("views-field-field-room-capacity")) {
 					const seatsValue = this.getChildnodeValue(td);
-					if (seatsValue) currentRoomData.set("seats", seatsValue);
+					if (seatsValue && !Number.isNaN(seatsValue)) currentRoomData.set("seats", Number(seatsValue));
 				} else if (classes.includes("views-field-field-room-furniture")) {
 					const furnitureValue = this.getChildnodeValue(td);
 					if (furnitureValue) currentRoomData.set("furniture", furnitureValue);
@@ -446,7 +445,11 @@ export default class InsightFacade implements IInsightFacade {
 					newSection[newKeySuffix] = section[oldKey].toString();
 				} else {
 					// TODO: type check year before converting to type number
-					newSection[newKeySuffix] = Number(section[oldKey]);
+					const toNumeric = Number(section[oldKey]);
+					if (Number.isNaN(toNumeric)) {
+						return false;
+					}
+					newSection[newKeySuffix] = toNumeric;
 				}
 			}
 

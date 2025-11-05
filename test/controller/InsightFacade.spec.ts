@@ -469,5 +469,8 @@ describe("InsightFacade", function () {
 			checkQuery
 		);
 		it("[valid/simpleTransformations(MultipleApplyRules).json] simple transformations multiple rules", checkQuery);
+		// Valid rooms
+		it("[valid/validRooms.json] valid rooms", checkQuery);
+		it("[valid/roomsWithAllKeys.json] valid rooms with all keys", checkQuery);
 	});
 });
