@@ -176,6 +176,7 @@ export default class QueryParser extends Query {
 		}
 		return groups;
 	}
+
 	private keepGroupKeys(list: InsightResult[]): InsightResult {
 		const entry: InsightResult = {};
 		const groupBy = this.transformations.GROUP;
@@ -230,32 +231,59 @@ export default class QueryParser extends Query {
 	}
 
 	private max(key: string, list: InsightResult[]): number {
-		return list.reduce((max, item) => {
-			return Math.max(max, Number(item[key]));
-		}, Number.NEGATIVE_INFINITY);
+		let max = Number.NEGATIVE_INFINITY;
+
+		for (const item of list) {
+			const value = Number(item[key]);
+			if (!isNaN(value)) {
+				if (max === Number.NEGATIVE_INFINITY) {
+					max = value;
+				} else if (value > max) {
+					max = value;
+				}
+			}
+		}
+
+		return max;
 	}
 
 	private min(key: string, list: InsightResult[]): number {
-		return list.reduce((min, item) => {
-			return Math.min(min, Number(item[key]));
-		}, Number.POSITIVE_INFINITY);
+		let min = Number.POSITIVE_INFINITY;
+
+		for (const item of list) {
+			const value = Number(item[key]);
+			if (!isNaN(value)) {
+				if (min === Number.POSITIVE_INFINITY) {
+					min = value;
+				} else if (value < min) {
+					min = value;
+				}
+			}
+		}
+
+		return min;
 	}
 
 	private sum(key: string, list: InsightResult[]): number {
-		return Number(
-			list
-				.reduce((sum: number, item: InsightResult) => {
-					return sum + Number(item[key]);
-				}, 0)
-				.toFixed(2)
-		);
+		let total = new Decimal(0);
+
+		for (const item of list) {
+			const value = Number(item[key]);
+			if (!isNaN(value)) {
+				total = total.add(new Decimal(value));
+			}
+		}
+
+		return Number(total.toFixed(2));
 	}
 
 	private avg(key: string, list: InsightResult[]): number {
 		let total = new Decimal(0);
 
 		for (const entry of list) {
-			total = total.add(new Decimal(entry[key]));
+			if (entry[key] !== undefined && entry[key] !== null) {
+				total = total.add(new Decimal(entry[key]));
+			}
 		}
 
 		const avg = total.toNumber() / list.length;
@@ -294,6 +322,7 @@ export default class QueryParser extends Query {
 		}
 	}
 
+	//TODO: check if sorting is supposed to be case sensitive or not
 	private compare(a: any, b: any): number {
 		if (typeof a === "string") {
 			if (a.toLowerCase() < b.toLowerCase()) {

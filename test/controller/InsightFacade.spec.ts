@@ -315,44 +315,43 @@ describe("InsightFacade", function () {
 			}
 		});
 	});
+	async function checkQuery(this: Mocha.Context): Promise<void> {
+		if (!this.test) {
+			throw new Error(
+				"Invalid call to checkQuery." +
+					"Usage: 'checkQuery' must be passed as the second parameter of Mocha's it(..) function." +
+					"Do not invoke the function directly."
+			);
+		}
+		// Destructuring assignment to reduce property accesses
+		const { input, expected, errorExpected } = await loadTestQuery(this.test.title);
+		let result: InsightResult[] = []; // dummy value before being reassigned
+		try {
+			result = await facade.performQuery(input);
+		} catch (err) {
+			if (!errorExpected) {
+				expect.fail(`performQuery threw unexpected error: ${err}`);
+			}
+			if (expected === "InsightError") {
+				expect(err).to.be.instanceOf(InsightError);
+			} else if (expected === "ResultTooLargeError") {
+				expect(err).to.be.instanceOf(ResultTooLargeError);
+			}
+			return;
+		}
+		if (errorExpected) {
+			expect.fail(`performQuery resolved when it should have rejected with ${expected}`);
+		}
 
+		expect(result).to.deep.equal(expected);
+		return;
+	}
 	describe("PerformQuery", function () {
 		/**
 		 * Loads the TestQuery specified in the test name and asserts the behaviour of performQuery.
 		 *
 		 * Note: the 'this' parameter is automatically set by Mocha and contains information about the test.
 		 */
-		async function checkQuery(this: Mocha.Context): Promise<void> {
-			if (!this.test) {
-				throw new Error(
-					"Invalid call to checkQuery." +
-						"Usage: 'checkQuery' must be passed as the second parameter of Mocha's it(..) function." +
-						"Do not invoke the function directly."
-				);
-			}
-			// Destructuring assignment to reduce property accesses
-			const { input, expected, errorExpected } = await loadTestQuery(this.test.title);
-			let result: InsightResult[] = []; // dummy value before being reassigned
-			try {
-				result = await facade.performQuery(input);
-			} catch (err) {
-				if (!errorExpected) {
-					expect.fail(`performQuery threw unexpected error: ${err}`);
-				}
-				if (expected === "InsightError") {
-					expect(err).to.be.instanceOf(InsightError);
-				} else if (expected === "ResultTooLargeError") {
-					expect(err).to.be.instanceOf(ResultTooLargeError);
-				}
-				return;
-			}
-			if (errorExpected) {
-				expect.fail(`performQuery resolved when it should have rejected with ${expected}`);
-			}
-
-			expect(result).to.deep.equal(expected);
-			return;
-		}
 
 		before(async function () {
 			await clearDisk();
@@ -453,8 +452,43 @@ describe("InsightFacade", function () {
 		it("[valid/updatedEbnfLogic(LessThan).json] ebnf less than", checkQuery);
 		it("[valid/updatedEbnfLogic(OrAnd).json] ebnf or and", checkQuery);
 		it("[valid/updatedSmallComplicatedValidQuery.json] small complicated query", checkQuery);
-		it("[valid/validDownOrderWithTieBreak.json] down order with tie break", checkQuery);
+		it("[valid/validDownOrderWithTieBreak.json] DOWN order with tie break", checkQuery);
+		it("[valid/tieBreakWithUp.json] UP order with tie break", checkQuery);
 		it("[valid/noOrder.json] no order", checkQuery);
+		it("[valid/orderTieBreakerAllTheSame.json] order tie breaks all the same", checkQuery);
+	});
+
+	describe("PerformQueryMORE", function () {
+		/**
+		 * Loads the TestQuery specified in the test name and asserts the behaviour of performQuery.
+		 *
+		 * Note: the 'this' parameter is automatically set by Mocha and contains information about the test.
+		 */
+
+		before(async function () {
+			await clearDisk();
+			sections = await getContentFromArchives("pair.zip");
+			rooms = await getContentFromArchives("campus.zip");
+			facade = new InsightFacade();
+
+			// Add the datasets to InsightFacade once.
+			// Will *fail* if there is a problem reading ANY dataset.
+			await facade.listDatasets(); // just to initialize the data directory
+			const loadDatasetPromises: Promise<string[]>[] = [
+				facade.addDataset("sections", sections, InsightDatasetKind.Sections),
+				facade.addDataset("rooms", rooms, InsightDatasetKind.Rooms),
+			];
+
+			try {
+				await Promise.all(loadDatasetPromises);
+			} catch (err) {
+				throw new Error(`In PerformQuery Before hook, dataset(s) failed to be added. \n${err}`);
+			}
+		});
+
+		after(async function () {
+			await clearDisk();
+		});
 
 		// Valid transformations
 		it("[valid/simpleValidTransformations.json] simple transformations avg", checkQuery);
@@ -469,8 +503,13 @@ describe("InsightFacade", function () {
 			checkQuery
 		);
 		it("[valid/simpleTransformations(MultipleApplyRules).json] simple transformations multiple rules", checkQuery);
+
 		// Valid rooms
 		it("[valid/validRooms.json] valid rooms", checkQuery);
 		it("[valid/roomsWithAllKeys.json] valid rooms with all keys", checkQuery);
+
+		//SUM
+		it("[valid/allSectionsSum.json] all sections sum", checkQuery);
+		it("[valid/allRoomsSum.json] all rooms sum", checkQuery);
 	});
 });

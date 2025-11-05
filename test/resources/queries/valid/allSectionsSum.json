@@ -1,0 +1,534 @@
+{
+	"title": "all sections sum",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_dept": "cpsc"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_title",
+				"sections_id",
+				"yearSum",
+				"avgSum",
+				"passSum",
+				"failSum",
+				"auditSum"
+			]
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": [
+				"sections_title",
+				"sections_id"
+			],
+			"APPLY": [
+				{
+					"yearSum": {
+						"SUM": "sections_year"
+					}
+				},
+				{
+					"avgSum": {
+						"SUM": "sections_avg"
+					}
+				},
+				{
+					"passSum": {
+						"SUM": "sections_pass"
+					}
+				},
+				{
+					"failSum": {
+						"SUM": "sections_fail"
+					}
+				},
+				{
+					"auditSum": {
+						"SUM": "sections_audit"
+					}
+				}
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_title": "comptn, progrmng",
+			"sections_id": "110",
+			"yearSum": 115487,
+			"avgSum": 4315.79,
+			"passSum": 9952,
+			"failSum": 1576,
+			"auditSum": 14
+		},
+		{
+			"sections_title": "model comptn",
+			"sections_id": "121",
+			"yearSum": 120902,
+			"avgSum": 4608.02,
+			"passSum": 7676,
+			"failSum": 592,
+			"auditSum": 2
+		},
+		{
+			"sections_title": "sftwr constructn",
+			"sections_id": "210",
+			"yearSum": 91339,
+			"avgSum": 3403.46,
+			"passSum": 5640,
+			"failSum": 588,
+			"auditSum": 5
+		},
+		{
+			"sections_title": "intro comp sys",
+			"sections_id": "213",
+			"yearSum": 84704,
+			"avgSum": 3183.71,
+			"passSum": 5118,
+			"failSum": 354,
+			"auditSum": 2
+		},
+		{
+			"sections_title": "basic alg&data",
+			"sections_id": "221",
+			"yearSum": 102803,
+			"avgSum": 3873.43,
+			"passSum": 5558,
+			"failSum": 392,
+			"auditSum": 11
+		},
+		{
+			"sections_title": "dta&alg elec eng",
+			"sections_id": "259",
+			"yearSum": 19565,
+			"avgSum": 744.64,
+			"passSum": 1730,
+			"failSum": 144,
+			"auditSum": 2
+		},
+		{
+			"sections_title": "basics comp syst",
+			"sections_id": "261",
+			"yearSum": 15654,
+			"avgSum": 553.36,
+			"passSum": 878,
+			"failSum": 102,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "comptng life sci",
+			"sections_id": "301",
+			"yearSum": 27384,
+			"avgSum": 1145.72,
+			"passSum": 1450,
+			"failSum": 62,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "num comp alg prb",
+			"sections_id": "302",
+			"yearSum": 35199,
+			"avgSum": 1359.2,
+			"passSum": 774,
+			"failSum": 28,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "num approx/discr",
+			"sections_id": "303",
+			"yearSum": 35199,
+			"avgSum": 1309.7,
+			"passSum": 700,
+			"failSum": 46,
+			"auditSum": 2
+		},
+		{
+			"sections_title": "intr rel databse",
+			"sections_id": "304",
+			"yearSum": 80675,
+			"avgSum": 3128.23,
+			"passSum": 4876,
+			"failSum": 88,
+			"auditSum": 9
+		},
+		{
+			"sections_title": "intr sftwr eng",
+			"sections_id": "310",
+			"yearSum": 76767,
+			"avgSum": 3051.73,
+			"passSum": 4854,
+			"failSum": 84,
+			"auditSum": 3
+		},
+		{
+			"sections_title": "programmng langs",
+			"sections_id": "311",
+			"yearSum": 35199,
+			"avgSum": 1390.44,
+			"passSum": 982,
+			"failSum": 52,
+			"auditSum": 2
+		},
+		{
+			"sections_title": "func & logic prg",
+			"sections_id": "312",
+			"yearSum": 39115,
+			"avgSum": 1614.16,
+			"passSum": 1940,
+			"failSum": 26,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "comp hard&os",
+			"sections_id": "313",
+			"yearSum": 68943,
+			"avgSum": 2589.4,
+			"passSum": 3974,
+			"failSum": 252,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "comp graphics",
+			"sections_id": "314",
+			"yearSum": 53298,
+			"avgSum": 2073.03,
+			"passSum": 1676,
+			"failSum": 76,
+			"auditSum": 4
+		},
+		{
+			"sections_title": "internet comp",
+			"sections_id": "317",
+			"yearSum": 53298,
+			"avgSum": 1959.28,
+			"passSum": 2572,
+			"failSum": 140,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "softwr eng proj",
+			"sections_id": "319",
+			"yearSum": 35199,
+			"avgSum": 1521.28,
+			"passSum": 1022,
+			"failSum": 4,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "intr alg dsgn&an",
+			"sections_id": "320",
+			"yearSum": 65150,
+			"avgSum": 2313.12,
+			"passSum": 4546,
+			"failSum": 402,
+			"auditSum": 4
+		},
+		{
+			"sections_title": "artificial intel",
+			"sections_id": "322",
+			"yearSum": 61124,
+			"avgSum": 2266.48,
+			"passSum": 3092,
+			"failSum": 186,
+			"auditSum": 2
+		},
+		{
+			"sections_title": "machine lrn mine",
+			"sections_id": "340",
+			"yearSum": 39115,
+			"avgSum": 1513.82,
+			"passSum": 1668,
+			"failSum": 66,
+			"auditSum": 40
+		},
+		{
+			"sections_title": "hum-com interact",
+			"sections_id": "344",
+			"yearSum": 37212,
+			"avgSum": 1491,
+			"passSum": 1090,
+			"failSum": 16,
+			"auditSum": 3
+		},
+		{
+			"sections_title": "adv rel databse",
+			"sections_id": "404",
+			"yearSum": 53298,
+			"avgSum": 2006.77,
+			"passSum": 2378,
+			"failSum": 86,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "adv software eng",
+			"sections_id": "410",
+			"yearSum": 35199,
+			"avgSum": 1388,
+			"passSum": 1702,
+			"failSum": 16,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "compiler constrc",
+			"sections_id": "411",
+			"yearSum": 35199,
+			"avgSum": 1443.3,
+			"passSum": 412,
+			"failSum": 6,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "adv opertng sysm",
+			"sections_id": "415",
+			"yearSum": 39115,
+			"avgSum": 1418.58,
+			"passSum": 912,
+			"failSum": 86,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "distrbt'd systms",
+			"sections_id": "416",
+			"yearSum": 35199,
+			"avgSum": 1348.18,
+			"passSum": 746,
+			"failSum": 18,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "parallel comput",
+			"sections_id": "418",
+			"yearSum": 11740,
+			"avgSum": 483.04,
+			"passSum": 280,
+			"failSum": 6,
+			"auditSum": 2
+		},
+		{
+			"sections_title": "adv alg dsgn&anl",
+			"sections_id": "420",
+			"yearSum": 35199,
+			"avgSum": 1300.28,
+			"passSum": 772,
+			"failSum": 70,
+			"auditSum": 6
+		},
+		{
+			"sections_title": "theory comptg",
+			"sections_id": "421",
+			"yearSum": 35199,
+			"avgSum": 1348.36,
+			"passSum": 568,
+			"failSum": 22,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "intel systems",
+			"sections_id": "422",
+			"yearSum": 35199,
+			"avgSum": 1314.16,
+			"passSum": 522,
+			"failSum": 34,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "computer vision",
+			"sections_id": "425",
+			"yearSum": 35199,
+			"avgSum": 1330.7,
+			"passSum": 1246,
+			"failSum": 26,
+			"auditSum": 4
+		},
+		{
+			"sections_title": "comptr & society",
+			"sections_id": "430",
+			"yearSum": 43020,
+			"avgSum": 1702.58,
+			"passSum": 1566,
+			"failSum": 10,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "hmn-cp interactn",
+			"sections_id": "444",
+			"yearSum": 19558,
+			"avgSum": 788.38,
+			"passSum": 292,
+			"failSum": 2,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "alg in bioin",
+			"sections_id": "445",
+			"yearSum": 35199,
+			"avgSum": 1455.46,
+			"passSum": 412,
+			"failSum": 6,
+			"auditSum": 10
+		},
+		{
+			"sections_title": "honours thesis",
+			"sections_id": "449",
+			"yearSum": 31285,
+			"avgSum": 1446.06,
+			"passSum": 104,
+			"failSum": 2,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "student seminar",
+			"sections_id": "490",
+			"yearSum": 29388,
+			"avgSum": 1346.55,
+			"passSum": 192,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "fund alg dsgn&an",
+			"sections_id": "500",
+			"yearSum": 35199,
+			"avgSum": 1511.2,
+			"passSum": 356,
+			"failSum": 4,
+			"auditSum": 10
+		},
+		{
+			"sections_title": "thry of automata",
+			"sections_id": "501",
+			"yearSum": 23464,
+			"avgSum": 1077.3,
+			"passSum": 70,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "artif intell 1",
+			"sections_id": "502",
+			"yearSum": 27375,
+			"avgSum": 1161.48,
+			"passSum": 236,
+			"failSum": 0,
+			"auditSum": 4
+		},
+		{
+			"sections_title": "computl ling 1",
+			"sections_id": "503",
+			"yearSum": 23461,
+			"avgSum": 1057,
+			"passSum": 140,
+			"failSum": 2,
+			"auditSum": 4
+		},
+		{
+			"sections_title": "software eng",
+			"sections_id": "507",
+			"yearSum": 19557,
+			"avgSum": 874.42,
+			"passSum": 120,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "prog lang princ",
+			"sections_id": "509",
+			"yearSum": 19565,
+			"avgSum": 860.2,
+			"passSum": 100,
+			"failSum": 0,
+			"auditSum": 4
+		},
+		{
+			"sections_title": "intgrt sys desgn",
+			"sections_id": "513",
+			"yearSum": 31284,
+			"avgSum": 1323.14,
+			"passSum": 142,
+			"failSum": 4,
+			"auditSum": 2
+		},
+		{
+			"sections_title": "comput robotics",
+			"sections_id": "515",
+			"yearSum": 11738,
+			"avgSum": 490.78,
+			"passSum": 70,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "para algs & arch",
+			"sections_id": "521",
+			"yearSum": 27378,
+			"avgSum": 1190.82,
+			"passSum": 242,
+			"failSum": 2,
+			"auditSum": 2
+		},
+		{
+			"sections_title": "artif intell 2",
+			"sections_id": "522",
+			"yearSum": 15648,
+			"avgSum": 681.3,
+			"passSum": 102,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "comp comm protcl",
+			"sections_id": "527",
+			"yearSum": 15639,
+			"avgSum": 699.88,
+			"passSum": 118,
+			"failSum": 0,
+			"auditSum": 6
+		},
+		{
+			"sections_title": "machine learn i",
+			"sections_id": "540",
+			"yearSum": 31286,
+			"avgSum": 1373.92,
+			"passSum": 656,
+			"failSum": 0,
+			"auditSum": 73
+		},
+		{
+			"sections_title": "phy user intfc",
+			"sections_id": "543",
+			"yearSum": 23466,
+			"avgSum": 1029.4,
+			"passSum": 136,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "hmn-cmpt intract",
+			"sections_id": "544",
+			"yearSum": 35199,
+			"avgSum": 1517.6,
+			"passSum": 276,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_title": "info visualizatn",
+			"sections_id": "547",
+			"yearSum": 7829,
+			"avgSum": 354.3,
+			"passSum": 84,
+			"failSum": 0,
+			"auditSum": 6
+		},
+		{
+			"sections_title": "m.sc major essay",
+			"sections_id": "589",
+			"yearSum": 33199,
+			"avgSum": 1457.77,
+			"passSum": 41,
+			"failSum": 0,
+			"auditSum": 0
+		}
+	]
+}

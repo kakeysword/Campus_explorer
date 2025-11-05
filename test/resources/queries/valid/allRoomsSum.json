@@ -1,0 +1,98 @@
+{
+	"title": "all rooms sum",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"rooms_shortname": "*A*"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"rooms_shortname",
+				"latSum",
+				"lonSum",
+				"seatsSum"
+			],
+			"ORDER": "rooms_shortname"
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": [
+				"rooms_shortname"
+			],
+			"APPLY": [
+				{
+					"latSum": {
+						"SUM": "rooms_lat"
+					}
+				},
+				{
+					"lonSum": {
+						"SUM": "rooms_lon"
+					}
+				},
+				{
+					"seatsSum": {
+						"SUM": "rooms_seats"
+					}
+				}
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"rooms_shortname": "AERL",
+			"latSum": 49.26,
+			"lonSum": -123.25,
+			"seatsSum": 144
+		},
+		{
+			"rooms_shortname": "ALRD",
+			"latSum": 246.35,
+			"lonSum": -616.27,
+			"seatsSum": 228
+		},
+		{
+			"rooms_shortname": "ANGU",
+			"latSum": 1379.42,
+			"lonSum": -3451.1,
+			"seatsSum": 1546
+		},
+		{
+			"rooms_shortname": "ANSO",
+			"latSum": 197.08,
+			"lonSum": -493.03,
+			"seatsSum": 186
+		},
+		{
+			"rooms_shortname": "AUDX",
+			"latSum": 98.53,
+			"lonSum": -246.51,
+			"seatsSum": 41
+		},
+		{
+			"rooms_shortname": "IONA",
+			"latSum": 98.54,
+			"lonSum": -246.5,
+			"seatsSum": 150
+		},
+		{
+			"rooms_shortname": "LASR",
+			"latSum": 295.61,
+			"lonSum": -739.53,
+			"seatsSum": 325
+		},
+		{
+			"rooms_shortname": "MATH",
+			"latSum": 394.13,
+			"lonSum": -986.04,
+			"seatsSum": 495
+		},
+		{
+			"rooms_shortname": "MATX",
+			"latSum": 49.27,
+			"lonSum": -123.25,
+			"seatsSum": 106
+		}
+	]
+}
