@@ -136,7 +136,6 @@ export default class InsightFacade implements IInsightFacade {
 				}
 				dataset = allRoomsJSON;
 			}
-
 		} else if (kind === "sections") {
 			const filePromises = await this.loadSectionFiles(data);
 			const fileTexts = await Promise.all(filePromises);

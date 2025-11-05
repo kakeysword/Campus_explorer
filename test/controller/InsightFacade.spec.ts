@@ -348,11 +348,15 @@ describe("InsightFacade", function () {
 		before(async function () {
 			await clearDisk();
 			sections = await getContentFromArchives("pair.zip");
+			// const rooms = await getContentFromArchives("campus.zip");
+			const smallDataset = await getContentFromArchives("campus.zip");
 			facade = new InsightFacade();
+			await facade.addDataset("rooms", smallDataset, InsightDatasetKind.Rooms);
 
 			// Add the datasets to InsightFacade once.
 			// Will *fail* if there is a problem reading ANY dataset.
 			const loadDatasetPromises: Promise<string[]>[] = [
+				// facade.addDataset("rooms", smallDataset, InsightDatasetKind.Rooms),
 				facade.addDataset("sections", sections, InsightDatasetKind.Sections),
 			];
 
@@ -444,6 +448,7 @@ describe("InsightFacade", function () {
 		it("[valid/validDownOrderWithTieBreak.json] DOWN order with tie break", checkQuery);
 		it("[valid/tieBreakWithUp.json] UP order with tie break", checkQuery);
 		it("[valid/noOrder.json] no order", checkQuery);
+		it("[valid/orderTieBreakerAllTheSame.json] order tie breaks all the same", checkQuery);
 
 		// Valid transformations
 		it("[valid/simpleValidTransformations.json] simple transformations avg", checkQuery);
@@ -458,5 +463,9 @@ describe("InsightFacade", function () {
 			checkQuery
 		);
 		it("[valid/simpleTransformations(MultipleApplyRules).json] simple transformations multiple rules", checkQuery);
+
+		// Valid rooms
+		it("[valid/validRooms.json] valid rooms", checkQuery);
+		it("[valid/roomsWithAllKeys.json] valid rooms with all keys", checkQuery);
 	});
 });
