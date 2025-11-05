@@ -489,10 +489,9 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	// Private helper to load datasets from disk
-	public async loadDisk(): Promise<void> {
+	private async loadDisk(): Promise<void> {
 		// get ids of all current datasets in the data directory
-		const pathExists = await fs.pathExists(InsightFacade.path);
-		if (pathExists) {
+		if (await fs.pathExists(InsightFacade.path)) {
 			try {
 				const files = await fs.readdir(InsightFacade.path);
 				for (const file of files) this.listOfDatasetIDs.add(file.split(".")[0]);
@@ -523,10 +522,6 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async performQuery(query: unknown): Promise<InsightResult[]> {
-		if (typeof query !== "object" || query === null) {
-			throw new InsightError("query not object or missing");
-		}
-
 		const validation = new QueryValidator(query);
 		const id = validation.getId();
 

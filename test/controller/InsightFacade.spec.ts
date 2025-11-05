@@ -31,7 +31,6 @@ describe("InsightFacade", function () {
 	before(async function () {
 		// This block runs once and loads the datasets.
 		sections = await getContentFromArchives("oneEntry.zip");
-
 		// Just in case there is anything hanging around from a previous run of the test suite
 		await clearDisk();
 	});
@@ -448,20 +447,27 @@ describe("InsightFacade", function () {
 		it("[invalid/notInList.json] ID not in list", checkQuery);
 
 		// Valid query tests
-		it("[valid/validButSwitchedOrder.json] valid but order and where is switched", checkQuery);
-		it("[valid/ebnfLogic(Equal).json] ebnf equal", checkQuery);
-		it("[valid/ebnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
-		it("[valid/ebnfLogic(LessThan).json] ebnf less than", checkQuery);
-		it("[valid/ebnfLogic(OrAnd).json] ebnf or and", checkQuery);
-		it("[valid/smallComplicatedQuery.json] small complicated query", checkQuery);
+		it("[valid/UPDATEDValidOrderButSwitched.json] valid but order and where is switched", checkQuery);
+		it("[valid/updatedEbnfLogic(Equal).json] ebnf equal", checkQuery);
+		it("[valid/updatedEbnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
+		it("[valid/updatedEbnfLogic(LessThan).json] ebnf less than", checkQuery);
+		it("[valid/updatedEbnfLogic(OrAnd).json] ebnf or and", checkQuery);
+		it("[valid/updatedSmallComplicatedValidQuery.json] small complicated query", checkQuery);
+		it("[valid/validDownOrderWithTieBreak.json] down order with tie break", checkQuery);
+		it("[valid/noOrder.json] no order", checkQuery);
 
-		// Extra redundant valid cases
-		// it("[valid/simple.json] SELECT dept, avg WHERE avg > 97", checkQuery);
-		// it("[valid/validWildcard.json] Valid wildcard", checkQuery);
-		// it("[valid/validAnd.json] valid simple AND", checkQuery);
-		// it("[valid/complicatedQuery.json] complicated query", checkQuery);
-		// it("[valid/ebnfLogic(And).json] ebnf and", checkQuery);
-		// it("[valid/andWithAllKeys.json] ebnf and with all keys to check", checkQuery);
-		// it("[valid/smallComplexQuery.json] complex query small number of results", checkQuery);
+		// Valid transformations
+		it("[valid/simpleValidTransformations.json] simple transformations avg", checkQuery);
+		it("[valid/simpleValidTransformations(EmptyApply).json] simple transformations with empty apply", checkQuery);
+		it("[valid/simpleTransformations(Max).json] simple transformations max", checkQuery);
+		it("[valid/simpleTransformations(Min).json] simple min", checkQuery);
+		it("[valid/simpleTransformations(Sum).json] simple transformations sum", checkQuery);
+		it("[valid/simpleTransformations(CountNumber).json] simple transformations count number", checkQuery);
+		it("[valid/simpleTransformations(CountString).json] simple transformations count string", checkQuery);
+		it(
+			"[valid/simpleTransformations(NotAllGroup).json] simple transformations but columns only contain some of group",
+			checkQuery
+		);
+		it("[valid/simpleTransformations(MultipleApplyRules).json] simple transformations multiple rules", checkQuery);
 	});
 });
