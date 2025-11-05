@@ -47,11 +47,12 @@ export default class InsightFacade implements IInsightFacade {
 		} catch (err) {
 			throw new InsightError("Unzip was unsuccessful and threw " + err);
 		}
-		// <building_shortname, <dataset_key, value>>
-		let allBuildingInfo: Map<string, Map<string, any>>; // Building specific information
-		const allRoomsData = new Map<string, Set<Map<string, any>>>();
 
 		if (kind === "rooms") {
+			// <building_shortname, <dataset_key, value>>
+			let allBuildingInfo: Map<string, Map<string, any>>; // Building specific information
+			const allRoomsData = new Map<string, Set<Map<string, any>>>();
+
 			if (!data.files["index.htm"]) throw new InsightError("No index.html found");
 			const readIndex = data.files["index.htm"];
 			const indexData = await readIndex.async("text"); // html
@@ -488,9 +489,10 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	// Private helper to load datasets from disk
-	private async loadDisk(): Promise<void> {
+	public async loadDisk(): Promise<void> {
 		// get ids of all current datasets in the data directory
-		if (await fs.pathExists(InsightFacade.path)) {
+		const pathExists = await fs.pathExists(InsightFacade.path);
+		if (pathExists) {
 			try {
 				const files = await fs.readdir(InsightFacade.path);
 				for (const file of files) this.listOfDatasetIDs.add(file.split(".")[0]);

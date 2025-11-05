@@ -26,6 +26,7 @@ describe("InsightFacade", function () {
 
 	// Declare datasets used in tests. You should add more datasets like this!
 	let sections: string;
+	let rooms: string;
 
 	before(async function () {
 		// This block runs once and loads the datasets.
@@ -142,6 +143,14 @@ describe("InsightFacade", function () {
 			try {
 				const invalidJSON = await getContentFromArchives("invalidJSONFormat.zip");
 				await facade.addDataset("ubc", invalidJSON, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+		it("should reject with mismatched dataset and kind", async function () {
+			try {
+				await facade.addDataset("ubc", sections, InsightDatasetKind.Rooms);
 				expect.fail("Should have thrown!");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -349,12 +358,15 @@ describe("InsightFacade", function () {
 		before(async function () {
 			await clearDisk();
 			sections = await getContentFromArchives("pair.zip");
+			rooms = await getContentFromArchives("campus.zip");
 			facade = new InsightFacade();
 
 			// Add the datasets to InsightFacade once.
 			// Will *fail* if there is a problem reading ANY dataset.
+			await facade.listDatasets(); // just to initialize the data directory
 			const loadDatasetPromises: Promise<string[]>[] = [
 				facade.addDataset("sections", sections, InsightDatasetKind.Sections),
+				facade.addDataset("rooms", rooms, InsightDatasetKind.Rooms),
 			];
 
 			try {

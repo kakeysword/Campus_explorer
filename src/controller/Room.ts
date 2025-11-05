@@ -64,6 +64,7 @@ export default class Room {
 			seats: this.seats,
 			type: this.type,
 			furniture: this.furniture,
+			href: this.href,
 		};
 	}
 	// Helper that returns a Room object given partial building and room information
