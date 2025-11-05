@@ -265,12 +265,12 @@ export default class QueryParser extends Query {
 	}
 
 	private sum(key: string, list: InsightResult[]): number {
-		let total = 0;
+		let total = new Decimal(0);
 
 		for (const item of list) {
 			const value = Number(item[key]);
 			if (!isNaN(value)) {
-				total += value;
+				total = total.add(new Decimal(value));
 			}
 		}
 
