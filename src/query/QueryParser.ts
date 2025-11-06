@@ -30,7 +30,7 @@ export default class QueryParser extends Query {
 			this.sortResult();
 		}
 	}
-	//TODO: valid edge cases on incomplete dataset is sometimes not passing (some incomplete sections?)
+
 	public getResults(): InsightResult[] {
 		return this.results;
 	}
@@ -40,8 +40,13 @@ export default class QueryParser extends Query {
 		let results: Array<InsightResult> = [];
 		if (this.transformations !== null) {
 			for (const entry of this.dataset) {
-				if (this.fitFilter(this.where, entry)) {
-					results.push(entry);
+				if (Object.keys(this.where).length === 0) {
+					results = this.dataset;
+					break;
+				} else {
+					if (this.fitFilter(this.where, entry)) {
+						results.push(entry);
+					}
 				}
 			}
 			results = this.transform(results);
@@ -51,8 +56,12 @@ export default class QueryParser extends Query {
 			return results;
 		} else {
 			for (const entry of this.dataset) {
-				if (this.fitFilter(this.where, entry)) {
+				if (Object.keys(this.where).length === 0) {
 					results.push(this.getKeysInColumns(entry));
+				} else {
+					if (this.fitFilter(this.where, entry)) {
+						results.push(this.getKeysInColumns(entry));
+					}
 				}
 				if (results.length > QueryParser.MAX_QUERY_RESULT_SIZE) {
 					throw new ResultTooLargeError("Result is larger than 5000 entries");
@@ -95,8 +104,7 @@ export default class QueryParser extends Query {
 			}
 			return orResult;
 		}
-
-		return true;
+		throw new Error("SHOULD NOT OCCUR: FELL THROUGH FIT FILTER CODE");
 	}
 
 	private fitField(query: any, entry: any, field: string): Boolean {
