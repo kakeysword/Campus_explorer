@@ -241,7 +241,7 @@ export default class InsightFacade implements IInsightFacade {
 		hrefs: any[]
 	): Promise<Map<string, Map<string, any>>> {
 		const allBuildingInfo = new Map<string, Map<string, any>>();
-
+		const geoRequests: Promise<void>[] = [];
 		for (const tr of validBuildingTrs) {
 			const currentBuildingData = new Map<string, string>();
 			const buildingTDs: any[] = [];
@@ -256,7 +256,6 @@ export default class InsightFacade implements IInsightFacade {
 				const classes = classAttr.value.split(" ");
 				if (classes.length === 0) continue;
 
-				// --- Building Fullname + href ---
 				if (classes.includes("views-field-title")) {
 					const aElements: any[] = [];
 					this.getHTMLElements(td, "a", aElements);
@@ -280,23 +279,24 @@ export default class InsightFacade implements IInsightFacade {
 					const encodedAddress = encodeURIComponent(address);
 					const geoPath = InsightFacade.partialGeoPath + encodedAddress;
 
-					try {
-						const response = await fetch(geoPath);
-						if (!response.ok) throw new Error(`HTTP ${response.status}`);
-						const json = await response.json();
-
-						currentBuildingData.set("lat", json.lat);
-						currentBuildingData.set("lon", json.lon);
-					} catch (err) {
-						throw new InsightError(`Error retrieving geolocation for ${address}: ${err}`);
-					}
+					geoRequests.push(
+						fetch(geoPath)
+							.then(async (res) => {
+								if (!res.ok) throw new Error(`HTTP ${res.status}`);
+								const json = await res.json();
+								currentBuildingData.set("lat", json.lat);
+								currentBuildingData.set("lon", json.lon);
+							})
+							.catch((err) => {
+								throw new InsightError(`Geolocation failed for ${address}: ${err}`);
+							})
+					);
 				}
+				const key = currentBuildingData.get("shortname");
+				if (key) allBuildingInfo.set(key, currentBuildingData);
 			}
-
-			const key = currentBuildingData.get("shortname");
-			if (key) allBuildingInfo.set(key, currentBuildingData);
 		}
-
+		await Promise.all(geoRequests);
 		return allBuildingInfo;
 	}
 
