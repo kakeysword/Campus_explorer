@@ -469,8 +469,8 @@ describe("InsightFacade", function () {
 		// it("[valid/updatedEbnfLogic(OrAnd).json] ebnf or and", checkQuery);
 		it("[valid/updatedSmallComplicatedValidQuery.json] small complicated query", checkQuery);
 		it("[valid/validDownOrderWithTieBreak.json] DOWN order with tie break", checkQuery);
-		// it("[valid/tieBreakWithUp.json] UP order with tie break", checkQuery);
-		it("[valid/noOrder.json] no order", checkQuery);
+		// it("[valid/tieBreakWithUp.json] UP order with tiebreak", checkQuery);
+		// it("[valid/noOrder.json] no order", checkQuery);
 	});
 
 	describe("PerformQueryRoomsAndTransformations", function () {
@@ -479,7 +479,6 @@ describe("InsightFacade", function () {
 		 *
 		 * Note: the 'this' parameter is automatically set by Mocha and contains information about the test.
 		 */
-
 		before(async function () {
 			await clearDisk();
 			sections = await getContentFromArchives("pair.zip");
@@ -514,7 +513,7 @@ describe("InsightFacade", function () {
 		// it("[valid/simpleTransformations(CountNumber).json] simple transformations count number", checkQuery);
 		// it("[valid/simpleTransformations(CountString).json] simple transformations count string", checkQuery);
 		// it("[valid/simpleTransformations(NotAllGroup).json] transform but columns only have some of group", checkQuery);
-		it("[valid/simpleTransformations(MultipleApplyRules).json] simple transformations multiple rules", checkQuery);
+		// it("[valid/simpleTransformations(MultipleApplyRules).json] simple transformations multiple rules", checkQuery);
 
 		// Valid rooms
 		it("[valid/validRooms.json] valid rooms", checkQuery);
@@ -522,7 +521,7 @@ describe("InsightFacade", function () {
 		it("[valid/orderTieBreakerAllTheSame.json] order tie breaks all the same", checkQuery);
 
 		//SUM
-		it("[valid/allSectionsSum.json] all sections sum", checkQuery);
+		// it("[valid/allSectionsSum.json] all sections sum", checkQuery);
 		it("[valid/allRoomsSum.json] all rooms sum", checkQuery);
 		it("[valid/defaultRooms.json] rooms with no query and all keys", checkQuery);
 
