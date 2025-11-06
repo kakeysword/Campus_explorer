@@ -30,7 +30,7 @@ export default class QueryParser extends Query {
 			this.sortResult();
 		}
 	}
-	//TODO: valid edge cases on incomplete dataset is sometimes not passing (some incomplete sections?)
+
 	public getResults(): InsightResult[] {
 		return this.results;
 	}
@@ -40,8 +40,13 @@ export default class QueryParser extends Query {
 		let results: Array<InsightResult> = [];
 		if (this.transformations !== null) {
 			for (const entry of this.dataset) {
-				if (this.fitFilter(this.where, entry)) {
-					results.push(entry);
+				if (Object.keys(this.where).length === 0) {
+					results = this.dataset;
+					break;
+				} else {
+					if (this.fitFilter(this.where, entry)) {
+						results.push(entry);
+					}
 				}
 			}
 			results = this.transform(results);
@@ -51,8 +56,12 @@ export default class QueryParser extends Query {
 			return results;
 		} else {
 			for (const entry of this.dataset) {
-				if (this.fitFilter(this.where, entry)) {
+				if (Object.keys(this.where).length === 0) {
 					results.push(this.getKeysInColumns(entry));
+				} else {
+					if (this.fitFilter(this.where, entry)) {
+						results.push(this.getKeysInColumns(entry));
+					}
 				}
 				if (results.length > QueryParser.MAX_QUERY_RESULT_SIZE) {
 					throw new ResultTooLargeError("Result is larger than 5000 entries");
@@ -81,22 +90,20 @@ export default class QueryParser extends Query {
 		}
 
 		if (key === "AND") {
-			let andResult: Boolean = true;
-			for (let i = 0; i < query.AND.length; i++) {
-				andResult = this.fitFilter(query[key][i], entry) && andResult;
+			for (const field of query[key]) {
+				if (!this.fitFilter(field, entry)) return false;
 			}
-			return andResult;
+			return true;
 		}
 
 		if (key === "OR") {
-			let orResult: Boolean = false;
-			for (let i = 0; i < query.OR.length; i++) {
-				orResult = this.fitFilter(query[key][i], entry) || orResult;
+			for (const field of query[key]) {
+				if (this.fitFilter(field, entry)) return true;
 			}
-			return orResult;
+			return false;
 		}
 
-		return true;
+		throw new Error("SHOULD NOT OCCUR: FELL THROUGH FIT FILTER CODE");
 	}
 
 	private fitField(query: any, entry: any, field: string): Boolean {
@@ -152,75 +159,51 @@ export default class QueryParser extends Query {
 				const key = applyRule[name][applyToken];
 				entry[name] = this.calc(applyToken, key, group);
 			}
-			results.push(entry);
-		}
-		return this.keepColumnsKeys(results);
-	}
-
-	private keepColumnsKeys(list: InsightResult[]): InsightResult[] {
-		const results: InsightResult[] = [];
-		const groupBy = this.columns;
-		for (const item of list) {
-			const entry: InsightResult = {};
-			for (const key of groupBy) {
-				entry[key] = item[key];
-			}
-			results.push(entry);
+			results.push(this.keepColumnsKeys(entry));
 		}
 		return results;
 	}
 
+	private keepColumnsKeys(entry: InsightResult): InsightResult {
+		const newEntry: InsightResult = {};
+		for (const key of this.columns) {
+			newEntry[key] = entry[key];
+		}
+		return newEntry;
+	}
+
 	private group(list: InsightResult[]): InsightResult[][] {
-		let groups: InsightResult[][] = [];
+		const groupKeys = this.transformations.GROUP.map((g: string) => g.split("_", 2)[1]);
+		const map = new Map<string, InsightResult[]>();
 		for (const entry of list) {
-			if (this.alreadyInList(groups, entry)) {
-				groups = this.addToList(groups, entry);
-			} else {
-				groups.push([entry]);
-				if (groups.length > QueryParser.MAX_QUERY_RESULT_SIZE) {
+			const key = this.getValueKey(groupKeys, entry);
+			let group = map.get(key);
+			if (!group) {
+				group = [];
+				map.set(key, group);
+				if (map.size > QueryParser.MAX_QUERY_RESULT_SIZE) {
 					throw new ResultTooLargeError("Result is larger than 5000 entries");
 				}
 			}
+			group.push(entry);
 		}
-		return groups;
+		return Array.from(map.values());
+	}
+
+	private getValueKey(groupKeys: any, entry: InsightResult): string {
+		let valueKey = "";
+		for (const group of groupKeys) {
+			valueKey += entry[group];
+		}
+		return valueKey;
 	}
 
 	private keepGroupKeys(list: InsightResult[]): InsightResult {
 		const entry: InsightResult = {};
-		const groupBy = this.transformations.GROUP;
-		for (const key of groupBy) {
+		for (const key of this.transformations.GROUP) {
 			entry[key] = list[0][key.split("_")[1]];
 		}
 		return entry;
-	}
-
-	private addToList(groups: InsightResult[][], entry: InsightResult): InsightResult[][] {
-		for (const group of groups) {
-			if (this.checkQueryMatch(entry, group[0])) {
-				group.push(entry);
-			}
-		}
-		return groups;
-	}
-
-	private alreadyInList(groups: InsightResult[][], entry: InsightResult): boolean {
-		let results = false;
-		for (const group of groups) {
-			if (this.checkQueryMatch(entry, group[0])) {
-				results = true;
-			}
-		}
-		return results;
-	}
-	private checkQueryMatch(entryA: InsightResult, entryB: InsightResult): boolean {
-		const groupBy = this.transformations.GROUP;
-		let result = true;
-		for (const key of groupBy) {
-			if (entryA[key.split("_")[1]] !== entryB[key.split("_")[1]]) {
-				result = false;
-			}
-		}
-		return result;
 	}
 
 	private calc(applyToken: string, key: string, list: InsightResult[]): number {

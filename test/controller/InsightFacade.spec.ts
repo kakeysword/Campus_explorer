@@ -482,15 +482,15 @@ describe("InsightFacade", function () {
 		//Invalid Query
 		it("[invalid/tooManyEntries.json] Too many entries", checkQuery);
 		// Valid query tests
-		// it("[valid/UPDATEDValidOrderButSwitched.json] valid but order and where is switched", checkQuery);
-		// it("[valid/updatedEbnfLogic(Equal).json] ebnf equal", checkQuery);
-		// it("[valid/updatedEbnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
-		// it("[valid/updatedEbnfLogic(LessThan).json] ebnf less than", checkQuery);
-		// it("[valid/updatedEbnfLogic(OrAnd).json] ebnf or and", checkQuery);
+		it("[valid/UPDATEDValidOrderButSwitched.json] valid but order and where is switched", checkQuery);
+		it("[valid/updatedEbnfLogic(Equal).json] ebnf equal", checkQuery);
+		it("[valid/updatedEbnfLogic(GreaterThan).json] ebnf greater than", checkQuery);
+		it("[valid/updatedEbnfLogic(LessThan).json] ebnf less than", checkQuery);
+		it("[valid/updatedEbnfLogic(OrAnd).json] ebnf or and", checkQuery);
 		it("[valid/updatedSmallComplicatedValidQuery.json] small complicated query", checkQuery);
 		it("[valid/validDownOrderWithTieBreak.json] DOWN order with tie break", checkQuery);
-		// it("[valid/tieBreakWithUp.json] UP order with tiebreak", checkQuery);
-		// it("[valid/noOrder.json] no order", checkQuery);
+		it("[valid/tieBreakWithUp.json] UP order with tiebreak", checkQuery);
+		it("[valid/noOrder.json] no order", checkQuery);
 	});
 
 	describe("PerformQueryRoomsAndTransformations", function () {
@@ -499,6 +499,7 @@ describe("InsightFacade", function () {
 		 *
 		 * Note: the 'this' parameter is automatically set by Mocha and contains information about the test.
 		 */
+		this.timeout(100000);
 		before(async function () {
 			await clearDisk();
 			sections = await getContentFromArchives("pair.zip");
@@ -525,30 +526,30 @@ describe("InsightFacade", function () {
 		});
 
 		// Valid transformations
-		// it("[valid/simpleValidTransformations.json] simple transformations avg", checkQuery);
-		// it("[valid/simpleValidTransformations(EmptyApply).json] simple transformations with empty apply", checkQuery);
-		// it("[valid/simpleTransformations(Max).json] simple transformations max", checkQuery);
-		// it("[valid/simpleTransformations(Min).json] simple min", checkQuery);
-		// it("[valid/simpleTransformations(Sum).json] simple transformations sum", checkQuery);
-		// it("[valid/simpleTransformations(CountNumber).json] simple transformations count number", checkQuery);
-		// it("[valid/simpleTransformations(CountString).json] simple transformations count string", checkQuery);
-		// it("[valid/simpleTransformations(NotAllGroup).json] transform but columns only have some of group", checkQuery);
-		// it("[valid/simpleTransformations(MultipleApplyRules).json] simple transformations multiple rules", checkQuery);
+		it("[valid/simpleValidTransformations.json] simple transformations avg", checkQuery);
+		it("[valid/simpleValidTransformations(EmptyApply).json] simple transformations with empty apply", checkQuery);
+		it("[valid/simpleTransformations(Max).json] simple transformations max", checkQuery);
+		it("[valid/simpleTransformations(Min).json] simple min", checkQuery);
+		it("[valid/simpleTransformations(Sum).json] simple transformations sum", checkQuery);
+		it("[valid/simpleTransformations(CountNumber).json] simple transformations count number", checkQuery);
+		it("[valid/simpleTransformations(CountString).json] simple transformations count string", checkQuery);
+		it("[valid/simpleTransformations(NotAllGroup).json] transform but columns only have some of group", checkQuery);
+		it("[valid/simpleTransformations(MultipleApplyRules).json] simple transformations multiple rules", checkQuery);
 
 		// Valid rooms
 		it("[valid/validRooms.json] valid rooms", checkQuery);
 		it("[valid/roomsWithAllKeys.json] valid rooms with all keys", checkQuery);
 		it("[valid/orderTieBreakerAllTheSame.json] order tie breaks all the same", checkQuery);
 
-		//SUM
-		// it("[valid/allSectionsSum.json] all sections sum", checkQuery);
+		// SUM
+		it("[valid/allSectionsSum.json] all sections sum", checkQuery);
 		it("[valid/allRoomsSum.json] all rooms sum", checkQuery);
 		it("[valid/defaultRooms.json] rooms with no query and all keys", checkQuery);
 
 		// Long tests
-		// it("[invalid/sectionsNoWhereTooManyGroups.json] no Where too many transformation results", checkQuery);
-		// it("[valid/noWhereAllSum.json] no where all sum", checkQuery);
-		// it("[valid/bigTransformationsQuery(Sum).json] big query sum", checkQuery);
-		// it("[valid/bigTransformationsQuery(Sum).json] big query avg", checkQuery);
+		it("[invalid/sectionsNoWhereTooManyGroups.json] no Where too many transformation results", checkQuery);
+		it("[valid/noWhereAllSum.json] no where all sum", checkQuery);
+		it("[valid/bigTransformationsQuery(Sum).json] big query sum", checkQuery);
+		it("[valid/bigTransformationsQuery(Sum).json] big query avg", checkQuery);
 	});
 });
