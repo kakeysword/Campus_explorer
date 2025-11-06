@@ -51,7 +51,7 @@ export default class InsightFacade implements IInsightFacade {
 		if (kind === "rooms") {
 			// <building_shortname, <dataset_key, value>>
 			const allRoomsData = new Map<string, Set<Map<string, any>>>();
-			const document = await this.parseRoomsDataset(data); // type document
+			const document = await this.parseRoomsDataset(data);
 
 			const buildingTables: any[] = [];
 			this.getHTMLElements(document, "table", buildingTables);
