@@ -1,0 +1,3828 @@
+{
+	"title": "no where all sum",
+	"input": {
+		"WHERE": {},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_id",
+				"yearSum",
+				"avgSum",
+				"passSum",
+				"failSum",
+				"auditSum"
+			],
+			"ORDER": "sections_id"
+		},
+		"TRANSFORMATIONS": {
+			"GROUP": [
+				"sections_id"
+			],
+			"APPLY": [
+				{
+					"yearSum": {
+						"SUM": "sections_year"
+					}
+				},
+				{
+					"avgSum": {
+						"SUM": "sections_avg"
+					}
+				},
+				{
+					"passSum": {
+						"SUM": "sections_pass"
+					}
+				},
+				{
+					"failSum": {
+						"SUM": "sections_fail"
+					}
+				},
+				{
+					"auditSum": {
+						"SUM": "sections_audit"
+					}
+				}
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_id": "100",
+			"yearSum": 1921638,
+			"avgSum": 71718.62,
+			"passSum": 97622,
+			"failSum": 6056,
+			"auditSum": 302
+		},
+		{
+			"sections_id": "101",
+			"yearSum": 2810513,
+			"avgSum": 101946.28,
+			"passSum": 194025,
+			"failSum": 15232,
+			"auditSum": 427
+		},
+		{
+			"sections_id": "102",
+			"yearSum": 1928034,
+			"avgSum": 70102.83,
+			"passSum": 122128,
+			"failSum": 8784,
+			"auditSum": 289
+		},
+		{
+			"sections_id": "103",
+			"yearSum": 726717,
+			"avgSum": 26865.18,
+			"passSum": 31170,
+			"failSum": 2124,
+			"auditSum": 85
+		},
+		{
+			"sections_id": "104",
+			"yearSum": 376605,
+			"avgSum": 13685.02,
+			"passSum": 19880,
+			"failSum": 1974,
+			"auditSum": 40
+		},
+		{
+			"sections_id": "105",
+			"yearSum": 397158,
+			"avgSum": 14061.17,
+			"passSum": 25879,
+			"failSum": 2418,
+			"auditSum": 49
+		},
+		{
+			"sections_id": "106",
+			"yearSum": 62829,
+			"avgSum": 2380.25,
+			"passSum": 2331,
+			"failSum": 102,
+			"auditSum": 7
+		},
+		{
+			"sections_id": "107",
+			"yearSum": 92667,
+			"avgSum": 3595.03,
+			"passSum": 2474,
+			"failSum": 36,
+			"auditSum": 18
+		},
+		{
+			"sections_id": "108",
+			"yearSum": 113433,
+			"avgSum": 4404.95,
+			"passSum": 1934,
+			"failSum": 52,
+			"auditSum": 20
+		},
+		{
+			"sections_id": "109",
+			"yearSum": 79573,
+			"avgSum": 3288.02,
+			"passSum": 1193,
+			"failSum": 16,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "110",
+			"yearSum": 1105877,
+			"avgSum": 40938.87,
+			"passSum": 66374,
+			"failSum": 3550,
+			"auditSum": 106
+		},
+		{
+			"sections_id": "111",
+			"yearSum": 810981,
+			"avgSum": 30643.85,
+			"passSum": 29067,
+			"failSum": 1550,
+			"auditSum": 57
+		},
+		{
+			"sections_id": "112",
+			"yearSum": 2193542,
+			"avgSum": 79153.55,
+			"passSum": 96340,
+			"failSum": 4544,
+			"auditSum": 34
+		},
+		{
+			"sections_id": "113",
+			"yearSum": 264102,
+			"avgSum": 9822.75,
+			"passSum": 5250,
+			"failSum": 164,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "114",
+			"yearSum": 183150,
+			"avgSum": 6770.66,
+			"passSum": 34240,
+			"failSum": 1101,
+			"auditSum": 19
+		},
+		{
+			"sections_id": "115",
+			"yearSum": 43367,
+			"avgSum": 1681.93,
+			"passSum": 566,
+			"failSum": 2,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "116",
+			"yearSum": 88844,
+			"avgSum": 3218.36,
+			"passSum": 7168,
+			"failSum": 463,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "117",
+			"yearSum": 57244,
+			"avgSum": 2220.48,
+			"passSum": 1284,
+			"failSum": 108,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "118",
+			"yearSum": 88973,
+			"avgSum": 3376.13,
+			"passSum": 11896,
+			"failSum": 695,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "119",
+			"yearSum": 41615,
+			"avgSum": 1671.99,
+			"passSum": 1294,
+			"failSum": 54,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "120",
+			"yearSum": 328154,
+			"avgSum": 12055.49,
+			"passSum": 18741,
+			"failSum": 1362,
+			"auditSum": 43
+		},
+		{
+			"sections_id": "121",
+			"yearSum": 732212,
+			"avgSum": 25673.53,
+			"passSum": 78492,
+			"failSum": 8374,
+			"auditSum": 34
+		},
+		{
+			"sections_id": "122",
+			"yearSum": 313847,
+			"avgSum": 11580.63,
+			"passSum": 10046,
+			"failSum": 602,
+			"auditSum": 31
+		},
+		{
+			"sections_id": "123",
+			"yearSum": 269011,
+			"avgSum": 9739.4,
+			"passSum": 24118,
+			"failSum": 1914,
+			"auditSum": 14
+		},
+		{
+			"sections_id": "125",
+			"yearSum": 104364,
+			"avgSum": 3896.21,
+			"passSum": 3118,
+			"failSum": 276,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "126",
+			"yearSum": 3915,
+			"avgSum": 148.3,
+			"passSum": 40,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "127",
+			"yearSum": 3915,
+			"avgSum": 169.32,
+			"passSum": 76,
+			"failSum": 0,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "130",
+			"yearSum": 23592,
+			"avgSum": 984.4,
+			"passSum": 496,
+			"failSum": 2,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "131",
+			"yearSum": 43029,
+			"avgSum": 1728.14,
+			"passSum": 784,
+			"failSum": 18,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "135",
+			"yearSum": 35199,
+			"avgSum": 1453.06,
+			"passSum": 233,
+			"failSum": 2,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "140",
+			"yearSum": 327490,
+			"avgSum": 12002.59,
+			"passSum": 27058,
+			"failSum": 318,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "141",
+			"yearSum": 53184,
+			"avgSum": 2181.09,
+			"passSum": 741,
+			"failSum": 8,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "148",
+			"yearSum": 36035,
+			"avgSum": 1214.15,
+			"passSum": 712,
+			"failSum": 34,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "149",
+			"yearSum": 35199,
+			"avgSum": 1545.84,
+			"passSum": 108,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "150",
+			"yearSum": 406338,
+			"avgSum": 14555.01,
+			"passSum": 9246,
+			"failSum": 406,
+			"auditSum": 18
+		},
+		{
+			"sections_id": "151",
+			"yearSum": 90869,
+			"avgSum": 3256.35,
+			"passSum": 2564,
+			"failSum": 142,
+			"auditSum": 14
+		},
+		{
+			"sections_id": "152",
+			"yearSum": 127691,
+			"avgSum": 4211.78,
+			"passSum": 11248,
+			"failSum": 1774,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "153",
+			"yearSum": 62576,
+			"avgSum": 2426.78,
+			"passSum": 3096,
+			"failSum": 146,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "154",
+			"yearSum": 43483,
+			"avgSum": 1527.82,
+			"passSum": 8710,
+			"failSum": 802,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "155",
+			"yearSum": 62576,
+			"avgSum": 2241.28,
+			"passSum": 902,
+			"failSum": 132,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "157",
+			"yearSum": 29878,
+			"avgSum": 1056.72,
+			"passSum": 4466,
+			"failSum": 312,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "158",
+			"yearSum": 15887,
+			"avgSum": 535.3,
+			"passSum": 2584,
+			"failSum": 348,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "159",
+			"yearSum": 66250,
+			"avgSum": 2544.38,
+			"passSum": 3076,
+			"failSum": 16,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "160",
+			"yearSum": 118888,
+			"avgSum": 4470.03,
+			"passSum": 13432,
+			"failSum": 1948,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "161",
+			"yearSum": 39362,
+			"avgSum": 1631.1,
+			"passSum": 2302,
+			"failSum": 2,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "163",
+			"yearSum": 35199,
+			"avgSum": 1587.98,
+			"passSum": 288,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "164",
+			"yearSum": 53298,
+			"avgSum": 2384.81,
+			"passSum": 534,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "167",
+			"yearSum": 35199,
+			"avgSum": 1555.66,
+			"passSum": 202,
+			"failSum": 2,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "170",
+			"yearSum": 114763,
+			"avgSum": 4382.78,
+			"passSum": 12994,
+			"failSum": 1238,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "171",
+			"yearSum": 7829,
+			"avgSum": 268.82,
+			"passSum": 194,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "172",
+			"yearSum": 15660,
+			"avgSum": 513.4,
+			"passSum": 424,
+			"failSum": 78,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "173",
+			"yearSum": 3915,
+			"avgSum": 148.66,
+			"passSum": 68,
+			"failSum": 4,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "178",
+			"yearSum": 3915,
+			"avgSum": 145.52,
+			"passSum": 64,
+			"failSum": 10,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "180",
+			"yearSum": 240270,
+			"avgSum": 7775.48,
+			"passSum": 10820,
+			"failSum": 1804,
+			"auditSum": 11
+		},
+		{
+			"sections_id": "182",
+			"yearSum": 7831,
+			"avgSum": 293.3,
+			"passSum": 228,
+			"failSum": 14,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "183",
+			"yearSum": 57326,
+			"avgSum": 2149.63,
+			"passSum": 2196,
+			"failSum": 66,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "184",
+			"yearSum": 209312,
+			"avgSum": 6616.24,
+			"passSum": 11010,
+			"failSum": 1916,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "190",
+			"yearSum": 98953,
+			"avgSum": 3446.4,
+			"passSum": 2756,
+			"failSum": 270,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "191",
+			"yearSum": 55924,
+			"avgSum": 2070.69,
+			"passSum": 1608,
+			"failSum": 100,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "200",
+			"yearSum": 1996801,
+			"avgSum": 73813.39,
+			"passSum": 115192,
+			"failSum": 7031,
+			"auditSum": 245
+		},
+		{
+			"sections_id": "201",
+			"yearSum": 1499666,
+			"avgSum": 55683.31,
+			"passSum": 56041,
+			"failSum": 2622,
+			"auditSum": 152
+		},
+		{
+			"sections_id": "202",
+			"yearSum": 627433,
+			"avgSum": 23699.14,
+			"passSum": 35664,
+			"failSum": 1271,
+			"auditSum": 65
+		},
+		{
+			"sections_id": "203",
+			"yearSum": 284727,
+			"avgSum": 10738.81,
+			"passSum": 12930,
+			"failSum": 774,
+			"auditSum": 15
+		},
+		{
+			"sections_id": "204",
+			"yearSum": 271565,
+			"avgSum": 10250.55,
+			"passSum": 12546,
+			"failSum": 294,
+			"auditSum": 16
+		},
+		{
+			"sections_id": "205",
+			"yearSum": 232964,
+			"avgSum": 9068.4,
+			"passSum": 20330,
+			"failSum": 894,
+			"auditSum": 5
+		},
+		{
+			"sections_id": "206",
+			"yearSum": 198726,
+			"avgSum": 7867,
+			"passSum": 5148,
+			"failSum": 72,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "207",
+			"yearSum": 194921,
+			"avgSum": 7424.33,
+			"passSum": 7133,
+			"failSum": 420,
+			"auditSum": 28
+		},
+		{
+			"sections_id": "208",
+			"yearSum": 147558,
+			"avgSum": 5565.84,
+			"passSum": 8130,
+			"failSum": 448,
+			"auditSum": 18
+		},
+		{
+			"sections_id": "209",
+			"yearSum": 96028,
+			"avgSum": 3606.49,
+			"passSum": 6036,
+			"failSum": 184,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "210",
+			"yearSum": 1059975,
+			"avgSum": 40305.05,
+			"passSum": 39226,
+			"failSum": 1852,
+			"auditSum": 101
+		},
+		{
+			"sections_id": "211",
+			"yearSum": 465733,
+			"avgSum": 18010.69,
+			"passSum": 13676,
+			"failSum": 566,
+			"auditSum": 27
+		},
+		{
+			"sections_id": "212",
+			"yearSum": 229749,
+			"avgSum": 8912.91,
+			"passSum": 2784,
+			"failSum": 44,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "213",
+			"yearSum": 330477,
+			"avgSum": 12621.96,
+			"passSum": 13106,
+			"failSum": 640,
+			"auditSum": 18
+		},
+		{
+			"sections_id": "214",
+			"yearSum": 43015,
+			"avgSum": 1698.46,
+			"passSum": 372,
+			"failSum": 4,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "215",
+			"yearSum": 332148,
+			"avgSum": 12376.51,
+			"passSum": 11300,
+			"failSum": 976,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "216",
+			"yearSum": 31291,
+			"avgSum": 1135,
+			"passSum": 612,
+			"failSum": 54,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "217",
+			"yearSum": 290634,
+			"avgSum": 10564.93,
+			"passSum": 15536,
+			"failSum": 604,
+			"auditSum": 18
+		},
+		{
+			"sections_id": "218",
+			"yearSum": 210071,
+			"avgSum": 7429.15,
+			"passSum": 10476,
+			"failSum": 950,
+			"auditSum": 14
+		},
+		{
+			"sections_id": "219",
+			"yearSum": 15887,
+			"avgSum": 637.38,
+			"passSum": 432,
+			"failSum": 14,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "220",
+			"yearSum": 802739,
+			"avgSum": 29801.57,
+			"passSum": 26706,
+			"failSum": 1351,
+			"auditSum": 51
+		},
+		{
+			"sections_id": "221",
+			"yearSum": 890501,
+			"avgSum": 32851.94,
+			"passSum": 39944,
+			"failSum": 2544,
+			"auditSum": 41
+		},
+		{
+			"sections_id": "222",
+			"yearSum": 432309,
+			"avgSum": 15976.42,
+			"passSum": 11632,
+			"failSum": 500,
+			"auditSum": 29
+		},
+		{
+			"sections_id": "223",
+			"yearSum": 305605,
+			"avgSum": 11455.15,
+			"passSum": 8510,
+			"failSum": 212,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "224",
+			"yearSum": 181427,
+			"avgSum": 6840.08,
+			"passSum": 4864,
+			"failSum": 292,
+			"auditSum": 15
+		},
+		{
+			"sections_id": "225",
+			"yearSum": 183406,
+			"avgSum": 6929.49,
+			"passSum": 4788,
+			"failSum": 316,
+			"auditSum": 24
+		},
+		{
+			"sections_id": "226",
+			"yearSum": 123359,
+			"avgSum": 4726.15,
+			"passSum": 3268,
+			"failSum": 126,
+			"auditSum": 31
+		},
+		{
+			"sections_id": "227",
+			"yearSum": 248603,
+			"avgSum": 9409.7,
+			"passSum": 7672,
+			"failSum": 220,
+			"auditSum": 35
+		},
+		{
+			"sections_id": "228",
+			"yearSum": 43028,
+			"avgSum": 1686.54,
+			"passSum": 2598,
+			"failSum": 36,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "229",
+			"yearSum": 15887,
+			"avgSum": 663.47,
+			"passSum": 360,
+			"failSum": 6,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "230",
+			"yearSum": 289526,
+			"avgSum": 11163.51,
+			"passSum": 14882,
+			"failSum": 466,
+			"auditSum": 19
+		},
+		{
+			"sections_id": "231",
+			"yearSum": 283916,
+			"avgSum": 10337.55,
+			"passSum": 10308,
+			"failSum": 534,
+			"auditSum": 26
+		},
+		{
+			"sections_id": "232",
+			"yearSum": 92651,
+			"avgSum": 3282.97,
+			"passSum": 2924,
+			"failSum": 240,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "233",
+			"yearSum": 176133,
+			"avgSum": 6354.5,
+			"passSum": 18510,
+			"failSum": 3382,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "234",
+			"yearSum": 183214,
+			"avgSum": 6862.28,
+			"passSum": 11022,
+			"failSum": 568,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "235",
+			"yearSum": 342252,
+			"avgSum": 12827.42,
+			"passSum": 19682,
+			"failSum": 108,
+			"auditSum": 21
+		},
+		{
+			"sections_id": "236",
+			"yearSum": 7829,
+			"avgSum": 283.44,
+			"passSum": 232,
+			"failSum": 20,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "238",
+			"yearSum": 45250,
+			"avgSum": 1707.12,
+			"passSum": 2148,
+			"failSum": 18,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "239",
+			"yearSum": 31290,
+			"avgSum": 1181.22,
+			"passSum": 546,
+			"failSum": 12,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "240",
+			"yearSum": 197356,
+			"avgSum": 7460.51,
+			"passSum": 7916,
+			"failSum": 178,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "241",
+			"yearSum": 270041,
+			"avgSum": 10027.43,
+			"passSum": 6625,
+			"failSum": 444,
+			"auditSum": 17
+		},
+		{
+			"sections_id": "243",
+			"yearSum": 23475,
+			"avgSum": 1004.02,
+			"passSum": 1534,
+			"failSum": 10,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "244",
+			"yearSum": 86067,
+			"avgSum": 3267.36,
+			"passSum": 2817,
+			"failSum": 154,
+			"auditSum": 5
+		},
+		{
+			"sections_id": "245",
+			"yearSum": 53675,
+			"avgSum": 1920.85,
+			"passSum": 1964,
+			"failSum": 22,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "249",
+			"yearSum": 27389,
+			"avgSum": 1221.14,
+			"passSum": 192,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "250",
+			"yearSum": 527250,
+			"avgSum": 19870.36,
+			"passSum": 17383,
+			"failSum": 487,
+			"auditSum": 35
+		},
+		{
+			"sections_id": "251",
+			"yearSum": 249874,
+			"avgSum": 9130.22,
+			"passSum": 13734,
+			"failSum": 616,
+			"auditSum": 24
+		},
+		{
+			"sections_id": "252",
+			"yearSum": 68613,
+			"avgSum": 2565.24,
+			"passSum": 3398,
+			"failSum": 84,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "253",
+			"yearSum": 157013,
+			"avgSum": 5516.82,
+			"passSum": 12214,
+			"failSum": 894,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "254",
+			"yearSum": 7831,
+			"avgSum": 313.68,
+			"passSum": 200,
+			"failSum": 6,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "255",
+			"yearSum": 190088,
+			"avgSum": 6691.89,
+			"passSum": 10370,
+			"failSum": 922,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "256",
+			"yearSum": 71085,
+			"avgSum": 2543.8,
+			"passSum": 5182,
+			"failSum": 426,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "257",
+			"yearSum": 120797,
+			"avgSum": 4198.73,
+			"passSum": 4266,
+			"failSum": 462,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "259",
+			"yearSum": 46958,
+			"avgSum": 1837.1,
+			"passSum": 2460,
+			"failSum": 160,
+			"auditSum": 5
+		},
+		{
+			"sections_id": "260",
+			"yearSum": 421672,
+			"avgSum": 15708.88,
+			"passSum": 23806,
+			"failSum": 902,
+			"auditSum": 42
+		},
+		{
+			"sections_id": "261",
+			"yearSum": 102192,
+			"avgSum": 3901.51,
+			"passSum": 5391,
+			"failSum": 143,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "262",
+			"yearSum": 113748,
+			"avgSum": 4406.94,
+			"passSum": 3942,
+			"failSum": 64,
+			"auditSum": 3
+		},
+		{
+			"sections_id": "263",
+			"yearSum": 35199,
+			"avgSum": 1195.34,
+			"passSum": 774,
+			"failSum": 68,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "264",
+			"yearSum": 37460,
+			"avgSum": 1230.6,
+			"passSum": 1966,
+			"failSum": 300,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "265",
+			"yearSum": 11742,
+			"avgSum": 524,
+			"passSum": 144,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "270",
+			"yearSum": 104058,
+			"avgSum": 4064.17,
+			"passSum": 3984,
+			"failSum": 130,
+			"auditSum": 18
+		},
+		{
+			"sections_id": "271",
+			"yearSum": 35207,
+			"avgSum": 1481.6,
+			"passSum": 276,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "272",
+			"yearSum": 35207,
+			"avgSum": 1444.94,
+			"passSum": 270,
+			"failSum": 4,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "273",
+			"yearSum": 54773,
+			"avgSum": 2181.84,
+			"passSum": 762,
+			"failSum": 12,
+			"auditSum": 7
+		},
+		{
+			"sections_id": "274",
+			"yearSum": 31292,
+			"avgSum": 1314.28,
+			"passSum": 214,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "275",
+			"yearSum": 79636,
+			"avgSum": 3033.25,
+			"passSum": 1892,
+			"failSum": 20,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "276",
+			"yearSum": 11744,
+			"avgSum": 449.52,
+			"passSum": 148,
+			"failSum": 2,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "278",
+			"yearSum": 59220,
+			"avgSum": 2079.34,
+			"passSum": 6456,
+			"failSum": 462,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "279",
+			"yearSum": 332848,
+			"avgSum": 13901.88,
+			"passSum": 5572,
+			"failSum": 76,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "280",
+			"yearSum": 151254,
+			"avgSum": 5438.68,
+			"passSum": 4024,
+			"failSum": 240,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "281",
+			"yearSum": 98721,
+			"avgSum": 3727.32,
+			"passSum": 2186,
+			"failSum": 50,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "282",
+			"yearSum": 35207,
+			"avgSum": 1254.32,
+			"passSum": 386,
+			"failSum": 16,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "284",
+			"yearSum": 17669,
+			"avgSum": 695.87,
+			"passSum": 1738,
+			"failSum": 22,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "285",
+			"yearSum": 3915,
+			"avgSum": 134.5,
+			"passSum": 82,
+			"failSum": 6,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "290",
+			"yearSum": 189331,
+			"avgSum": 7043,
+			"passSum": 15856,
+			"failSum": 980,
+			"auditSum": 24
+		},
+		{
+			"sections_id": "291",
+			"yearSum": 144725,
+			"avgSum": 5435.55,
+			"passSum": 12862,
+			"failSum": 349,
+			"auditSum": 27
+		},
+		{
+			"sections_id": "292",
+			"yearSum": 351364,
+			"avgSum": 12952.83,
+			"passSum": 12902,
+			"failSum": 428,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "293",
+			"yearSum": 267832,
+			"avgSum": 9269.57,
+			"passSum": 15421,
+			"failSum": 1667,
+			"auditSum": 24
+		},
+		{
+			"sections_id": "294",
+			"yearSum": 267948,
+			"avgSum": 9700.23,
+			"passSum": 15933,
+			"failSum": 706,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "295",
+			"yearSum": 186854,
+			"avgSum": 6773.91,
+			"passSum": 11291,
+			"failSum": 108,
+			"auditSum": 38
+		},
+		{
+			"sections_id": "296",
+			"yearSum": 235907,
+			"avgSum": 8996.57,
+			"passSum": 12326,
+			"failSum": 40,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "298",
+			"yearSum": 149870,
+			"avgSum": 5610.39,
+			"passSum": 11764,
+			"failSum": 586,
+			"auditSum": 28
+		},
+		{
+			"sections_id": "300",
+			"yearSum": 1064619,
+			"avgSum": 40961.22,
+			"passSum": 32162,
+			"failSum": 1826,
+			"auditSum": 165
+		},
+		{
+			"sections_id": "301",
+			"yearSum": 1196078,
+			"avgSum": 46362.73,
+			"passSum": 48472,
+			"failSum": 1780,
+			"auditSum": 123
+		},
+		{
+			"sections_id": "302",
+			"yearSum": 1080060,
+			"avgSum": 40998.63,
+			"passSum": 50476,
+			"failSum": 2440,
+			"auditSum": 116
+		},
+		{
+			"sections_id": "303",
+			"yearSum": 866926,
+			"avgSum": 33997.68,
+			"passSum": 20443,
+			"failSum": 538,
+			"auditSum": 30
+		},
+		{
+			"sections_id": "304",
+			"yearSum": 597432,
+			"avgSum": 22995.92,
+			"passSum": 23308,
+			"failSum": 872,
+			"auditSum": 35
+		},
+		{
+			"sections_id": "305",
+			"yearSum": 618374,
+			"avgSum": 24540.32,
+			"passSum": 14011,
+			"failSum": 398,
+			"auditSum": 37
+		},
+		{
+			"sections_id": "306",
+			"yearSum": 415618,
+			"avgSum": 16310.77,
+			"passSum": 14630,
+			"failSum": 218,
+			"auditSum": 35
+		},
+		{
+			"sections_id": "307",
+			"yearSum": 474952,
+			"avgSum": 17857.49,
+			"passSum": 20660,
+			"failSum": 1199,
+			"auditSum": 21
+		},
+		{
+			"sections_id": "308",
+			"yearSum": 191678,
+			"avgSum": 7497.44,
+			"passSum": 4276,
+			"failSum": 140,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "309",
+			"yearSum": 287550,
+			"avgSum": 11183.21,
+			"passSum": 6228,
+			"failSum": 224,
+			"auditSum": 22
+		},
+		{
+			"sections_id": "310",
+			"yearSum": 775910,
+			"avgSum": 30195.17,
+			"passSum": 31648,
+			"failSum": 1102,
+			"auditSum": 68
+		},
+		{
+			"sections_id": "311",
+			"yearSum": 668637,
+			"avgSum": 25930.14,
+			"passSum": 22862,
+			"failSum": 734,
+			"auditSum": 40
+		},
+		{
+			"sections_id": "312",
+			"yearSum": 503924,
+			"avgSum": 19780.86,
+			"passSum": 12672,
+			"failSum": 596,
+			"auditSum": 28
+		},
+		{
+			"sections_id": "313",
+			"yearSum": 296265,
+			"avgSum": 11509.38,
+			"passSum": 9226,
+			"failSum": 360,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "314",
+			"yearSum": 586534,
+			"avgSum": 22105.97,
+			"passSum": 30580,
+			"failSum": 767,
+			"auditSum": 30
+		},
+		{
+			"sections_id": "315",
+			"yearSum": 661629,
+			"avgSum": 24783.79,
+			"passSum": 26099,
+			"failSum": 772,
+			"auditSum": 20
+		},
+		{
+			"sections_id": "316",
+			"yearSum": 587430,
+			"avgSum": 23222.65,
+			"passSum": 17980,
+			"failSum": 478,
+			"auditSum": 20
+		},
+		{
+			"sections_id": "317",
+			"yearSum": 369547,
+			"avgSum": 13836.01,
+			"passSum": 10466,
+			"failSum": 632,
+			"auditSum": 17
+		},
+		{
+			"sections_id": "318",
+			"yearSum": 232790,
+			"avgSum": 8641.61,
+			"passSum": 5472,
+			"failSum": 232,
+			"auditSum": 9
+		},
+		{
+			"sections_id": "319",
+			"yearSum": 334917,
+			"avgSum": 12841.38,
+			"passSum": 8724,
+			"failSum": 222,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "320",
+			"yearSum": 608922,
+			"avgSum": 23446.69,
+			"passSum": 18346,
+			"failSum": 882,
+			"auditSum": 39
+		},
+		{
+			"sections_id": "321",
+			"yearSum": 446885,
+			"avgSum": 17080.57,
+			"passSum": 11651,
+			"failSum": 478,
+			"auditSum": 35
+		},
+		{
+			"sections_id": "322",
+			"yearSum": 194109,
+			"avgSum": 7443.7,
+			"passSum": 6118,
+			"failSum": 242,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "323",
+			"yearSum": 276274,
+			"avgSum": 10771.51,
+			"passSum": 8597,
+			"failSum": 68,
+			"auditSum": 20
+		},
+		{
+			"sections_id": "324",
+			"yearSum": 101712,
+			"avgSum": 3876.77,
+			"passSum": 1832,
+			"failSum": 22,
+			"auditSum": 13
+		},
+		{
+			"sections_id": "325",
+			"yearSum": 488198,
+			"avgSum": 18653.43,
+			"passSum": 21871,
+			"failSum": 575,
+			"auditSum": 29
+		},
+		{
+			"sections_id": "326",
+			"yearSum": 364106,
+			"avgSum": 13817.68,
+			"passSum": 14667,
+			"failSum": 606,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "327",
+			"yearSum": 414187,
+			"avgSum": 16241.33,
+			"passSum": 10418,
+			"failSum": 253,
+			"auditSum": 18
+		},
+		{
+			"sections_id": "328",
+			"yearSum": 333278,
+			"avgSum": 12828.15,
+			"passSum": 10556,
+			"failSum": 249,
+			"auditSum": 26
+		},
+		{
+			"sections_id": "329",
+			"yearSum": 428728,
+			"avgSum": 16558.63,
+			"passSum": 12745,
+			"failSum": 250,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "330",
+			"yearSum": 633749,
+			"avgSum": 24414.74,
+			"passSum": 24309,
+			"failSum": 2002,
+			"auditSum": 24
+		},
+		{
+			"sections_id": "331",
+			"yearSum": 408241,
+			"avgSum": 15163.08,
+			"passSum": 16156,
+			"failSum": 1128,
+			"auditSum": 21
+		},
+		{
+			"sections_id": "332",
+			"yearSum": 229212,
+			"avgSum": 8765.51,
+			"passSum": 7070,
+			"failSum": 288,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "333",
+			"yearSum": 397033,
+			"avgSum": 15744.14,
+			"passSum": 11388,
+			"failSum": 396,
+			"auditSum": 31
+		},
+		{
+			"sections_id": "334",
+			"yearSum": 251808,
+			"avgSum": 10012.31,
+			"passSum": 5828,
+			"failSum": 102,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "335",
+			"yearSum": 568231,
+			"avgSum": 22194.04,
+			"passSum": 22777,
+			"failSum": 779,
+			"auditSum": 11
+		},
+		{
+			"sections_id": "336",
+			"yearSum": 348493,
+			"avgSum": 13826.1,
+			"passSum": 11033,
+			"failSum": 202,
+			"auditSum": 18
+		},
+		{
+			"sections_id": "337",
+			"yearSum": 233578,
+			"avgSum": 9288.84,
+			"passSum": 4460,
+			"failSum": 90,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "338",
+			"yearSum": 156459,
+			"avgSum": 6295.76,
+			"passSum": 4052,
+			"failSum": 60,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "339",
+			"yearSum": 191669,
+			"avgSum": 7609.94,
+			"passSum": 5558,
+			"failSum": 54,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "340",
+			"yearSum": 526036,
+			"avgSum": 20074.28,
+			"passSum": 19598,
+			"failSum": 718,
+			"auditSum": 111
+		},
+		{
+			"sections_id": "341",
+			"yearSum": 292392,
+			"avgSum": 11802.35,
+			"passSum": 10900,
+			"failSum": 158,
+			"auditSum": 22
+		},
+		{
+			"sections_id": "342",
+			"yearSum": 321864,
+			"avgSum": 12196.84,
+			"passSum": 10008,
+			"failSum": 213,
+			"auditSum": 15
+		},
+		{
+			"sections_id": "343",
+			"yearSum": 199610,
+			"avgSum": 8091.69,
+			"passSum": 4854,
+			"failSum": 48,
+			"auditSum": 18
+		},
+		{
+			"sections_id": "344",
+			"yearSum": 237249,
+			"avgSum": 8590.58,
+			"passSum": 8098,
+			"failSum": 870,
+			"auditSum": 9
+		},
+		{
+			"sections_id": "345",
+			"yearSum": 358563,
+			"avgSum": 13419.68,
+			"passSum": 13709,
+			"failSum": 622,
+			"auditSum": 52
+		},
+		{
+			"sections_id": "346",
+			"yearSum": 86047,
+			"avgSum": 3252.18,
+			"passSum": 2566,
+			"failSum": 102,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "347",
+			"yearSum": 82144,
+			"avgSum": 3356.8,
+			"passSum": 1402,
+			"failSum": 26,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "348",
+			"yearSum": 157121,
+			"avgSum": 6284.32,
+			"passSum": 2088,
+			"failSum": 34,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "349",
+			"yearSum": 145144,
+			"avgSum": 5828.34,
+			"passSum": 932,
+			"failSum": 28,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "350",
+			"yearSum": 451929,
+			"avgSum": 17651.18,
+			"passSum": 15822,
+			"failSum": 226,
+			"auditSum": 14
+		},
+		{
+			"sections_id": "351",
+			"yearSum": 409966,
+			"avgSum": 15385.67,
+			"passSum": 13702,
+			"failSum": 368,
+			"auditSum": 43
+		},
+		{
+			"sections_id": "352",
+			"yearSum": 301999,
+			"avgSum": 11590.17,
+			"passSum": 7524,
+			"failSum": 146,
+			"auditSum": 28
+		},
+		{
+			"sections_id": "353",
+			"yearSum": 490032,
+			"avgSum": 18387.41,
+			"passSum": 12770,
+			"failSum": 510,
+			"auditSum": 18
+		},
+		{
+			"sections_id": "354",
+			"yearSum": 399655,
+			"avgSum": 14893.07,
+			"passSum": 12524,
+			"failSum": 342,
+			"auditSum": 17
+		},
+		{
+			"sections_id": "355",
+			"yearSum": 571723,
+			"avgSum": 21487.35,
+			"passSum": 33588,
+			"failSum": 1130,
+			"auditSum": 58
+		},
+		{
+			"sections_id": "356",
+			"yearSum": 304436,
+			"avgSum": 11844.61,
+			"passSum": 12351,
+			"failSum": 328,
+			"auditSum": 30
+		},
+		{
+			"sections_id": "357",
+			"yearSum": 144745,
+			"avgSum": 5674.76,
+			"passSum": 3156,
+			"failSum": 82,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "358",
+			"yearSum": 255462,
+			"avgSum": 9670.11,
+			"passSum": 6414,
+			"failSum": 188,
+			"auditSum": 9
+		},
+		{
+			"sections_id": "359",
+			"yearSum": 116013,
+			"avgSum": 4861.93,
+			"passSum": 1670,
+			"failSum": 14,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "360",
+			"yearSum": 221630,
+			"avgSum": 8632.84,
+			"passSum": 5978,
+			"failSum": 328,
+			"auditSum": 23
+		},
+		{
+			"sections_id": "361",
+			"yearSum": 334630,
+			"avgSum": 12974.98,
+			"passSum": 15924,
+			"failSum": 318,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "362",
+			"yearSum": 652425,
+			"avgSum": 26508.37,
+			"passSum": 16593,
+			"failSum": 118,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "363",
+			"yearSum": 422867,
+			"avgSum": 16824.74,
+			"passSum": 12266,
+			"failSum": 118,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "364",
+			"yearSum": 311909,
+			"avgSum": 12493.34,
+			"passSum": 9120,
+			"failSum": 240,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "365",
+			"yearSum": 500456,
+			"avgSum": 19254.42,
+			"passSum": 14696,
+			"failSum": 408,
+			"auditSum": 16
+		},
+		{
+			"sections_id": "366",
+			"yearSum": 166520,
+			"avgSum": 6658.1,
+			"passSum": 5302,
+			"failSum": 50,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "367",
+			"yearSum": 123262,
+			"avgSum": 4718.56,
+			"passSum": 6154,
+			"failSum": 198,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "368",
+			"yearSum": 99899,
+			"avgSum": 3730.33,
+			"passSum": 3224,
+			"failSum": 140,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "369",
+			"yearSum": 76560,
+			"avgSum": 2891.02,
+			"passSum": 2506,
+			"failSum": 64,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "370",
+			"yearSum": 606643,
+			"avgSum": 23062.25,
+			"passSum": 21662,
+			"failSum": 702,
+			"auditSum": 112
+		},
+		{
+			"sections_id": "371",
+			"yearSum": 445718,
+			"avgSum": 17260.51,
+			"passSum": 17783,
+			"failSum": 312,
+			"auditSum": 28
+		},
+		{
+			"sections_id": "372",
+			"yearSum": 151228,
+			"avgSum": 5855.31,
+			"passSum": 5530,
+			"failSum": 122,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "373",
+			"yearSum": 190022,
+			"avgSum": 7393.02,
+			"passSum": 6786,
+			"failSum": 216,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "374",
+			"yearSum": 287988,
+			"avgSum": 11397.78,
+			"passSum": 7710,
+			"failSum": 130,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "375",
+			"yearSum": 166120,
+			"avgSum": 6543.06,
+			"passSum": 6548,
+			"failSum": 460,
+			"auditSum": 14
+		},
+		{
+			"sections_id": "376",
+			"yearSum": 101692,
+			"avgSum": 4146.86,
+			"passSum": 3172,
+			"failSum": 42,
+			"auditSum": 33
+		},
+		{
+			"sections_id": "377",
+			"yearSum": 198724,
+			"avgSum": 8031.95,
+			"passSum": 4554,
+			"failSum": 26,
+			"auditSum": 24
+		},
+		{
+			"sections_id": "378",
+			"yearSum": 107624,
+			"avgSum": 3970.01,
+			"passSum": 2082,
+			"failSum": 202,
+			"auditSum": 5
+		},
+		{
+			"sections_id": "379",
+			"yearSum": 27385,
+			"avgSum": 1036.98,
+			"passSum": 544,
+			"failSum": 20,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "380",
+			"yearSum": 212002,
+			"avgSum": 8134.61,
+			"passSum": 9070,
+			"failSum": 196,
+			"auditSum": 16
+		},
+		{
+			"sections_id": "381",
+			"yearSum": 111526,
+			"avgSum": 4391.62,
+			"passSum": 1944,
+			"failSum": 26,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "382",
+			"yearSum": 205990,
+			"avgSum": 7817.02,
+			"passSum": 4892,
+			"failSum": 94,
+			"auditSum": 22
+		},
+		{
+			"sections_id": "383",
+			"yearSum": 15654,
+			"avgSum": 648.9,
+			"passSum": 460,
+			"failSum": 4,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "384",
+			"yearSum": 7829,
+			"avgSum": 299.64,
+			"passSum": 86,
+			"failSum": 2,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "385",
+			"yearSum": 105624,
+			"avgSum": 4021.28,
+			"passSum": 2544,
+			"failSum": 76,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "386",
+			"yearSum": 136897,
+			"avgSum": 5414.5,
+			"passSum": 3508,
+			"failSum": 34,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "387",
+			"yearSum": 66499,
+			"avgSum": 2582.2,
+			"passSum": 1226,
+			"failSum": 12,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "388",
+			"yearSum": 84640,
+			"avgSum": 3229.6,
+			"passSum": 1074,
+			"failSum": 10,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "389",
+			"yearSum": 73270,
+			"avgSum": 2843.2,
+			"passSum": 1544,
+			"failSum": 62,
+			"auditSum": 3
+		},
+		{
+			"sections_id": "390",
+			"yearSum": 548574,
+			"avgSum": 21132.31,
+			"passSum": 12760,
+			"failSum": 152,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "391",
+			"yearSum": 107750,
+			"avgSum": 4157.72,
+			"passSum": 5900,
+			"failSum": 256,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "392",
+			"yearSum": 97799,
+			"avgSum": 4003.58,
+			"passSum": 3700,
+			"failSum": 20,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "393",
+			"yearSum": 385079,
+			"avgSum": 14280.92,
+			"passSum": 18064,
+			"failSum": 658,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "394",
+			"yearSum": 378424,
+			"avgSum": 14273.14,
+			"passSum": 13504,
+			"failSum": 72,
+			"auditSum": 38
+		},
+		{
+			"sections_id": "395",
+			"yearSum": 208257,
+			"avgSum": 7936.8,
+			"passSum": 7308,
+			"failSum": 108,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "396",
+			"yearSum": 39132,
+			"avgSum": 1483.82,
+			"passSum": 1332,
+			"failSum": 34,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "397",
+			"yearSum": 23469,
+			"avgSum": 897.46,
+			"passSum": 246,
+			"failSum": 2,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "398",
+			"yearSum": 161071,
+			"avgSum": 6188.58,
+			"passSum": 4282,
+			"failSum": 95,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "399",
+			"yearSum": 70408,
+			"avgSum": 2800.16,
+			"passSum": 3374,
+			"failSum": 10,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "400",
+			"yearSum": 541804,
+			"avgSum": 22428.51,
+			"passSum": 13556,
+			"failSum": 478,
+			"auditSum": 74
+		},
+		{
+			"sections_id": "401",
+			"yearSum": 653439,
+			"avgSum": 25544.6,
+			"passSum": 14659,
+			"failSum": 464,
+			"auditSum": 20
+		},
+		{
+			"sections_id": "402",
+			"yearSum": 692049,
+			"avgSum": 28051.52,
+			"passSum": 14566,
+			"failSum": 292,
+			"auditSum": 59
+		},
+		{
+			"sections_id": "403",
+			"yearSum": 456982,
+			"avgSum": 18387.28,
+			"passSum": 12307,
+			"failSum": 237,
+			"auditSum": 30
+		},
+		{
+			"sections_id": "404",
+			"yearSum": 501232,
+			"avgSum": 20263.64,
+			"passSum": 8220,
+			"failSum": 152,
+			"auditSum": 25
+		},
+		{
+			"sections_id": "405",
+			"yearSum": 564985,
+			"avgSum": 22757.96,
+			"passSum": 7053,
+			"failSum": 87,
+			"auditSum": 28
+		},
+		{
+			"sections_id": "406",
+			"yearSum": 460368,
+			"avgSum": 19034.24,
+			"passSum": 7841,
+			"failSum": 112,
+			"auditSum": 46
+		},
+		{
+			"sections_id": "407",
+			"yearSum": 319403,
+			"avgSum": 13204.43,
+			"passSum": 3814,
+			"failSum": 42,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "408",
+			"yearSum": 360191,
+			"avgSum": 14844.95,
+			"passSum": 6291,
+			"failSum": 50,
+			"auditSum": 15
+		},
+		{
+			"sections_id": "409",
+			"yearSum": 113456,
+			"avgSum": 4479.78,
+			"passSum": 1374,
+			"failSum": 26,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "410",
+			"yearSum": 522351,
+			"avgSum": 20699.64,
+			"passSum": 10617,
+			"failSum": 160,
+			"auditSum": 26
+		},
+		{
+			"sections_id": "411",
+			"yearSum": 297411,
+			"avgSum": 12261.96,
+			"passSum": 4361,
+			"failSum": 52,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "412",
+			"yearSum": 310864,
+			"avgSum": 12887.57,
+			"passSum": 4784,
+			"failSum": 72,
+			"auditSum": 13
+		},
+		{
+			"sections_id": "413",
+			"yearSum": 160395,
+			"avgSum": 6513.4,
+			"passSum": 1894,
+			"failSum": 22,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "414",
+			"yearSum": 117357,
+			"avgSum": 4827.94,
+			"passSum": 1470,
+			"failSum": 0,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "415",
+			"yearSum": 283781,
+			"avgSum": 11401.8,
+			"passSum": 4198,
+			"failSum": 126,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "416",
+			"yearSum": 300183,
+			"avgSum": 12392.51,
+			"passSum": 4384,
+			"failSum": 44,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "417",
+			"yearSum": 89972,
+			"avgSum": 3498.92,
+			"passSum": 998,
+			"failSum": 28,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "418",
+			"yearSum": 271917,
+			"avgSum": 10720.43,
+			"passSum": 4339,
+			"failSum": 118,
+			"auditSum": 15
+		},
+		{
+			"sections_id": "419",
+			"yearSum": 178052,
+			"avgSum": 7096.59,
+			"passSum": 1507,
+			"failSum": 36,
+			"auditSum": 11
+		},
+		{
+			"sections_id": "420",
+			"yearSum": 493053,
+			"avgSum": 20301.38,
+			"passSum": 7706,
+			"failSum": 114,
+			"auditSum": 26
+		},
+		{
+			"sections_id": "421",
+			"yearSum": 453048,
+			"avgSum": 18929.91,
+			"passSum": 6255,
+			"failSum": 73,
+			"auditSum": 19
+		},
+		{
+			"sections_id": "422",
+			"yearSum": 245085,
+			"avgSum": 9620.51,
+			"passSum": 3339,
+			"failSum": 72,
+			"auditSum": 16
+		},
+		{
+			"sections_id": "423",
+			"yearSum": 117365,
+			"avgSum": 4913.84,
+			"passSum": 1402,
+			"failSum": 18,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "424",
+			"yearSum": 172124,
+			"avgSum": 7158.5,
+			"passSum": 1894,
+			"failSum": 4,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "425",
+			"yearSum": 427014,
+			"avgSum": 17541.61,
+			"passSum": 7320,
+			"failSum": 100,
+			"auditSum": 29
+		},
+		{
+			"sections_id": "426",
+			"yearSum": 123616,
+			"avgSum": 5141.06,
+			"passSum": 1296,
+			"failSum": 26,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "427",
+			"yearSum": 204295,
+			"avgSum": 8404.73,
+			"passSum": 4190,
+			"failSum": 54,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "428",
+			"yearSum": 121380,
+			"avgSum": 4919.39,
+			"passSum": 1681,
+			"failSum": 11,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "429",
+			"yearSum": 62583,
+			"avgSum": 2290.62,
+			"passSum": 1422,
+			"failSum": 42,
+			"auditSum": 3
+		},
+		{
+			"sections_id": "430",
+			"yearSum": 432475,
+			"avgSum": 17633.74,
+			"passSum": 11142,
+			"failSum": 66,
+			"auditSum": 58
+		},
+		{
+			"sections_id": "431",
+			"yearSum": 269347,
+			"avgSum": 10991.69,
+			"passSum": 6901,
+			"failSum": 89,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "432",
+			"yearSum": 322032,
+			"avgSum": 13222.11,
+			"passSum": 5213,
+			"failSum": 94,
+			"auditSum": 30
+		},
+		{
+			"sections_id": "433",
+			"yearSum": 606353,
+			"avgSum": 24478.94,
+			"passSum": 13760,
+			"failSum": 100,
+			"auditSum": 71
+		},
+		{
+			"sections_id": "434",
+			"yearSum": 221486,
+			"avgSum": 8851.38,
+			"passSum": 3392,
+			"failSum": 16,
+			"auditSum": 19
+		},
+		{
+			"sections_id": "435",
+			"yearSum": 180821,
+			"avgSum": 7120.86,
+			"passSum": 4663,
+			"failSum": 30,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "436",
+			"yearSum": 328785,
+			"avgSum": 13796.76,
+			"passSum": 4377,
+			"failSum": 24,
+			"auditSum": 24
+		},
+		{
+			"sections_id": "437",
+			"yearSum": 330890,
+			"avgSum": 13698.82,
+			"passSum": 3768,
+			"failSum": 16,
+			"auditSum": 9
+		},
+		{
+			"sections_id": "438",
+			"yearSum": 156817,
+			"avgSum": 6383.2,
+			"passSum": 2522,
+			"failSum": 12,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "439",
+			"yearSum": 192232,
+			"avgSum": 8068.45,
+			"passSum": 3210,
+			"failSum": 34,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "440",
+			"yearSum": 465465,
+			"avgSum": 19074.08,
+			"passSum": 6448,
+			"failSum": 36,
+			"auditSum": 25
+		},
+		{
+			"sections_id": "441",
+			"yearSum": 447561,
+			"avgSum": 17883.78,
+			"passSum": 9712,
+			"failSum": 164,
+			"auditSum": 48
+		},
+		{
+			"sections_id": "442",
+			"yearSum": 268667,
+			"avgSum": 10655.32,
+			"passSum": 7842,
+			"failSum": 178,
+			"auditSum": 14
+		},
+		{
+			"sections_id": "443",
+			"yearSum": 207956,
+			"avgSum": 7790.44,
+			"passSum": 5976,
+			"failSum": 388,
+			"auditSum": 31
+		},
+		{
+			"sections_id": "444",
+			"yearSum": 251005,
+			"avgSum": 9528.25,
+			"passSum": 2858,
+			"failSum": 90,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "445",
+			"yearSum": 343199,
+			"avgSum": 13867.7,
+			"passSum": 6324,
+			"failSum": 186,
+			"auditSum": 19
+		},
+		{
+			"sections_id": "446",
+			"yearSum": 166849,
+			"avgSum": 6634.09,
+			"passSum": 2744,
+			"failSum": 74,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "447",
+			"yearSum": 144717,
+			"avgSum": 5996.56,
+			"passSum": 2058,
+			"failSum": 14,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "448",
+			"yearSum": 89954,
+			"avgSum": 3604.52,
+			"passSum": 848,
+			"failSum": 10,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "449",
+			"yearSum": 472502,
+			"avgSum": 20719.17,
+			"passSum": 5440,
+			"failSum": 22,
+			"auditSum": 16
+		},
+		{
+			"sections_id": "450",
+			"yearSum": 576535,
+			"avgSum": 22276.55,
+			"passSum": 21734,
+			"failSum": 755,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "451",
+			"yearSum": 348567,
+			"avgSum": 13964.63,
+			"passSum": 7833,
+			"failSum": 63,
+			"auditSum": 16
+		},
+		{
+			"sections_id": "452",
+			"yearSum": 388424,
+			"avgSum": 15741.27,
+			"passSum": 8848,
+			"failSum": 124,
+			"auditSum": 16
+		},
+		{
+			"sections_id": "453",
+			"yearSum": 355489,
+			"avgSum": 13786.35,
+			"passSum": 9455,
+			"failSum": 446,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "454",
+			"yearSum": 217481,
+			"avgSum": 8928.07,
+			"passSum": 5687,
+			"failSum": 20,
+			"auditSum": 16
+		},
+		{
+			"sections_id": "455",
+			"yearSum": 495289,
+			"avgSum": 18837.61,
+			"passSum": 15052,
+			"failSum": 283,
+			"auditSum": 18
+		},
+		{
+			"sections_id": "456",
+			"yearSum": 242640,
+			"avgSum": 9535.32,
+			"passSum": 5125,
+			"failSum": 92,
+			"auditSum": 29
+		},
+		{
+			"sections_id": "457",
+			"yearSum": 325573,
+			"avgSum": 12958.72,
+			"passSum": 11726,
+			"failSum": 442,
+			"auditSum": 33
+		},
+		{
+			"sections_id": "458",
+			"yearSum": 170541,
+			"avgSum": 6920.03,
+			"passSum": 4594,
+			"failSum": 46,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "459",
+			"yearSum": 231592,
+			"avgSum": 9590.28,
+			"passSum": 5012,
+			"failSum": 18,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "460",
+			"yearSum": 323362,
+			"avgSum": 12405.73,
+			"passSum": 6303,
+			"failSum": 212,
+			"auditSum": 17
+		},
+		{
+			"sections_id": "461",
+			"yearSum": 346994,
+			"avgSum": 14400.02,
+			"passSum": 7957,
+			"failSum": 44,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "462",
+			"yearSum": 380540,
+			"avgSum": 15738.23,
+			"passSum": 7697,
+			"failSum": 44,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "463",
+			"yearSum": 176680,
+			"avgSum": 7103.46,
+			"passSum": 4152,
+			"failSum": 62,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "464",
+			"yearSum": 266418,
+			"avgSum": 10610.72,
+			"passSum": 4546,
+			"failSum": 48,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "465",
+			"yearSum": 314015,
+			"avgSum": 12576.2,
+			"passSum": 7689,
+			"failSum": 40,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "466",
+			"yearSum": 168180,
+			"avgSum": 6718.7,
+			"passSum": 3555,
+			"failSum": 20,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "467",
+			"yearSum": 200038,
+			"avgSum": 8389.79,
+			"passSum": 3368,
+			"failSum": 8,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "468",
+			"yearSum": 174371,
+			"avgSum": 6775.34,
+			"passSum": 4154,
+			"failSum": 4,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "469",
+			"yearSum": 153576,
+			"avgSum": 6267.21,
+			"passSum": 3526,
+			"failSum": 12,
+			"auditSum": 24
+		},
+		{
+			"sections_id": "470",
+			"yearSum": 174545,
+			"avgSum": 7025.35,
+			"passSum": 3436,
+			"failSum": 32,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "471",
+			"yearSum": 290389,
+			"avgSum": 11881.98,
+			"passSum": 11051,
+			"failSum": 62,
+			"auditSum": 22
+		},
+		{
+			"sections_id": "472",
+			"yearSum": 179936,
+			"avgSum": 7256.03,
+			"passSum": 5682,
+			"failSum": 40,
+			"auditSum": 14
+		},
+		{
+			"sections_id": "473",
+			"yearSum": 343558,
+			"avgSum": 13780.27,
+			"passSum": 9046,
+			"failSum": 196,
+			"auditSum": 29
+		},
+		{
+			"sections_id": "474",
+			"yearSum": 221395,
+			"avgSum": 9009.76,
+			"passSum": 4415,
+			"failSum": 32,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "475",
+			"yearSum": 192338,
+			"avgSum": 7545.57,
+			"passSum": 3719,
+			"failSum": 38,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "476",
+			"yearSum": 80359,
+			"avgSum": 3008.51,
+			"passSum": 1362,
+			"failSum": 24,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "477",
+			"yearSum": 129422,
+			"avgSum": 5089.9,
+			"passSum": 2029,
+			"failSum": 30,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "478",
+			"yearSum": 101704,
+			"avgSum": 3982.35,
+			"passSum": 2311,
+			"failSum": 32,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "479",
+			"yearSum": 111860,
+			"avgSum": 4650.19,
+			"passSum": 1634,
+			"failSum": 28,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "480",
+			"yearSum": 129083,
+			"avgSum": 5229.82,
+			"passSum": 2008,
+			"failSum": 22,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "481",
+			"yearSum": 283144,
+			"avgSum": 11374.7,
+			"passSum": 7772,
+			"failSum": 32,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "482",
+			"yearSum": 159056,
+			"avgSum": 6687.35,
+			"passSum": 3166,
+			"failSum": 16,
+			"auditSum": 26
+		},
+		{
+			"sections_id": "483",
+			"yearSum": 118603,
+			"avgSum": 4755.93,
+			"passSum": 4644,
+			"failSum": 24,
+			"auditSum": 15
+		},
+		{
+			"sections_id": "484",
+			"yearSum": 76338,
+			"avgSum": 3107.82,
+			"passSum": 2170,
+			"failSum": 12,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "485",
+			"yearSum": 199495,
+			"avgSum": 7945.79,
+			"passSum": 3419,
+			"failSum": 29,
+			"auditSum": 9
+		},
+		{
+			"sections_id": "486",
+			"yearSum": 136901,
+			"avgSum": 5593.32,
+			"passSum": 2324,
+			"failSum": 6,
+			"auditSum": 3
+		},
+		{
+			"sections_id": "487",
+			"yearSum": 54771,
+			"avgSum": 2187.03,
+			"passSum": 709,
+			"failSum": 2,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "488",
+			"yearSum": 66504,
+			"avgSum": 2696.4,
+			"passSum": 808,
+			"failSum": 2,
+			"auditSum": 17
+		},
+		{
+			"sections_id": "489",
+			"yearSum": 161157,
+			"avgSum": 6530.22,
+			"passSum": 1492,
+			"failSum": 13,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "490",
+			"yearSum": 665326,
+			"avgSum": 26899.58,
+			"passSum": 9534,
+			"failSum": 94,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "491",
+			"yearSum": 371933,
+			"avgSum": 14706.99,
+			"passSum": 9077,
+			"failSum": 34,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "492",
+			"yearSum": 105853,
+			"avgSum": 4465.22,
+			"passSum": 1355,
+			"failSum": 10,
+			"auditSum": 3
+		},
+		{
+			"sections_id": "493",
+			"yearSum": 264056,
+			"avgSum": 10478.41,
+			"passSum": 4698,
+			"failSum": 14,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "494",
+			"yearSum": 78229,
+			"avgSum": 3084.02,
+			"passSum": 841,
+			"failSum": 30,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "495",
+			"yearSum": 289441,
+			"avgSum": 11864.62,
+			"passSum": 3631,
+			"failSum": 52,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "496",
+			"yearSum": 15649,
+			"avgSum": 706.84,
+			"passSum": 36,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "497",
+			"yearSum": 155881,
+			"avgSum": 6086.96,
+			"passSum": 3487,
+			"failSum": 8,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "498",
+			"yearSum": 262513,
+			"avgSum": 10337.81,
+			"passSum": 7739,
+			"failSum": 17,
+			"auditSum": 22
+		},
+		{
+			"sections_id": "499",
+			"yearSum": 239840,
+			"avgSum": 10033.42,
+			"passSum": 4687,
+			"failSum": 302,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "500",
+			"yearSum": 1248562,
+			"avgSum": 53917.48,
+			"passSum": 19264,
+			"failSum": 78,
+			"auditSum": 83
+		},
+		{
+			"sections_id": "501",
+			"yearSum": 1204934,
+			"avgSum": 52174.41,
+			"passSum": 12566,
+			"failSum": 20,
+			"auditSum": 235
+		},
+		{
+			"sections_id": "502",
+			"yearSum": 1083600,
+			"avgSum": 46855.74,
+			"passSum": 12194,
+			"failSum": 44,
+			"auditSum": 76
+		},
+		{
+			"sections_id": "503",
+			"yearSum": 639066,
+			"avgSum": 27526.85,
+			"passSum": 6416,
+			"failSum": 14,
+			"auditSum": 174
+		},
+		{
+			"sections_id": "504",
+			"yearSum": 590565,
+			"avgSum": 25422.64,
+			"passSum": 6144,
+			"failSum": 16,
+			"auditSum": 102
+		},
+		{
+			"sections_id": "505",
+			"yearSum": 683299,
+			"avgSum": 29592.77,
+			"passSum": 7461,
+			"failSum": 12,
+			"auditSum": 172
+		},
+		{
+			"sections_id": "506",
+			"yearSum": 316866,
+			"avgSum": 13839.16,
+			"passSum": 2486,
+			"failSum": 2,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "507",
+			"yearSum": 505596,
+			"avgSum": 21767.71,
+			"passSum": 7278,
+			"failSum": 10,
+			"auditSum": 148
+		},
+		{
+			"sections_id": "508",
+			"yearSum": 436040,
+			"avgSum": 19150.57,
+			"passSum": 4615,
+			"failSum": 0,
+			"auditSum": 14
+		},
+		{
+			"sections_id": "509",
+			"yearSum": 280430,
+			"avgSum": 12268.41,
+			"passSum": 1786,
+			"failSum": 4,
+			"auditSum": 182
+		},
+		{
+			"sections_id": "510",
+			"yearSum": 622443,
+			"avgSum": 27062.03,
+			"passSum": 6654,
+			"failSum": 24,
+			"auditSum": 40
+		},
+		{
+			"sections_id": "511",
+			"yearSum": 636138,
+			"avgSum": 27224.07,
+			"passSum": 10343,
+			"failSum": 30,
+			"auditSum": 28
+		},
+		{
+			"sections_id": "512",
+			"yearSum": 422455,
+			"avgSum": 18548.58,
+			"passSum": 4524,
+			"failSum": 34,
+			"auditSum": 22
+		},
+		{
+			"sections_id": "513",
+			"yearSum": 423352,
+			"avgSum": 18114.45,
+			"passSum": 5513,
+			"failSum": 10,
+			"auditSum": 48
+		},
+		{
+			"sections_id": "514",
+			"yearSum": 311752,
+			"avgSum": 13584.77,
+			"passSum": 3262,
+			"failSum": 6,
+			"auditSum": 70
+		},
+		{
+			"sections_id": "515",
+			"yearSum": 389430,
+			"avgSum": 16780.02,
+			"passSum": 4452,
+			"failSum": 4,
+			"auditSum": 30
+		},
+		{
+			"sections_id": "516",
+			"yearSum": 452317,
+			"avgSum": 19923.15,
+			"passSum": 4262,
+			"failSum": 2,
+			"auditSum": 70
+		},
+		{
+			"sections_id": "517",
+			"yearSum": 160393,
+			"avgSum": 6969.18,
+			"passSum": 1964,
+			"failSum": 0,
+			"auditSum": 14
+		},
+		{
+			"sections_id": "518",
+			"yearSum": 222961,
+			"avgSum": 9695.8,
+			"passSum": 1906,
+			"failSum": 4,
+			"auditSum": 34
+		},
+		{
+			"sections_id": "519",
+			"yearSum": 89967,
+			"avgSum": 4050.89,
+			"passSum": 937,
+			"failSum": 0,
+			"auditSum": 16
+		},
+		{
+			"sections_id": "520",
+			"yearSum": 801650,
+			"avgSum": 34559.4,
+			"passSum": 7190,
+			"failSum": 8,
+			"auditSum": 44
+		},
+		{
+			"sections_id": "521",
+			"yearSum": 495829,
+			"avgSum": 21502.63,
+			"passSum": 4794,
+			"failSum": 6,
+			"auditSum": 54
+		},
+		{
+			"sections_id": "522",
+			"yearSum": 395757,
+			"avgSum": 16910.85,
+			"passSum": 3329,
+			"failSum": 26,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "523",
+			"yearSum": 350994,
+			"avgSum": 14897.07,
+			"passSum": 4870,
+			"failSum": 14,
+			"auditSum": 28
+		},
+		{
+			"sections_id": "524",
+			"yearSum": 307473,
+			"avgSum": 13390.46,
+			"passSum": 3308,
+			"failSum": 4,
+			"auditSum": 18
+		},
+		{
+			"sections_id": "525",
+			"yearSum": 387825,
+			"avgSum": 16891.76,
+			"passSum": 3294,
+			"failSum": 8,
+			"auditSum": 44
+		},
+		{
+			"sections_id": "526",
+			"yearSum": 339071,
+			"avgSum": 15039.92,
+			"passSum": 3990,
+			"failSum": 6,
+			"auditSum": 18
+		},
+		{
+			"sections_id": "527",
+			"yearSum": 321202,
+			"avgSum": 13971.41,
+			"passSum": 4338,
+			"failSum": 20,
+			"auditSum": 22
+		},
+		{
+			"sections_id": "528",
+			"yearSum": 239078,
+			"avgSum": 10447.04,
+			"passSum": 2516,
+			"failSum": 0,
+			"auditSum": 16
+		},
+		{
+			"sections_id": "529",
+			"yearSum": 199505,
+			"avgSum": 8660.22,
+			"passSum": 1284,
+			"failSum": 10,
+			"auditSum": 22
+		},
+		{
+			"sections_id": "530",
+			"yearSum": 467251,
+			"avgSum": 20393.97,
+			"passSum": 4771,
+			"failSum": 4,
+			"auditSum": 144
+		},
+		{
+			"sections_id": "531",
+			"yearSum": 472737,
+			"avgSum": 20800.63,
+			"passSum": 4857,
+			"failSum": 4,
+			"auditSum": 42
+		},
+		{
+			"sections_id": "532",
+			"yearSum": 396086,
+			"avgSum": 17206.79,
+			"passSum": 3853,
+			"failSum": 14,
+			"auditSum": 18
+		},
+		{
+			"sections_id": "533",
+			"yearSum": 250670,
+			"avgSum": 10863.86,
+			"passSum": 2694,
+			"failSum": 10,
+			"auditSum": 17
+		},
+		{
+			"sections_id": "534",
+			"yearSum": 207452,
+			"avgSum": 9321.14,
+			"passSum": 1262,
+			"failSum": 0,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "535",
+			"yearSum": 377978,
+			"avgSum": 16676.58,
+			"passSum": 2131,
+			"failSum": 2,
+			"auditSum": 49
+		},
+		{
+			"sections_id": "536",
+			"yearSum": 133004,
+			"avgSum": 5834.5,
+			"passSum": 516,
+			"failSum": 2,
+			"auditSum": 18
+		},
+		{
+			"sections_id": "537",
+			"yearSum": 125156,
+			"avgSum": 5479,
+			"passSum": 752,
+			"failSum": 28,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "538",
+			"yearSum": 15647,
+			"avgSum": 651.98,
+			"passSum": 62,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "539",
+			"yearSum": 74320,
+			"avgSum": 3272.86,
+			"passSum": 392,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "540",
+			"yearSum": 537604,
+			"avgSum": 23250.2,
+			"passSum": 5491,
+			"failSum": 12,
+			"auditSum": 105
+		},
+		{
+			"sections_id": "541",
+			"yearSum": 418071,
+			"avgSum": 17791.84,
+			"passSum": 5540,
+			"failSum": 8,
+			"auditSum": 34
+		},
+		{
+			"sections_id": "542",
+			"yearSum": 168207,
+			"avgSum": 7392.5,
+			"passSum": 1410,
+			"failSum": 2,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "543",
+			"yearSum": 201498,
+			"avgSum": 8611.6,
+			"passSum": 1770,
+			"failSum": 4,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "544",
+			"yearSum": 280647,
+			"avgSum": 12333.64,
+			"passSum": 2586,
+			"failSum": 0,
+			"auditSum": 28
+		},
+		{
+			"sections_id": "545",
+			"yearSum": 340742,
+			"avgSum": 15361.33,
+			"passSum": 2921,
+			"failSum": 4,
+			"auditSum": 59
+		},
+		{
+			"sections_id": "546",
+			"yearSum": 97775,
+			"avgSum": 4346.4,
+			"passSum": 582,
+			"failSum": 0,
+			"auditSum": 20
+		},
+		{
+			"sections_id": "547",
+			"yearSum": 166193,
+			"avgSum": 7401.7,
+			"passSum": 1785,
+			"failSum": 2,
+			"auditSum": 26
+		},
+		{
+			"sections_id": "548",
+			"yearSum": 123823,
+			"avgSum": 5385.16,
+			"passSum": 1288,
+			"failSum": 2,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "549",
+			"yearSum": 701544,
+			"avgSum": 30760.31,
+			"passSum": 3230,
+			"failSum": 2,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "550",
+			"yearSum": 722982,
+			"avgSum": 30727.35,
+			"passSum": 14427,
+			"failSum": 22,
+			"auditSum": 34
+		},
+		{
+			"sections_id": "551",
+			"yearSum": 228892,
+			"avgSum": 10192.34,
+			"passSum": 2348,
+			"failSum": 2,
+			"auditSum": 14
+		},
+		{
+			"sections_id": "552",
+			"yearSum": 154778,
+			"avgSum": 6736.52,
+			"passSum": 1374,
+			"failSum": 0,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "553",
+			"yearSum": 285764,
+			"avgSum": 12902.35,
+			"passSum": 2429,
+			"failSum": 1,
+			"auditSum": 16
+		},
+		{
+			"sections_id": "554",
+			"yearSum": 262299,
+			"avgSum": 11416.76,
+			"passSum": 2033,
+			"failSum": 2,
+			"auditSum": 30
+		},
+		{
+			"sections_id": "555",
+			"yearSum": 195590,
+			"avgSum": 8506.54,
+			"passSum": 1644,
+			"failSum": 6,
+			"auditSum": 15
+		},
+		{
+			"sections_id": "556",
+			"yearSum": 181972,
+			"avgSum": 7779.35,
+			"passSum": 1646,
+			"failSum": 2,
+			"auditSum": 28
+		},
+		{
+			"sections_id": "557",
+			"yearSum": 213445,
+			"avgSum": 9254.7,
+			"passSum": 1656,
+			"failSum": 4,
+			"auditSum": 16
+		},
+		{
+			"sections_id": "558",
+			"yearSum": 46942,
+			"avgSum": 2111.7,
+			"passSum": 306,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "559",
+			"yearSum": 80620,
+			"avgSum": 3598.37,
+			"passSum": 639,
+			"failSum": 0,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "560",
+			"yearSum": 260418,
+			"avgSum": 11429.62,
+			"passSum": 2047,
+			"failSum": 6,
+			"auditSum": 66
+		},
+		{
+			"sections_id": "561",
+			"yearSum": 225537,
+			"avgSum": 9735.92,
+			"passSum": 2248,
+			"failSum": 12,
+			"auditSum": 32
+		},
+		{
+			"sections_id": "562",
+			"yearSum": 373466,
+			"avgSum": 16330.17,
+			"passSum": 4174,
+			"failSum": 2,
+			"auditSum": 55
+		},
+		{
+			"sections_id": "563",
+			"yearSum": 252718,
+			"avgSum": 10887.97,
+			"passSum": 2440,
+			"failSum": 2,
+			"auditSum": 38
+		},
+		{
+			"sections_id": "564",
+			"yearSum": 259324,
+			"avgSum": 11275.1,
+			"passSum": 2780,
+			"failSum": 8,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "565",
+			"yearSum": 183887,
+			"avgSum": 7963.8,
+			"passSum": 1728,
+			"failSum": 6,
+			"auditSum": 60
+		},
+		{
+			"sections_id": "566",
+			"yearSum": 178057,
+			"avgSum": 7550.13,
+			"passSum": 1508,
+			"failSum": 6,
+			"auditSum": 38
+		},
+		{
+			"sections_id": "567",
+			"yearSum": 78255,
+			"avgSum": 3471.26,
+			"passSum": 352,
+			"failSum": 2,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "568",
+			"yearSum": 113447,
+			"avgSum": 5102.09,
+			"passSum": 719,
+			"failSum": 0,
+			"auditSum": 16
+		},
+		{
+			"sections_id": "569",
+			"yearSum": 160364,
+			"avgSum": 6809.02,
+			"passSum": 1090,
+			"failSum": 0,
+			"auditSum": 14
+		},
+		{
+			"sections_id": "570",
+			"yearSum": 370233,
+			"avgSum": 16158.74,
+			"passSum": 2058,
+			"failSum": 0,
+			"auditSum": 29
+		},
+		{
+			"sections_id": "571",
+			"yearSum": 176006,
+			"avgSum": 7679.1,
+			"passSum": 1096,
+			"failSum": 8,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "572",
+			"yearSum": 113425,
+			"avgSum": 5017.26,
+			"passSum": 750,
+			"failSum": 0,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "573",
+			"yearSum": 160380,
+			"avgSum": 6897.1,
+			"passSum": 1004,
+			"failSum": 2,
+			"auditSum": 24
+		},
+		{
+			"sections_id": "574",
+			"yearSum": 174250,
+			"avgSum": 7745.36,
+			"passSum": 1230,
+			"failSum": 6,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "575",
+			"yearSum": 215235,
+			"avgSum": 9483.63,
+			"passSum": 1475,
+			"failSum": 0,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "576",
+			"yearSum": 93882,
+			"avgSum": 4161.64,
+			"passSum": 706,
+			"failSum": 2,
+			"auditSum": 14
+		},
+		{
+			"sections_id": "577",
+			"yearSum": 133318,
+			"avgSum": 5841.36,
+			"passSum": 1194,
+			"failSum": 6,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "578",
+			"yearSum": 101689,
+			"avgSum": 4462.62,
+			"passSum": 450,
+			"failSum": 0,
+			"auditSum": 3
+		},
+		{
+			"sections_id": "579",
+			"yearSum": 58675,
+			"avgSum": 2620.58,
+			"passSum": 326,
+			"failSum": 0,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "580",
+			"yearSum": 168511,
+			"avgSum": 7460.45,
+			"passSum": 1510,
+			"failSum": 2,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "581",
+			"yearSum": 215602,
+			"avgSum": 9600.27,
+			"passSum": 1839,
+			"failSum": 0,
+			"auditSum": 22
+		},
+		{
+			"sections_id": "582",
+			"yearSum": 197940,
+			"avgSum": 8601.82,
+			"passSum": 1263,
+			"failSum": 0,
+			"auditSum": 13
+		},
+		{
+			"sections_id": "583",
+			"yearSum": 109516,
+			"avgSum": 4944.72,
+			"passSum": 778,
+			"failSum": 0,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "584",
+			"yearSum": 154674,
+			"avgSum": 7068.81,
+			"passSum": 1050,
+			"failSum": 0,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "585",
+			"yearSum": 109420,
+			"avgSum": 4670.24,
+			"passSum": 972,
+			"failSum": 4,
+			"auditSum": 12
+		},
+		{
+			"sections_id": "586",
+			"yearSum": 149207,
+			"avgSum": 6808.4,
+			"passSum": 1362,
+			"failSum": 0,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "587",
+			"yearSum": 101818,
+			"avgSum": 4323.99,
+			"passSum": 702,
+			"failSum": 6,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "588",
+			"yearSum": 46937,
+			"avgSum": 2061.84,
+			"passSum": 200,
+			"failSum": 0,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "589",
+			"yearSum": 103269,
+			"avgSum": 4634.53,
+			"passSum": 188,
+			"failSum": 2,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "590",
+			"yearSum": 70400,
+			"avgSum": 3029.66,
+			"passSum": 326,
+			"failSum": 2,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "591",
+			"yearSum": 125181,
+			"avgSum": 5696.73,
+			"passSum": 700,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "592",
+			"yearSum": 174896,
+			"avgSum": 7971.59,
+			"passSum": 1644,
+			"failSum": 4,
+			"auditSum": 30
+		},
+		{
+			"sections_id": "593",
+			"yearSum": 62579,
+			"avgSum": 2819.28,
+			"passSum": 666,
+			"failSum": 0,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "594",
+			"yearSum": 138915,
+			"avgSum": 6238.92,
+			"passSum": 445,
+			"failSum": 0,
+			"auditSum": 16
+		},
+		{
+			"sections_id": "595",
+			"yearSum": 255233,
+			"avgSum": 10988.58,
+			"passSum": 1577,
+			"failSum": 2,
+			"auditSum": 3
+		},
+		{
+			"sections_id": "596",
+			"yearSum": 155261,
+			"avgSum": 6952.98,
+			"passSum": 1028,
+			"failSum": 2,
+			"auditSum": 14
+		},
+		{
+			"sections_id": "597",
+			"yearSum": 224537,
+			"avgSum": 9983.53,
+			"passSum": 874,
+			"failSum": 2,
+			"auditSum": 10
+		},
+		{
+			"sections_id": "598",
+			"yearSum": 216127,
+			"avgSum": 9523.24,
+			"passSum": 823,
+			"failSum": 2,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "599",
+			"yearSum": 737284,
+			"avgSum": 32685.22,
+			"passSum": 2180,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "600",
+			"yearSum": 39108,
+			"avgSum": 1655.5,
+			"passSum": 306,
+			"failSum": 4,
+			"auditSum": 6
+		},
+		{
+			"sections_id": "601",
+			"yearSum": 92075,
+			"avgSum": 4027.26,
+			"passSum": 576,
+			"failSum": 2,
+			"auditSum": 3
+		},
+		{
+			"sections_id": "602",
+			"yearSum": 74320,
+			"avgSum": 3246.88,
+			"passSum": 410,
+			"failSum": 4,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "603",
+			"yearSum": 70399,
+			"avgSum": 3138.16,
+			"passSum": 333,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "606",
+			"yearSum": 41340,
+			"avgSum": 1937.72,
+			"passSum": 248,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "607",
+			"yearSum": 7831,
+			"avgSum": 346.08,
+			"passSum": 26,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "620",
+			"yearSum": 3910,
+			"avgSum": 186,
+			"passSum": 8,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "621",
+			"yearSum": 19550,
+			"avgSum": 795.2,
+			"passSum": 42,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "626",
+			"yearSum": 35199,
+			"avgSum": 1522.16,
+			"passSum": 292,
+			"failSum": 2,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "627",
+			"yearSum": 35199,
+			"avgSum": 1573.18,
+			"passSum": 284,
+			"failSum": 2,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "628",
+			"yearSum": 35199,
+			"avgSum": 1558.46,
+			"passSum": 200,
+			"failSum": 2,
+			"auditSum": 8
+		},
+		{
+			"sections_id": "632",
+			"yearSum": 31292,
+			"avgSum": 1480.06,
+			"passSum": 96,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "634",
+			"yearSum": 11729,
+			"avgSum": 506.94,
+			"passSum": 34,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "635",
+			"yearSum": 37212,
+			"avgSum": 1653.62,
+			"passSum": 186,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "640",
+			"yearSum": 47274,
+			"avgSum": 2147.14,
+			"passSum": 322,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "654",
+			"yearSum": 15645,
+			"avgSum": 680.82,
+			"passSum": 50,
+			"failSum": 0,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "657",
+			"yearSum": 11737,
+			"avgSum": 473,
+			"passSum": 22,
+			"failSum": 0,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "660",
+			"yearSum": 17646,
+			"avgSum": 760.25,
+			"passSum": 56,
+			"failSum": 0,
+			"auditSum": 2
+		},
+		{
+			"sections_id": "662",
+			"yearSum": 15647,
+			"avgSum": 678.91,
+			"passSum": 49,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "671",
+			"yearSum": 31291,
+			"avgSum": 1333.88,
+			"passSum": 186,
+			"failSum": 2,
+			"auditSum": 4
+		},
+		{
+			"sections_id": "672",
+			"yearSum": 19555,
+			"avgSum": 845.14,
+			"passSum": 144,
+			"failSum": 2,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "682",
+			"yearSum": 15644,
+			"avgSum": 745.52,
+			"passSum": 114,
+			"failSum": 0,
+			"auditSum": 36
+		},
+		{
+			"sections_id": "683",
+			"yearSum": 15648,
+			"avgSum": 748.14,
+			"passSum": 120,
+			"failSum": 0,
+			"auditSum": 22
+		},
+		{
+			"sections_id": "684",
+			"yearSum": 11737,
+			"avgSum": 544.08,
+			"passSum": 56,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "693",
+			"yearSum": 35207,
+			"avgSum": 1541.5,
+			"passSum": 218,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "695",
+			"yearSum": 19555,
+			"avgSum": 833.82,
+			"passSum": 170,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "698",
+			"yearSum": 102120,
+			"avgSum": 4594.9,
+			"passSum": 242,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "699",
+			"yearSum": 19557,
+			"avgSum": 867.16,
+			"passSum": 58,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "721",
+			"yearSum": 7826,
+			"avgSum": 336.5,
+			"passSum": 16,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "722",
+			"yearSum": 7827,
+			"avgSum": 348.5,
+			"passSum": 16,
+			"failSum": 0,
+			"auditSum": 0
+		},
+		{
+			"sections_id": "724",
+			"yearSum": 7829,
+			"avgSum": 358.5,
+			"passSum": 16,
+			"failSum": 0,
+			"auditSum": 0
+		}
+	]
+}
