@@ -51,11 +51,8 @@ export default class InsightFacade implements IInsightFacade {
 		if (kind === "rooms") {
 			// <building_shortname, <dataset_key, value>>
 			const allRoomsData = new Map<string, Set<Map<string, any>>>();
+			const document = await this.parseRoomsDataset(data); // type document
 
-			if (!data.files["index.htm"]) throw new InsightError("No index.html found");
-			const readIndex = data.files["index.htm"];
-			const indexData = await readIndex.async("text"); // html
-			const document = parse5.parse(indexData); // type document
 			const buildingTables: any[] = [];
 			this.getHTMLElements(document, "table", buildingTables);
 			const validBuildingTable = this.getValidBuildingTable(buildingTables);
@@ -85,6 +82,9 @@ export default class InsightFacade implements IInsightFacade {
 					}
 				}
 			}
+			if (validBuildingTrs.length === 0) {
+				throw new InsightError("No valid building tables found");
+			}
 
 			const allBuildingInfo = await this.getOnlyBuildingInformation(validBuildingTrs, hrefs);
 
@@ -106,6 +106,7 @@ export default class InsightFacade implements IInsightFacade {
 					return { buildingKey, buildingDocument };
 				})
 			);
+			if (!buildingMap.entries()) throw new InsightError("No buildings read");
 			for (const [buildingKey, buildingDocument] of buildingMap.entries()) {
 				const validTable = this.findValidRoomTable(buildingDocument);
 				if (!validTable) continue;
@@ -121,6 +122,10 @@ export default class InsightFacade implements IInsightFacade {
 					}
 					allRoomsData.get(buildingKey)!.add(currentRoomData);
 				}
+
+				if ([...allRoomsData.keys()].length === 0) {
+					throw new InsightError("No valid room tables found");
+				}
 				const allRoomsJSON: JSON[] = [];
 
 				for (const [buildingKeyname, roomSet] of allRoomsData.entries()) {
@@ -132,6 +137,7 @@ export default class InsightFacade implements IInsightFacade {
 						allRoomsJSON.push(room);
 					}
 				}
+
 				dataset = allRoomsJSON;
 			}
 		} else if (kind === "sections") {
@@ -465,6 +471,24 @@ export default class InsightFacade implements IInsightFacade {
 		course.result = newSections;
 
 		return true;
+	}
+
+	// Helper to parse rooms dataset and check for invalid directories
+	// @param data:JSZip content in zip file
+	private async parseRoomsDataset(data: JSZip): Promise<any> {
+		const campusFolderFiles = [];
+		if (!data.files["index.htm"]) throw new InsightError("No index.html found");
+		for (const file in data.files) {
+			if (!file.includes("index.htm") && !file.includes("campus/")) {
+				throw new InsightError("Incorrect directory");
+			}
+			if (file.includes("campus/")) campusFolderFiles.push(file);
+		}
+		if (campusFolderFiles.length === 0) throw new InsightError("No campus folder found");
+
+		const readIndex = data.files["index.htm"];
+		const indexData = await readIndex.async("text"); // html
+		return parse5.parse(indexData); // type document
 	}
 
 	// async helper to read JSON files from data directory
