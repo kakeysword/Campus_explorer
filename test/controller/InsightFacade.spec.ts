@@ -315,6 +315,7 @@ describe("InsightFacade", function () {
 			}
 		});
 	});
+
 	async function checkQuery(this: Mocha.Context): Promise<void> {
 		if (!this.test) {
 			throw new Error(
@@ -346,7 +347,7 @@ describe("InsightFacade", function () {
 		expect(result).to.deep.equal(expected);
 		return;
 	}
-	describe("PerformQuery", function () {
+	describe("PerformQueryValidator", function () {
 		/**
 		 * Loads the TestQuery specified in the test name and asserts the behaviour of performQuery.
 		 *
@@ -355,23 +356,7 @@ describe("InsightFacade", function () {
 
 		before(async function () {
 			await clearDisk();
-			sections = await getContentFromArchives("pair.zip");
-			rooms = await getContentFromArchives("campus.zip");
 			facade = new InsightFacade();
-
-			// Add the datasets to InsightFacade once.
-			// Will *fail* if there is a problem reading ANY dataset.
-			await facade.listDatasets(); // just to initialize the data directory
-			const loadDatasetPromises: Promise<string[]>[] = [
-				facade.addDataset("sections", sections, InsightDatasetKind.Sections),
-				facade.addDataset("rooms", rooms, InsightDatasetKind.Rooms),
-			];
-
-			try {
-				await Promise.all(loadDatasetPromises);
-			} catch (err) {
-				throw new Error(`In PerformQuery Before hook, dataset(s) failed to be added. \n${err}`);
-			}
 		});
 
 		after(async function () {
@@ -441,10 +426,41 @@ describe("InsightFacade", function () {
 		it("[invalid/invalidKeyTypeInGT.json] invalid key type GT", checkQuery);
 
 		// Invalid query tests (General)
-		it("[invalid/tooManyEntries.json] Too many entries", checkQuery);
 		it("[invalid/multipleDatasets.json] Multiple datasets", checkQuery);
 		it("[invalid/notInList.json] ID not in list", checkQuery);
+	});
 
+	describe("PerformQuerySections", function () {
+		/**
+		 * Loads the TestQuery specified in the test name and asserts the behaviour of performQuery.
+		 *
+		 * Note: the 'this' parameter is automatically set by Mocha and contains information about the test.
+		 */
+
+		before(async function () {
+			await clearDisk();
+			sections = await getContentFromArchives("pair.zip");
+			facade = new InsightFacade();
+
+			// Add the datasets to InsightFacade once.
+			// Will *fail* if there is a problem reading ANY dataset.
+			await facade.listDatasets(); // just to initialize the data directory
+			const loadDatasetPromises: Promise<string[]>[] = [
+				facade.addDataset("sections", sections, InsightDatasetKind.Sections),
+			];
+
+			try {
+				await Promise.all(loadDatasetPromises);
+			} catch (err) {
+				throw new Error(`In PerformQuery Before hook, dataset(s) failed to be added. \n${err}`);
+			}
+		});
+
+		after(async function () {
+			await clearDisk();
+		});
+		//Invalid Query
+		it("[invalid/tooManyEntries.json] Too many entries", checkQuery);
 		// Valid query tests
 		it("[valid/UPDATEDValidOrderButSwitched.json] valid but order and where is switched", checkQuery);
 		it("[valid/updatedEbnfLogic(Equal).json] ebnf equal", checkQuery);
@@ -455,10 +471,9 @@ describe("InsightFacade", function () {
 		it("[valid/validDownOrderWithTieBreak.json] DOWN order with tie break", checkQuery);
 		it("[valid/tieBreakWithUp.json] UP order with tie break", checkQuery);
 		it("[valid/noOrder.json] no order", checkQuery);
-		it("[valid/orderTieBreakerAllTheSame.json] order tie breaks all the same", checkQuery);
 	});
 
-	describe("PerformQueryMORE", function () {
+	describe("PerformQueryRoomsAndTransformations", function () {
 		/**
 		 * Loads the TestQuery specified in the test name and asserts the behaviour of performQuery.
 		 *
@@ -498,18 +513,23 @@ describe("InsightFacade", function () {
 		it("[valid/simpleTransformations(Sum).json] simple transformations sum", checkQuery);
 		it("[valid/simpleTransformations(CountNumber).json] simple transformations count number", checkQuery);
 		it("[valid/simpleTransformations(CountString).json] simple transformations count string", checkQuery);
-		it(
-			"[valid/simpleTransformations(NotAllGroup).json] simple transformations but columns only contain some of group",
-			checkQuery
-		);
+		it("[valid/simpleTransformations(NotAllGroup).json] transform but columns only have some of group", checkQuery);
 		it("[valid/simpleTransformations(MultipleApplyRules).json] simple transformations multiple rules", checkQuery);
 
 		// Valid rooms
 		it("[valid/validRooms.json] valid rooms", checkQuery);
 		it("[valid/roomsWithAllKeys.json] valid rooms with all keys", checkQuery);
+		it("[valid/orderTieBreakerAllTheSame.json] order tie breaks all the same", checkQuery);
 
 		//SUM
 		it("[valid/allSectionsSum.json] all sections sum", checkQuery);
 		it("[valid/allRoomsSum.json] all rooms sum", checkQuery);
+		it("[valid/defaultRooms.json] rooms with no query and all keys", checkQuery);
+
+		// Long tests
+		// it("[invalid/sectionsNoWhereTooManyGroups.json] no Where too many transformation results", checkQuery);
+		// it("[valid/noWhereAllSum.json] no where all sum", checkQuery);
+		// it("[valid/bigTransformationsQuery(Sum).json] big query sum", checkQuery);
+		// it("[valid/bigTransformationsQuery(Sum).json] big query avg", checkQuery);
 	});
 });

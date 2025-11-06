@@ -37,24 +37,29 @@ export default class QueryParser extends Query {
 
 	// Helper that filters dataset using query and returns an Insight result array
 	private doQuery(): InsightResult[] {
-		const results: Array<InsightResult> = [];
-
-		for (const entry of this.dataset) {
-			if (this.fitFilter(this.where, entry)) {
-				if (this.transformations !== null) {
+		let results: Array<InsightResult> = [];
+		if (this.transformations !== null) {
+			for (const entry of this.dataset) {
+				if (this.fitFilter(this.where, entry)) {
 					results.push(entry);
-				} else {
-					results.push(this.getKeysInColumns(entry));
 				}
 			}
+			results = this.transform(results);
 			if (results.length > QueryParser.MAX_QUERY_RESULT_SIZE) {
 				throw new ResultTooLargeError("Result is larger than 5000 entries");
 			}
+			return results;
+		} else {
+			for (const entry of this.dataset) {
+				if (this.fitFilter(this.where, entry)) {
+					results.push(this.getKeysInColumns(entry));
+				}
+				if (results.length > QueryParser.MAX_QUERY_RESULT_SIZE) {
+					throw new ResultTooLargeError("Result is larger than 5000 entries");
+				}
+			}
+			return results;
 		}
-		if (this.transformations !== null) {
-			return this.transform(results);
-		}
-		return results;
 	}
 
 	private getKeysInColumns(entry: any): InsightResult {
@@ -91,7 +96,7 @@ export default class QueryParser extends Query {
 			return orResult;
 		}
 
-		throw new Error("SHOULD NOT OCCUR: FELL THROUGH FIT FILTER CODE");
+		return true;
 	}
 
 	private fitField(query: any, entry: any, field: string): Boolean {
@@ -172,6 +177,9 @@ export default class QueryParser extends Query {
 				groups = this.addToList(groups, entry);
 			} else {
 				groups.push([entry]);
+				if (groups.length > QueryParser.MAX_QUERY_RESULT_SIZE) {
+					throw new ResultTooLargeError("Result is larger than 5000 entries");
+				}
 			}
 		}
 		return groups;
@@ -265,12 +273,12 @@ export default class QueryParser extends Query {
 	}
 
 	private sum(key: string, list: InsightResult[]): number {
-		let total = new Decimal(0);
+		let total = 0;
 
 		for (const item of list) {
 			const value = Number(item[key]);
 			if (!isNaN(value)) {
-				total = total.add(new Decimal(value));
+				total += value;
 			}
 		}
 
@@ -322,12 +330,11 @@ export default class QueryParser extends Query {
 		}
 	}
 
-	//TODO: check if sorting is supposed to be case sensitive or not
 	private compare(a: any, b: any): number {
 		if (typeof a === "string") {
-			if (a.toLowerCase() < b.toLowerCase()) {
+			if (a < b) {
 				return -1;
-			} else if (a.toLowerCase() > b.toLowerCase()) {
+			} else if (a > b) {
 				return 1;
 			} else {
 				return 0;

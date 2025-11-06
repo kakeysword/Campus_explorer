@@ -35,7 +35,9 @@ export default class QueryValidator extends Query {
 		if (typeof this.where !== "object" || this.where === null) {
 			throw new InsightError("WHERE value not object or missing");
 		}
-		this.validateWhere(this.where);
+		if (Object.keys(this.where).length !== 0) {
+			this.validateWhere(this.where);
+		}
 	}
 
 	private initValidation(): void {
