@@ -166,6 +166,26 @@ describe("InsightFacade", function () {
 			}
 		});
 
+		// invalid Rooms dataset files
+		it("should reject with index.htm file missing", async function () {
+			try {
+				const indexMissing = await getContentFromArchives("indexMissing.zip");
+				await facade.addDataset("ubc", indexMissing, InsightDatasetKind.Rooms);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+		it("should reject with missing campus root folder", async function () {
+			try {
+				const onlyIndex = await getContentFromArchives("onlyIndex.zip");
+				await facade.addDataset("ubc", onlyIndex, InsightDatasetKind.Rooms);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
 		// Valid test case
 		it("should not reject with all valid inputs", async function () {
 			try {
