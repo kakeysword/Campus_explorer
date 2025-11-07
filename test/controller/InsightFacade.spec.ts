@@ -212,6 +212,7 @@ describe("InsightFacade", function () {
 				expect.fail(`Should not have thrown! ${err}`);
 			}
 		});
+
 		it("should accept with at least one valid building file", async function () {
 			try {
 				const oneFileNotJSON = await getContentFromArchives("onlyOneBuildingFile.zip");
@@ -219,6 +220,17 @@ describe("InsightFacade", function () {
 				expect(result).to.have.members(["ubc"]);
 			} catch (err) {
 				expect.fail(`Should not have thrown! ${err}`);
+			}
+		});
+		it("should reject with same id but different kind", async function () {
+			try {
+				const oneEntry = await getContentFromArchives("oneEntry.zip");
+				await facade.addDataset("ubc", oneEntry, InsightDatasetKind.Sections);
+				const oneBuilding = await getContentFromArchives("onlyOneBuildingFile.zip");
+				await facade.addDataset("ubc", oneBuilding, InsightDatasetKind.Rooms);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
 			}
 		});
 		it("should reject with no building files", async function () {
@@ -244,6 +256,24 @@ describe("InsightFacade", function () {
 			try {
 				const onlyIndex = await getContentFromArchives("onlyIndex.zip");
 				await facade.addDataset("ubc", onlyIndex, InsightDatasetKind.Rooms);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+		it("should reject with an empty Index.htm (rooms)", async function () {
+			try {
+				const badRooms = await getContentFromArchives("emptyIndexFile.zip");
+				await facade.addDataset("ubc", badRooms, InsightDatasetKind.Rooms);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+		it("should reject with invalid HTML (rooms)", async function () {
+			try {
+				const badRooms = await getContentFromArchives("invalidHTML.zip");
+				await facade.addDataset("ubc", badRooms, InsightDatasetKind.Rooms);
 				expect.fail("Should have thrown!");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
