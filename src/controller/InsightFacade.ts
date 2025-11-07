@@ -66,9 +66,6 @@ export default class InsightFacade implements IInsightFacade {
 					allRoomsData.get(buildingKey)!.add(currentRoomData);
 				}
 
-				if ([...allRoomsData.keys()].length === 0) {
-					throw new InsightError("No valid room tables found");
-				}
 				const allRoomsJSON: JSON[] = [];
 
 				for (const [buildingKeyname, roomSet] of allRoomsData.entries()) {
@@ -79,6 +76,9 @@ export default class InsightFacade implements IInsightFacade {
 						const room = Room.mapToRoomKeys(buildingInfo, roomInfo).roomJSONGetter();
 						allRoomsJSON.push(room);
 					}
+				}
+				if (allRoomsJSON.length === 0) {
+					throw new InsightError("No valid room tables found");
 				}
 
 				dataset = allRoomsJSON;

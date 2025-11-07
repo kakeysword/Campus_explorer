@@ -18,7 +18,7 @@ export default class RoomsDatasetParser extends DatasetParser {
 		if (!data.files["index.htm"]) throw new InsightError("No index.html found");
 		for (const file in data.files) {
 			if (!file.includes("index.htm") && !file.includes("campus/")) {
-				throw new InsightError("Incorrect directory");
+				continue;
 			}
 			if (file.includes("campus/")) campusFolderFiles.push(file);
 		}
@@ -92,9 +92,6 @@ export default class RoomsDatasetParser extends DatasetParser {
 				}
 			}
 		}
-		if (validBuildingTrs.length === 0) {
-			throw new InsightError("No valid building files found");
-		}
 		return validBuildingTrs;
 	}
 
@@ -143,7 +140,7 @@ export default class RoomsDatasetParser extends DatasetParser {
 
 					geoRequests.push(
 						fetch(geoPath).then(async (res) => {
-							if (!res.ok) throw new Error(`HTTP ${res.status}`);
+							if (!res.ok) return;
 							const json = await res.json();
 							currentBuildingData.set("lat", json.lat);
 							currentBuildingData.set("lon", json.lon);
@@ -186,15 +183,10 @@ export default class RoomsDatasetParser extends DatasetParser {
 				const attributes = td.attrs;
 				if (!attributes) continue;
 				for (const attribute of attributes) {
-					if (attribute.name === "class" && attribute.value) {
-						const classes = attribute.value.split(" ");
-						if (classes.length !== 0) {
-							if (classes[0].includes("views-field") && classes[1].includes("views-field")) {
-								validBuildingTable = table;
-								hasFoundTable = true;
-								break;
-							}
-						}
+					if (attribute.name === "class" && attribute.value.includes("views-field")) {
+						validBuildingTable = table;
+						hasFoundTable = true;
+						break;
 					}
 				}
 			}
