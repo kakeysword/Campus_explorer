@@ -1,4 +1,4 @@
-import { InsightDatasetKind } from "./IInsightFacade";
+import { InsightDatasetKind } from "../controller/IInsightFacade";
 
 /**
  * Represents a dataset object that has an id name, the content of the dataset, and the
