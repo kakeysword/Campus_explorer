@@ -26,6 +26,7 @@ export default class RoomsDatasetParser extends DatasetParser {
 
 		const readIndex = data.files["index.htm"];
 		const indexData = await readIndex.async("text"); // html
+		if (indexData === "") throw new InsightError("Index.htm is empty");
 		return parse5.parse(indexData); // type document
 	}
 
@@ -171,9 +172,12 @@ export default class RoomsDatasetParser extends DatasetParser {
 
 	// Helper to get validBuildingTable from initial index.htm
 	//@param buildingTables:any[] list of tables in index.htm
-	public getValidBuildingTable(buildingTables: any[]): any {
+	//@param document:any parsed HTML index.htm
+	public getValidBuildingTable(document: any, buildingTables: any[]): any {
 		let validBuildingTable;
 		let hasFoundTable = false;
+		this.getHTMLElements(document, "table", buildingTables);
+		if (buildingTables.length === 0) throw new InsightError("No building tables found!");
 		for (const table of buildingTables) {
 			if (hasFoundTable) break;
 			const tds: any[] = [];

@@ -43,8 +43,7 @@ export default class InsightFacade implements IInsightFacade {
 			const document = await datasetParser.parseRoomsDataset(data);
 
 			const buildingTables: any[] = [];
-			datasetParser.getHTMLElements(document, "table", buildingTables);
-			const validBuildingTable = datasetParser.getValidBuildingTable(buildingTables);
+			const validBuildingTable = datasetParser.getValidBuildingTable(document, buildingTables);
 
 			const validBuildingTrs = datasetParser.findValidBuildingFiles(validBuildingTable);
 			const allBuildingInfo = await datasetParser.getOnlyBuildingInformation(validBuildingTrs);
