@@ -31,6 +31,7 @@ describe("InsightFacade", function () {
 	before(async function () {
 		// This block runs once and loads the datasets.
 		sections = await getContentFromArchives("oneEntry.zip");
+		rooms = await getContentFromArchives("campus.zip");
 		// Just in case there is anything hanging around from a previous run of the test suite
 		await clearDisk();
 	});
@@ -42,10 +43,20 @@ describe("InsightFacade", function () {
 		});
 
 		// Invalid content
-		it("should reject with an invalid content (empty)", async function () {
+		it("(sections) should reject with an invalid content (empty)", async function () {
 			try {
 				const badSections = await getContentFromArchives("empty.zip");
 				await facade.addDataset("ubc", badSections, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("(rooms) should reject with an invalid content (empty)", async function () {
+			try {
+				const badSections = await getContentFromArchives("empty.zip");
+				await facade.addDataset("ubc", badSections, InsightDatasetKind.Rooms);
 				expect.fail("Should have thrown!");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -83,9 +94,17 @@ describe("InsightFacade", function () {
 		});
 
 		// Invalid ID
-		it("should reject with an empty dataset id", async function () {
+		it("(sections) should reject with an empty dataset id", async function () {
 			try {
 				await facade.addDataset("", sections, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+		it("(rooms) should reject with an empty dataset id", async function () {
+			try {
+				await facade.addDataset("", sections, InsightDatasetKind.Rooms);
 				expect.fail("Should have thrown!");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -95,6 +114,14 @@ describe("InsightFacade", function () {
 		it("should reject with an id with underscore", async function () {
 			try {
 				await facade.addDataset("ubc_", sections, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+		it("should reject with an id with underscore (rooms)", async function () {
+			try {
+				await facade.addDataset("ubc_", sections, InsightDatasetKind.Rooms);
 				expect.fail("Should have thrown!");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -110,11 +137,30 @@ describe("InsightFacade", function () {
 				expect(err).to.be.instanceOf(InsightError);
 			}
 		});
+		it("should reject id same as one in list (rooms)", async function () {
+			try {
+				await facade.addDataset("ubc", sections, InsightDatasetKind.Rooms);
+				await facade.addDataset("ubc", sections, InsightDatasetKind.Rooms);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
 
 		it("should reject with an invalid content", async function () {
 			try {
 				const badSections = "invalid";
 				await facade.addDataset("ubc", badSections, InsightDatasetKind.Sections);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+
+		it("should reject with an invalid content (rooms)", async function () {
+			try {
+				const badSections = "invalid";
+				await facade.addDataset("ubc", badSections, InsightDatasetKind.Rooms);
 				expect.fail("Should have thrown!");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -147,6 +193,7 @@ describe("InsightFacade", function () {
 				expect(err).to.be.instanceOf(InsightError);
 			}
 		});
+		// Rooms dataset tests
 		it("should reject with mismatched dataset and kind", async function () {
 			try {
 				await facade.addDataset("ubc", sections, InsightDatasetKind.Rooms);
@@ -165,8 +212,25 @@ describe("InsightFacade", function () {
 				expect.fail(`Should not have thrown! ${err}`);
 			}
 		});
+		it("should accept with at least one valid building file", async function () {
+			try {
+				const oneFileNotJSON = await getContentFromArchives("onlyOneBuildingFile.zip");
+				const result = await facade.addDataset("ubc", oneFileNotJSON, InsightDatasetKind.Rooms);
+				expect(result).to.have.members(["ubc"]);
+			} catch (err) {
+				expect.fail(`Should not have thrown! ${err}`);
+			}
+		});
+		it("should reject with no building files", async function () {
+			try {
+				const indexMissing = await getContentFromArchives("noBuildingFiles.zip");
+				await facade.addDataset("ubc", indexMissing, InsightDatasetKind.Rooms);
+				expect.fail("Should have thrown!");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
 
-		// invalid Rooms dataset files
 		it("should reject with index.htm file missing", async function () {
 			try {
 				const indexMissing = await getContentFromArchives("indexMissing.zip");
@@ -205,7 +269,7 @@ describe("InsightFacade", function () {
 			await facade.addDataset("ubc1", sections, InsightDatasetKind.Sections);
 		});
 
-		it("should remove dataset with valid ID and in list", async function () {
+		it("(sections) should remove dataset with valid ID and in list", async function () {
 			try {
 				let files = await fs.readdir("./data");
 				expect(files).to.have.length(2);
@@ -276,12 +340,13 @@ describe("InsightFacade", function () {
 			await facade.addDataset("ubc", sections, InsightDatasetKind.Sections);
 			await facade.addDataset("ubc1", sections, InsightDatasetKind.Sections);
 			await facade.addDataset("ubc2", sections, InsightDatasetKind.Sections);
+			await facade.addDataset("rooms", rooms, InsightDatasetKind.Rooms);
 		});
 
 		it("should list datasets", async function () {
 			try {
 				const result = await facade.listDatasets();
-				expect(result).to.have.length(3);
+				expect(result).to.have.length(4);
 			} catch {
 				expect.fail("Should not have thrown!");
 			}
@@ -291,7 +356,7 @@ describe("InsightFacade", function () {
 			try {
 				const newFacade = new InsightFacade();
 				const result = await newFacade.listDatasets();
-				expect(result).to.have.length(3);
+				expect(result).to.have.length(4);
 			} catch {
 				expect.fail("Should not have thrown!");
 			}
@@ -299,10 +364,11 @@ describe("InsightFacade", function () {
 		it("should return empty list with no datasets", async function () {
 			try {
 				let result = await facade.listDatasets();
-				expect(result).to.have.length(3);
+				expect(result).to.have.length(4);
 				await facade.removeDataset("ubc");
 				await facade.removeDataset("ubc1");
 				await facade.removeDataset("ubc2");
+				await facade.removeDataset("rooms");
 				result = await facade.listDatasets();
 				expect(result).to.have.length(0);
 			} catch {
@@ -312,7 +378,7 @@ describe("InsightFacade", function () {
 		it("should have correct dataset attributes", async function () {
 			try {
 				const result = await facade.listDatasets();
-				expect(result).to.have.length(3);
+				expect(result).to.have.length(4);
 				expect(result).to.deep.equal([
 					{
 						id: "ubc",
@@ -328,6 +394,11 @@ describe("InsightFacade", function () {
 						id: "ubc2",
 						kind: InsightDatasetKind.Sections,
 						numRows: 2,
+					},
+					{
+						id: "rooms",
+						kind: InsightDatasetKind.Rooms,
+						numRows: 364,
 					},
 				]);
 			} catch {
