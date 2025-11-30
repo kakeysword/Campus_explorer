@@ -1,0 +1,28 @@
+.MainPage {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+    width: 100vw;
+    height: 100vh;
+    background-color: #edec97;
+}
+.popUp {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 20px;
+    background: #5e9bff;
+    color: white;
+    border-radius: 8px;
+    font-size: 15px;
+    z-index: 999999999999999999;
+    animation: popUpFade 3s forwards;
+}
+
+@keyframes popUpFade {
+    0%   { opacity: 0; transform: translate(-50%, 20px); }
+    10%  { opacity: 1; transform: translate(-50%, 0px); }
+    90%  { opacity: 1; transform: translate(-50%, 0px); }
+    100% { opacity: 0; transform: translate(-50%, 20px); }
+}
