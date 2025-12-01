@@ -1,0 +1,12 @@
+body{
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border:0;
+}
+p{
+    font-family: Arial, sans-serif;
+}
+a{
+    font-family: Arial, sans-serif;
+}

@@ -1,46 +1,39 @@
-# CPSC 310 Project Repository
+# CPSC 310 Project Instructions
 
-This repository contains starter code for the class project.
-Please keep your repository private.
+## How to start the application
+1. Navigate to the root directory of the project : `\project_team199`
+2. In the terminal, start the application by running `npm run dev`.
+3. If successfull, click on the link provided in `Local`, which should cause the application to begin running in the browser.
 
-For information about the project, autotest, and the checkpoints, see the course webpage.
+## Navigating the Map
+To navigate through the map:
 
-## Configuring your environment
+Zoom in/out:
+* Scroll up/down if using a mouse
+* Use two fingers and drag if on a trackpad
 
-To start using this project, you need to get your development environment configured so that you can build and execute the code.
-To do this, follow these steps; the specifics of each step will vary based on your operating system:
+Moving around:
+* Press, hold, and drag to move around the map
 
-1. [Install git](https://git-scm.com/downloads) (v2.X). You should be able to execute `git --version` on the command line after installation is complete.
+## Fulfilling User Story 1
+** As a user, I should be able to view all UBC buildings so that I know where they are physically located on campus relative to each other. **
 
-1. [Install Node (Current)](https://nodejs.org/en/download/) (Current: v24.X), which will also install NPM (you should be able to execute `node --version` and `npm --version` on the command line).
+Each red marker can be clicked on, which will reveal a popup panel that shows the building name, address, and all the rooms in the buildings. To close these panels, click on the **x** button on the top right of the panel.
 
-1. [Install Yarn](https://yarnpkg.com/en/docs/install) (1.22.X). You should be able to execute `yarn --version`.
+## Fulfilling User Story 2
+** As a user, I should be able to view all the rooms in a specific building so that I can retrieve room specific information such as the type of room or capacity. **
+After a selecting a building through User Story 1, click on specific rooms in the panels to **select** them, and they will pop up in the left panel, along with their room information.
+Rooms can be **deselected** by clicking the **x** button on each room popup for selected rooms in the left panel.
 
-1. Clone your repository by running `git clone REPO_URL` from the command line. You can get the REPO_URL by clicking on the green button on your project repository page on GitHub. Note that due to new department changes you can no longer access private git resources using https and a username and password. You will need to use either [an access token](https://help.github.com/en/github/authenticating-to-github/creating-a-personal-access-token-for-the-command-line) or [SSH](https://help.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account).
+## Fulfilling User Story 3
+** As a user, I should be able to search and find a specific room from all rooms on campus so that I can learn specific information about it. **
+Navigate to the search bar with caption `Search for a room` in the top left corner of the screen.
+There are two ways to find a specific room:
+1. Click on the dropdown key to the right of the search bar to view all existing rooms, and click on a specific roomname to select it.
 
-## Project commands
+2. Click on the scroll bar and begin typing in a room by the building's shortname and room number. If the room is in the database, then it should show up in the results.
 
-Once your environment is configured you need to further prepare the project's tooling and dependencies.
-In the project folder:
+## Fulfilling User Story 4
+** As a user, I should be able to see the estimated walk time in between specific rooms (up to 5 selected rooms) so that I know how long it takes to get from one place on campus to the next. **
 
-1. `yarn install` to download the packages specified in your project's *package.json* to the *node_modules* directory.
-
-1. `yarn build` to compile your project. You must run this command after making changes to your TypeScript files. If it does not build locally, AutoTest will not be able to build it. This will also run formatting. *If you would like to enable linting, remove `.disabled` from the `eslint.config.mjs.disabled` file and run `yarn build:lint` instead!*
-
-1. `yarn test` to run the test suite.
-    - To run with coverage, run `yarn cover`
-
-1. `yarn prettier:fix` to format your project code.
-
-1. `yarn lint:check` to see lint errors in your project code. You may be able to fix some of them using the `yarn lint:fix` command.
-
-
-If you are curious, some of these commands are actually shortcuts defined in [package.json -> scripts](./package.json).
-
-## Running and testing from an IDE
-
-IntelliJ Ultimate should be automatically configured the first time you open the project (IntelliJ Ultimate is a free download through the [JetBrains student program](https://www.jetbrains.com/community/education/#students/)).
-
-### License
-
-While the readings for this course are licensed using [CC-by-SA](https://creativecommons.org/licenses/by-sa/3.0/), **checkpoint descriptions and implementations are considered private materials**. Please do not post or share your project solutions. We go to considerable lengths to make the project an interesting and useful learning experience for this course. This is a great deal of work, and while future students may be tempted by your solutions, posting them does not do them any real favours. Please be considerate with these private materials and not pass them along to others, make your repos public, or post them to other sites online.
+Select at least two or more rooms first by going through the previous user stories. To get the walking times for rooms, click on the `Get Walking Times` button located in the bottom right corner of the screen. If successful, estimated walk times should appear in a popup panel, along with the estimated distance between the origin and destination. Click on the same button again to hide the panel.
