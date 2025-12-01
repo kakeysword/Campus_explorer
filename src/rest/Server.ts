@@ -3,15 +3,15 @@ import cors from "cors";
 import fs from "fs-extra";
 
 import InsightFacade from "../controller/InsightFacade";
-import { InsightDatasetKind, type InsightResult } from "../controller/IInsightFacade";
+import { InsightDatasetKind, type InsightResult, type IInsightFacade } from "../controller/IInsightFacade";
 
-async function createApp(facade: InsightFacade) {
+async function createApp(facade: IInsightFacade) {
 	const app = express();
 
 	app.use(cors());
 	app.use(express.json());
 
-	app.get("/buildings", async (_req: express.Request, res: express.Response) => {
+	app.get("/v1/buildings", async (_req: express.Request, res: express.Response) => {
 		try {
 			const buildings = await facade.performQuery({
 				WHERE: {},
@@ -31,7 +31,7 @@ async function createApp(facade: InsightFacade) {
 		}
 	});
 
-	app.get("/buildings/rooms/:buildingShortName", async (req: express.Request, res: express.Response) => {
+	app.get("/v1/buildings/rooms/:buildingShortName", async (req: express.Request, res: express.Response) => {
 		const buildingId = req.params.buildingShortName;
 		try {
 			const building = await facade.performQuery({
@@ -64,7 +64,7 @@ async function createApp(facade: InsightFacade) {
 		}
 	});
 
-	app.get("/rooms/:roomName", async (req: express.Request, res: express.Response) => {
+	app.get("/v1/rooms/:roomName", async (req: express.Request, res: express.Response) => {
 		const roomId = req.params.roomName;
 		try {
 			const building = await facade.performQuery({
@@ -97,7 +97,7 @@ async function createApp(facade: InsightFacade) {
 		}
 	});
 
-	app.get("/all/rooms", async (_req: express.Request, res: express.Response) => {
+	app.get("/v1/all/rooms", async (_req: express.Request, res: express.Response) => {
 		try {
 			const building = await facade.performQuery({
 				WHERE: {},
@@ -117,7 +117,7 @@ async function createApp(facade: InsightFacade) {
 	});
 
 	// Endpoint to get estimated walking times for rooms
-	app.post("/walking-times", async (req: express.Request, res: express.Response) => {
+	app.post("/v1/walking-times", async (req: express.Request, res: express.Response) => {
 		try {
 			const { roomNames } = req.body;
 			if (!roomNames || !Array.isArray(roomNames) || roomNames.length < 2) {
@@ -207,7 +207,7 @@ async function createApp(facade: InsightFacade) {
 async function main() {
 	const buffer = await fs.readFile("src/dataset/campus.zip");
 	const rooms = buffer.toString("base64");
-	const facade = new InsightFacade();
+	const facade: IInsightFacade = new InsightFacade();
 	const kind: InsightDatasetKind = InsightDatasetKind.Rooms;
 	try {
 		await facade.addDataset("rooms", rooms, kind);
