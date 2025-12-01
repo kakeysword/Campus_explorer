@@ -6,7 +6,7 @@ import './MainPage.css'
 import { useState, useCallback } from "react";
 import type { InsightResult } from "../src/controller/IInsightFacade.ts";
 
-export const server = "http://localhost:3001/";
+export const server = "http://localhost:3001/v1/";
 export default function MainPage() {
     const [roomSelected, setRooms] = useState<InsightResult[] | null>(null);
     const [popup, setPopup] = useState<string | null>(null);
@@ -89,7 +89,7 @@ export default function MainPage() {
             }
 
             const data = await res.json();
-            
+
             return data.times;
         } catch (error) {
             console.error("Error when calculating walking times: ", error);
